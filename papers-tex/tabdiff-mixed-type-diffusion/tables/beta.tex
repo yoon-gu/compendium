@@ -1,0 +1,39 @@
+\begin{table}[!ht] 
+    \centering
+    \caption{$\beta$-Recall 점수 비교. \textcolor{brickred}{\textbf{굵은 글씨}}는 데이터셋별 최고 점수를 표시한다. 점수가 높을수록 결과가 좋다.}  
+    \label{tbl:exp-beta-recall}
+    \small
+    {
+    \resizebox{\columnwidth}{!}
+    {
+        \begin{tabular}{lccccccc|gc}
+            \toprule[0.8pt]
+            {방법} & \textbf{Adult} & \textbf{Default} & \textbf{Shoppers} & \textbf{Magic} & \textbf{Beijing} & \textbf{News} & \textbf{Diabetes} & \textbf{평균}  & \textbf{순위} \\
+            \midrule 
+            CTGAN    & $30.80${\tiny$\pm0.20$}  & $18.22${\tiny$\pm0.17$} & $31.80${\tiny$\pm0.350$} & $11.75${\tiny$\pm0.20$} & $34.80${\tiny$\pm0.10$} & $24.97${\tiny$\pm0.29$} & $9.42${\tiny$\pm0.26$} & $23.11$ & $8$ \\
+            TVAE     & $38.87${\tiny$\pm0.31$}  & $23.13${\tiny$\pm0.11$} & $19.78${\tiny$\pm0.10$} & $32.44${\tiny$\pm0.35$} & $28.45${\tiny$\pm0.08$} & $29.66${\tiny$\pm0.21$} & $4.92${\tiny$\pm0.13$} & $25.32$  & $7$  \\
+            GOGGLE  & $8.80$  & $14.38$ & $9.79$ & $9.88$ & $19.87$ & $2.03$ & $3.74$ & $9.78$ & $9$ \\
+            GReaT    & ${49.12}${\tiny${\pm0.18}$}  & $42.04${\tiny$\pm0.19$}  & $44.90${\tiny$\pm0.17$} & $34.91${\tiny$\pm0.28$} & $43.34${\tiny$\pm0.31$} & OOM & OOM & $43.34$ & $3$ \\
+            STaSy    & $29.21${\tiny$\pm0.34$} & $39.31${\tiny$\pm0.39$} & $37.24${\tiny$\pm0.45$} & ${53.97}${\tiny${\pm0.57}$} & $54.79${\tiny$\pm0.18$} & $39.42${\tiny$\pm0.32$} & OOM & $42.32$ & $4$ \\
+            CoDi & $9.20${\tiny$\pm0.15$} & $19.94${\tiny$\pm0.22$}  & $20.82${\tiny$\pm0.23$} & $50.56${\tiny$\pm0.31$} & $52.19${\tiny$\pm0.12$} & $34.40${\tiny$\pm0.31$} & $2.70${\tiny$\pm0.06$} & $27.12$ & $6$ \\
+            TabDDPM  & $47.05${\tiny$\pm0.25$}  & $47.83${\tiny$\pm0.35$} & $47.79${\tiny$\pm0.25$} & $\redbf{48.46}${\tiny$\redbf{\pm0.42}$} & ${56.92}$\tiny${\pm0.13}$ & $0.00${\tiny$\pm0.00$} & 
+            $0.03${\tiny$\pm0.01$} & 
+            $35.44$ & $5$  \\
+            \tabsyn & ${47.92}$\tiny${\pm0.23}$  & ${46.45}$\tiny${\pm0.35}$ & ${49.10}$\tiny${\pm0.60}$ & ${48.03}$\tiny${\pm0.50}$ & $59.15$\tiny${\pm0.22}$ & $\redbf{43.01}$\tiny$\redbf{\pm0.28}$ & 
+            ${33.72}$\tiny${\pm0.16}$ & 
+            ${46.77}$  & $2$ \\
+            \midrule
+            \method & 
+            $\redbf{51.64}$\tiny$\redbf{\pm0.20}$  & 
+            $\redbf{51.09}$\tiny$\redbf{\pm0.25}$ & 
+            $\redbf{49.75}$\tiny$\redbf{\pm0.64}$ & 
+            ${48.01}$\tiny${\pm0.31}$ & 
+            $\redbf{59.63}$\tiny$\redbf{\pm0.23}$ & 
+            ${42.10}$\tiny${\pm0.32}$ & 
+            $\redbf{41.74}$\tiny$\redbf{\pm0.17}$ & 
+            $\redbf{49.40}$  & $1$ \\
+		\bottomrule[1.0pt] 
+		\end{tabular}
+  }
+  }
+\end{table}

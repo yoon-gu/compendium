@@ -1,0 +1,39 @@
+\begin{figure}[t]
+\begin{minipage}[h]{0.44\textwidth} % Right column (Table)
+    \centering
+    \small
+    \begin{threeparttable}
+    { 
+    \resizebox{\columnwidth}{!}
+    {
+    \begin{tabular}{Gcccc}
+            \toprule[0.8pt]
+            \rowcolor{white} & \multicolumn{2}{c}{\textbf{\tabsyn}} &
+            \multicolumn{2}{c}{\textbf{\method}} \\
+            \cmidrule(l{2pt}r{2pt}){2-3}    
+            \cmidrule(l{2pt}r{2pt}){4-5}
+            \textbf{단계 수} & \textbf{Shape} & \textbf{Trend} & \textbf{Shape} & \textbf{Trend} \\
+            \midrule
+            5 & $34.09$ & $49.30$ & $12.51$ & $22.15$ \\
+            10 & $1.99$ & $3.92$ & $1.55$ & $3.36$ \\
+            25 & $0.84$ & $1.96$ & $0.62$ & $1.50$ \\
+            50 & $0.81$ & $1.95$ & $0.63$ & $1.49$ \\
+            100 & $0.82$ & $1.94$ & $0.64$ & $1.53$ \\
+            
+		\bottomrule[1.0pt] 
+        \end{tabular}
+    }
+    \captionof{table}{샘플링 단계 수에 대한 제거 실험.
+    }\label{tbl:exp-sample_step}
+    }
+    \end{threeparttable}
+\end{minipage}
+\hspace{0.01\textwidth}
+\begin{minipage}[h]{0.54\textwidth} % Left column (Figure)
+    \centering
+    \includegraphics[width=1.0\linewidth]{figures/sample_step.pdf}
+    \vspace{-15pt} % Adjust this value to fine-tune spacing
+    \captionof{figure}{샘플링 단계 수 제거 실험 시각화}
+    \label{fig:sample_step}
+\end{minipage}
+\end{figure}

@@ -1,0 +1,36 @@
+\begin{table}[!ht] 
+    \centering
+    \caption{$\alpha$-Precision 점수 비교. \textcolor{brickred}{\textbf{굵은 글씨}}는 데이터셋별 최고 점수를 표시한다. 점수가 높을수록 성능이 좋다.}  
+    \label{tbl:exp-alpha-precision}
+    \small
+    {
+    \resizebox{\columnwidth}{!}
+    {
+        \begin{tabular}{lccccccc|gc}
+            \toprule[0.8pt]
+            {방법} & \textbf{Adult} & \textbf{Default} & \textbf{Shoppers} & \textbf{Magic} & \textbf{Beijing} & \textbf{News} & \textbf{Diabetes} & \textbf{평균} & \textbf{순위} \\
+            \midrule 
+            CTGAN    & $77.74${\tiny$\pm0.15$}  & $62.08${\tiny$\pm0.08$} & $76.97${\tiny$\pm0.39$} & $86.90${\tiny$\pm0.22$} & $96.27${\tiny$\pm0.14$} & $96.96${\tiny$\pm0.17$} & $79.89${\tiny$\pm0.10$} & $82.40$ & $5$ \\
+            TVAE     & $98.17${\tiny$\pm0.17$}  & $85.57${\tiny$\pm0.34$} & $58.19${\tiny$\pm0.26$} & $86.19${\tiny$\pm0.48$} & $97.20${\tiny$\pm0.10$} & $86.41${\tiny$\pm0.17$} & $19.24${\tiny$\pm0.15$} & $75.85$  & $7$ \\
+            GOGGLE  & $50.68$  & $68.89$ & $86.95$ & $90.88$ & $88.81$ & $86.41$ & $23.09$  & $70.81$ & $9$ \\
+            GReaT    & $55.79${\tiny$\pm0.03$}  & $85.90${\tiny$\pm0.17$}  & $78.88${\tiny$\pm0.13$} & $85.46${\tiny$\pm0.54$} & $\redbf{98.32}${\tiny$\redbf{\pm0.22}$} & OOM & OOM & $80.87$  & $6$ \\
+            STaSy    & $82.87${\tiny$\pm0.26$} & $90.48${\tiny$\pm0.11$} & $89.65${\tiny$\pm0.25$} & $86.56${\tiny$\pm0.19$} & $89.16${\tiny$\pm0.12$} & $94.76${\tiny$\pm0.33$} & OOM & $88.91$ & $3$ \\
+            CoDi & $77.58${\tiny$\pm0.45$} & $82.38${\tiny$\pm0.15$}  & $94.95${\tiny$\pm0.35$} & $85.01${\tiny$\pm0.36$} & ${98.13}${\tiny${\pm0.38}$} & $87.15${\tiny$\pm0.12$} & $64.80${\tiny$\pm0.53$} & $84.29$ & $4$ \\
+            TabDDPM  & $96.36${\tiny$\pm0.20$}  & $97.59${\tiny$\pm0.36$} & $88.55${\tiny$\pm0.68$} & $98.59${\tiny$\pm0.17$} & $97.93$\tiny${\pm0.30}$ & $0.00${\tiny$\pm0.00$} & 
+            $28.35${\tiny$\pm0.11$} & 
+            $72.48$  & $8$ \\
+            \tabsyn & $\redbf{99.39}$\tiny$\redbf{\pm0.18}$  & $\redbf{98.65}$\tiny$\redbf{\pm0.23}$ & ${98.36}$\tiny${\pm0.52}$ & ${99.42}$\tiny${\pm0.28}$ & ${97.51}$\tiny${\pm0.24}$& ${95.05}$\tiny${\pm0.30}$ & $\redbf{96.61}$\tiny$\redbf{\pm0.24}$ & ${97.86}$ & $2$ \\
+            \midrule
+            \method & 
+            ${99.02}$\tiny${\pm0.20}$  & 
+            ${98.49}$\tiny${\pm0.28}$ & $\redbf{99.11}$\tiny$\redbf{\pm0.34}$ & 
+            $\redbf{99.47}$\tiny$\redbf{\pm0.21}$ & 
+            ${98.06}$\tiny${\pm0.24}$ & 
+            $\redbf{97.36}$\tiny$\redbf{\pm0.17}$ & 
+            ${95.69}$\tiny${\pm0.19}$ &
+            $\redbf{98.22}$ & $1$ \\
+		\bottomrule[1.0pt] 
+		\end{tabular}
+  }
+  }
+\end{table}

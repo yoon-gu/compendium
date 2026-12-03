@@ -1,0 +1,213 @@
+% Optional math commands from https://github.com/goodfeli/dlbook_notation.
+\input{math_commands.tex}
+
+\usepackage{hyperref}
+\hypersetup{breaklinks=true,colorlinks,urlcolor={red!90!black},linkcolor={red!90!black},citecolor={blue!90!black}}
+\usepackage{url}
+%%%%%%%%%%%%%%FROM TABSYN%%%%%%%%%%%%%%
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+% \usepackage{amssymb}
+\usepackage{microtype}      % microtypography
+% \usepackage{xcolor}         % colors
+\usepackage{bm}
+\usepackage{hyphenat}
+\usepackage{caption,graphics,epstopdf,multirow,multicol,booktabs,verbatim,wrapfig,bm}
+
+\usepackage{diagbox}
+\usepackage{xcolor}
+\definecolor{mycitecolor}{RGB}{0,0,153}
+\definecolor{mylinkcolor}{RGB}{179,0,0}
+\definecolor{myurlcolor}{RGB}{255,0,0}
+\definecolor{darkgreen}{RGB}{0,170,0}
+\definecolor{darkred}{RGB}{200,0,0}
+
+\usepackage{makecell}
+\usepackage{tablefootnote}
+% \usepackage{bbding} 
+\usepackage{threeparttable}
+\usepackage{multirow}
+\usepackage{multicol}
+
+\usepackage{xspace}
+
+\usepackage{amsthm}
+\usepackage{pifont}
+\usepackage{makecell,colortbl}
+\usepackage{soul}
+\usepackage{floatflt}
+
+%\usepackage{algorithmic}
+%\usepackage[vlined,commentsnumbered,linesnumbered,ruled]{algorithm2e}
+\usepackage{algorithm, algorithmic}
+\usepackage{subcaption}
+
+% \newcommand{\tickYes}{{{\color{darkgreen}\checkmark}}}
+% \usepackage{pifont}
+% \newcommand{\tickNo}{{\color{darkred} \hspace{1pt}{\ding{55}}}}
+
+\newcommand{\tickYes}{{{\checkmark}}}
+\newcommand{\tickNo}{{\hspace{1pt}{\ding{55}}}}
+
+\usepackage{amsthm}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{remark}{Remark}
+\newtheorem{corollary}{Corollary}
+\usepackage{cleveref}
+\crefformat{equation}{eq.~(#2#1#3)}
+\usepackage{lipsum}
+\usepackage{marvosym}
+
+% \theoremstyle{plain}
+% \newtheorem{theorem}{Theorem}[section]
+% \newtheorem{proposition}[theorem]{Proposition}
+% \newtheorem{lemma}[theorem]{Lemma}
+% \newtheorem{corollary}[theorem]{Corollary}
+% \theoremstyle{definition}
+% \newtheorem{definition}[theorem]{Definition}
+% \newtheorem{assumption}[theorem]{Assumption}
+% \theoremstyle{remark}
+% \newtheorem{remark}[theorem]{Remark}
+
+% Define color
+\usepackage{xcolor} 
+\definecolor{realbrickred}{rgb}{0.8, 0.25, 0.33}
+% \definecolor{brickred}{rgb}{0.25, 0.41, 0.88}
+% \definecolor{brickred}{rgb}{0.12, 0.45, 0.70}
+\definecolor{brickred}{rgb}{0.0, 0.45, 0.81}
+\definecolor{midnightblue}{rgb}{0.1, 0.1, 0.44}
+\definecolor{oceanboatblue}{rgb}{0.0, 0.47, 0.75}
+\definecolor{goldenrod}{HTML}{E6B800}
+\newcommand{\realredbf}[1]{\bf{\textcolor{realbrickred}{#1}}}
+\newcommand{\redbf}[1]{\bf{\textcolor{brickred}{#1}}}
+\newcommand{\bluebf}[1]{\bf{\textcolor{oceanboatblue}{#1}}}
+\newcommand{\num}{{\rm num}}
+\newcommand{\cat}{{\rm cat}}
+\newcommand{\oh}{{\rm oh}}
+\newcommand{\myTag}[1]{{\bf \underline{ #1}}}
+
+\newcommand{\myEmphasis}[1]{{\bf #1}}
+
+\newcommand{\generality}{\myEmphasis{Generality}\xspace}
+\newcommand{\quality}{\myEmphasis{Quality}\xspace}
+\newcommand{\speed}{\myEmphasis{Speed}\xspace}
+
+\newcommand{\tabsyn}{{\textsc{TabSyn}}\xspace}
+\newcommand{\method}{\textsc{TabDiff}\xspace}
+\newcommand{\cfg}{\textsc{CFG}\xspace}
+
+
+\newcommand{\hengrui}[1]{ {\color{teal} [Hengrui: #1]}}
+\newcommand{\juntong}[1]{ {\color{olive} [Juntong: #1]}}
+\newcommand{\minkai}[1]{ {\color{red} [Minkai: #1]}}
+\newcommand{\harper}[1]{ {\color{purple} [Harper: #1]}}
+\newcommand{\jure}[1]{ {\color{magenta} [jure: #1]}}
+%%%%%%%%%%%%%%FRON TABSYN%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%NEW IMPORTS%%%%%%%%%%%%%%
+\usepackage{xcolor}
+\usepackage{xspace}
+\usepackage{color, colortbl}
+\definecolor{Gray}{gray}{0.85}
+\definecolor{LightGray}{gray}{0.95}
+\definecolor{LightCyan}{rgb}{0.88,1,1}
+\newcolumntype{g}{>{\columncolor{LightGray}}c}
+\newcolumntype{G}{>{\columncolor{LightGray}}l}
+
+\newenvironment{rebuttal}
+    {\begingroup\color{black}} % Start with purple color
+    {\endgroup}                % End color
+
+\usepackage{bbm}
+
+\def\HiLiYellow{\leavevmode\rlap{\hbox to \linewidth{\color{yellow!50}\leaders\hrule height .8\baselineskip depth .5ex\hfill}}}
+\def\HiLiBlue{\leavevmode\rlap{\hbox to \linewidth{\color{cyan!20}\leaders\hrule height .8\baselineskip depth .5ex\hfill}}}
+%%%%%%%%%%%%%%NEW IMPORTS%%%%%%%%%%%%%%
+
+\title{\method: 표 형식 데이터 생성을 위한\\혼합형 확산 모델 \\ {\large (\method: a Mixed-type Diffusion Model for Tabular Data Generation)}}
+
+% Authors must not appear in the submitted version. They should be hidden
+% as long as the \iclrfinalcopy macro remains commented out below.
+% Non-anonymous submissions will be rejected without review.
+
+\author{Juntong Shi$^\mathbf{2 \dagger}$, Minkai Xu$^\mathbf{1 \dagger}$\thanks{교신저자. \Letter\ \texttt{minkai@cs.stanford.edu}. $^\dagger$동등 기여. 한국어 번역: compendium (yoon-gu.github.io/compendium)}, Harper Hua$^\mathbf{1 \dagger}$, Hengrui Zhang$^\mathbf{3 \dagger}$, \\\textbf{Stefano Ermon$^\mathbf{1}$, Jure Leskovec$^\mathbf{1}$}\\
+% $^*$Equal contribution $^\dagger$Corresponding author\\
+$^1$Stanford University $^2$University of Southern California $^3$University of Illinois Chicago\\
+% \texttt{\{minkai,shuohua,ermon,jure\}@stanford.edu}\\
+% \texttt{shisteve@usc.edu hzhan55@uic.edu}
+}
+
+% The \author macro works with any number of authors. There are two commands
+% used to separate the names and addresses of multiple authors: \And and \AND.
+%
+% Using \And between authors leaves it to \LaTeX{} to determine where to break
+% the lines. Using \AND forces a linebreak at that point. So, if \LaTeX{}
+% puts 3 of 4 authors names on the first line, and the last on the second
+% line, try using \AND instead of \And before the third author name.
+
+\newcommand{\fix}{\marginpar{FIX}}
+\newcommand{\new}{\marginpar{NEW}}
+
+% --- Korean translation support (xelatex + kotex) ---
+\usepackage{kotex}
+\usepackage{fontspec}
+\setmainfont{NanumMyeongjo}[AutoFakeSlant=0.167]
+\setsansfont{NanumGothic}[AutoFakeSlant=0.167]
+\setmainhangulfont{NanumMyeongjo}[AutoFakeSlant=0.167]
+\setsanshangulfont{NanumGothic}[AutoFakeSlant=0.167]
+\setmonohangulfont{NanumGothicCoding}[AutoFakeSlant=0.167]
+\setmonofont{NanumGothicCoding}[AutoFakeSlant=0.167]
+\linespread{1.4}\selectfont
+\renewcommand{\figurename}{그림}
+\renewcommand{\tablename}{표}
+\setlength{\parindent}{1.2em}
+% 한국어 조사 앞에 xspace 가 공백을 넣지 않도록 매크로를 다시 정의(뒤에 띄어쓸 곳은 "\method\ ")
+\renewcommand{\method}{\textsc{TabDiff}}
+\renewcommand{\tabsyn}{{\textsc{TabSyn}}}
+\renewcommand{\cfg}{\textsc{CFG}}
+\AtBeginDocument{%
+  \crefname{equation}{식}{식}\Crefname{equation}{식}{식}%
+  \crefname{section}{절}{절}\Crefname{section}{절}{절}%
+  \crefname{subsection}{절}{절}\Crefname{subsection}{절}{절}%
+  \crefname{appendix}{부록}{부록}\Crefname{appendix}{부록}{부록}%
+  \crefname{subappendix}{부록}{부록}\Crefname{subappendix}{부록}{부록}%
+  \crefname{figure}{그림}{그림}\Crefname{figure}{그림}{그림}%
+  \crefname{table}{표}{표}\Crefname{table}{표}{표}%
+  \crefname{algorithm}{알고리즘}{알고리즘}\Crefname{algorithm}{알고리즘}{알고리즘}%
+  \crefformat{equation}{식~(#2#1#3)}\Crefformat{equation}{식~(#2#1#3)}%
+  \crefrangeformat{equation}{식~(#3#1#4)--(#5#2#6)}\Crefrangeformat{equation}{식~(#3#1#4)--(#5#2#6)}%
+  \floatname{algorithm}{알고리즘}}
+% --- end Korean support ---
+\iclrfinalcopy % Uncomment for camera-ready version, but NOT for submission.
+\begin{document}
+
+\maketitle
+
+\vspace{-10pt}
+
+\begin{abstract}
+    고품질 표 형식 데이터(tabular data)를 합성하는 일은 데이터셋 증강(dataset augmentation)부터 개인정보 보호(privacy protection)에 이르기까지 여러 데이터 과학 과제에서 중요한 주제다. 그러나 표 형식 데이터는 본래 데이터 타입이 이질적이고, 열 사이의 상관관계가 복잡하며, 열별 분포가 정교하기 때문에 표현력 있는 생성 모델을 만들기가 어렵다. 이 논문에서는 표 형식 데이터의 모든 혼합형(mixed-type) 분포를 하나의 모델로 모델링하는 결합 확산 프레임워크 \method를 소개한다. 핵심 혁신은 수치형 데이터와 범주형 데이터를 위한 결합 연속 시간 확산 과정(continuous-time diffusion process)을 개발한 것으로, 여기서 우리는 특성 분포 사이의 큰 격차에 대응하기 위해 특성별로 학습 가능한 확산 과정을 제안한다. \method는 서로 다른 입력 타입을 다루는 트랜스포머(transformer)로 매개변수화되며, 프레임워크 전체를 종단간(end-to-end)으로 효율적으로 최적화할 수 있다. 나아가 샘플링 중 누적되는 디코딩 오차를 자동으로 바로잡는 혼합형 확률적 샘플러(stochastic sampler)를 도입하고, 조건부 결측 열 값 대치를 위한 분류기 없는 유도(classifier-free guidance, CFG)를 제안한다. 일곱 개 데이터셋에 대한 종합 실험에서 \method는 여덟 가지 지표 모두에서 기존의 경쟁력 있는 기준 모델들보다 평균적으로 우수한 성능을 보였으며, 열 쌍 상관관계(pair-wise column correlation) 추정에서는 최고 성능 모델보다 최대 $22.5\%$ 개선되었다.
+    코드는 \url{https://github.com/MinkaiXu/TabDiff}에서 볼 수 있다.
+\end{abstract}
+
+\vspace{-10pt}
+
+\input{chapters/p1}
+\input{chapters/p2}
+\input{chapters/p3}
+\input{chapters/p4}
+\input{chapters/p5}
+
+\end{document}

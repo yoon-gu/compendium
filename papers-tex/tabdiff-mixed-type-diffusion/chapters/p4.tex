@@ -1,0 +1,140 @@
+\appendix
+\section{실험 설정 상세}\label{appendix:setups}
+
+\subsection{데이터셋}\label{appendix:datasets}
+UCI 기계학습 저장소(UCI Machine Learning Repository)\footnote{\url{https://archive.ics.uci.edu/datasets}}의 표 형식 데이터셋 일곱 개, 즉 Adult, Default, Shoppers, Magic, Beijing, News, Diabetes를 사용한다. 각 표 형식 데이터셋에는 기계학습 과제가 하나씩 딸려 있다. 분류(classification): Adult, Default, Magic, Shoppers, Diabetes. 회귀(regression): Beijing, News. 데이터셋 통계는 \Cref{tbl:exp-dataset}에 정리했다.
+\begin{table}[h]
+    \centering
+    \caption{데이터셋 통계. \# Num은 수치형 열의 개수, \# Cat은 범주형 열의 개수를 뜻한다. \# Max Cat은 범주가 가장 많은 범주형 열의 범주 개수를 뜻한다.}
+    \label{tbl:exp-dataset}
+    \small
+    \begin{threeparttable}
+    {
+    \scalebox{1.0}
+    {
+	\begin{tabular}{Gccccccccc}
+            \toprule[0.8pt]
+            \textbf{데이터셋} & \# 행  & \# Num & \# Cat & \# Max Cat & \# 학습 & \# 검증 & \# 테스트 & 과제  \\
+            \midrule
+            \textbf{Adult} & $48,842$ & $6$ & $9$ & $42$ & $28,943$ & $3,618$ & $16,281$ & 분류  \\
+            \textbf{Default} & $30,000$ & $14$ & $11$ & $11$ & $24,000$ & $3,000$ & $3,000$ & 분류   \\
+            \textbf{Shoppers} & $12,330$ & $10$ & $8$ & $20$ & $9,864$   & $1,233$ & $1,233$ & 분류   \\
+            \textbf{Magic} & $19,019$ & $10$ & $1$ & $2$ & $15,215$  & $1,902$ & $1,902$ & 분류  \\
+            \textbf{Beijing} & $43,824$ & $7$ & $5$ & $31$ & $35,058$  & $4,383$ & $4,383$ &  회귀   \\
+            \textbf{News} & $39,644$ & $46$ & $2$ & $7$ & $31,714$  & $3,965$ & $3,965$ & 회귀 \\
+            \textbf{Diabetes} & $101,766$ & $9$ & $27$ & $716$ & $61,059$  & $2,0353$ & $20,354$ & 분류  \\
+		\bottomrule[1.0pt]
+		\end{tabular}
+   }
+  }
+  \end{threeparttable}
+\end{table}
+
+\subsection{평가 지표}\label{appendix:metrics}
+
+\subsubsection{Shape와 Trend}
+Shape와 Trend는 SDMetrics\footnote{\url{https://docs.sdv.dev/sdmetrics}}가 제안한 지표다. 각각 열별 밀도 추정 성능과 열 쌍 상관관계 추정 성능을 측정하는 데 쓰인다. Shape는 열별 밀도 추정을 정량화하기 위해 수치형 열에는 콜모고로프-스미르노프 검정(Kolmogorov-Sirnov Test, KST)을, 범주형 열에는 총변동 거리(Total Variation Distance, TVD)를 사용한다. Trend는 열 쌍 상관관계를 정량화하기 위해 수치형 열에는 피어슨 상관(Pearson correlation)을, 범주형 열에는 분할표 유사도(contingency similarity)를 사용한다.
+
+\textbf{Shape}. \textit{콜모고로프-스미르노프 검정(KST)}: 두 (연속) 분포 $p_r(x)$와 $p_s(x)$($r$은 실제, $s$는 합성을 뜻한다)가 주어졌을 때, KST는 두 분포에 대응하는 누적 분포 함수(Cumulative Distribution Function, CDF) 사이 차이의 상한으로 두 분포 간 거리를 정량화한다:
+\begin{equation}
+    {\rm KST} = \sup\limits_{x}  | F_r(x) - F_s(x) |,
+\end{equation}
+여기서 $F_r(x)$와 $F_s(x)$는 각각 $p_r(x)$와 $p_s(x)$의 CDF이다:
+\begin{equation}
+    F(x) = \int_{-\infty}^x p(x) {\rm d} x.
+\end{equation}
+
+\textit{총변동 거리}: TVD는 각 범주 값의 빈도를 계산해 확률로 나타낸다. 그다음 TVD 점수는 범주별 확률 차이의 평균이다:
+\begin{equation}
+    {\rm TVD} = \frac{1}{2} \sum\limits_{\omega \in \Omega} |R(\omega) - S(\omega)|,
+\end{equation}
+여기서 $\omega$는 열 $\Omega$에서 가능한 모든 범주를 나타낸다. $R(\cdot)$과 $S(\cdot)$은 이 범주들의 실제 빈도와 합성 빈도를 나타낸다.
+
+\textbf{Trend}. \textit{피어슨 상관계수}: 피어슨 상관계수는 두 연속 분포가 선형 상관관계에 있는지를 측정하며 다음과 같이 계산한다:
+\begin{equation}
+    \rho_{x, y}  = \frac{ {\rm Cov} (x, y)}{\sigma_x \sigma_y},
+\end{equation}
+여기서 $x$와 $y$는 두 연속형 열이다. Cov는 공분산, $\sigma$는 표준편차다.
+
+그다음 상관관계 추정 성능은 실제 데이터의 상관과 합성 데이터의 상관 사이 차이의 평균으로 측정한다:
+\begin{equation}
+    {\text{Pearson Score}} = \frac{1}{2} \mathbb{E}_{x,y} | \rho^{R}(x,y) - \rho^{S} (x,y)  |,
+\end{equation}
+여기서 $\rho^R(x,y)$와 $ \rho^S(x,y))$는 각각 실제 데이터와 합성 데이터에서 열 $x$와 열 $y$ 사이의 피어슨 상관계수를 나타낸다. $\rho \in [-1, 1]$이므로 평균 점수를 $2$로 나누어 $[0,1]$ 범위에 들게 하며, 점수가 작을수록 추정이 좋다.
+
+\textit{분할표 유사도}: 범주형 열 쌍 $A$와 $B$에 대해, 분할표 유사도 점수는 총변동 거리를 사용해 두 분할표(contingency table) 사이의 차이를 계산한다. 이 과정은 아래 식으로 요약된다:
+\begin{equation}
+    \text{Contingency Score} = \frac{1}{2} \sum\limits_{\alpha \in A} \sum\limits_{\beta \in B} | R_{\alpha, \beta} - S_{\alpha, \beta}|,
+\end{equation}
+여기서 $\alpha$와 $\beta$는 각각 열 $A$와 열 $B$에서 가능한 모든 범주를 나타낸다. $R_{\alpha, \beta}$와 $S_{\alpha, \beta}$는 각각 실제 데이터와 합성 데이터에서 $\alpha$와 $\beta$의 결합 빈도다.
+
+
+
+\subsubsection{$\alpha$-Precision과 $\beta$-Recall}
+\citet{goggle}과 ~\citet{faithful}을 따라, \citet{faithful}에서 제안한 $\alpha$-Precision과 $\beta$-Recall을 채택한다. 이 둘은 합성 데이터가 얼마나 충실한지를 정량화하는 샘플 수준(sample-level) 지표다. 대체로 $\alpha$-Precision은 합성 데이터의 충실도, 즉 각 합성 예시가 실제 데이터 분포에서 나왔는지를 평가하고, $\beta$-Recall은 합성 데이터의 포괄 범위(coverage), 예를 들어 합성 데이터가 실제 데이터 분포 전체를 덮을 수 있는지를 평가한다(다시 말해, 실제 데이터 샘플이 합성 데이터에 가까운지를 본다.)
+
+\subsubsection{탐지}
+탐지(detection)는 합성 데이터와 실제 데이터가 섞여 있을 때 합성 데이터를 실제 데이터와 구별해 내기가 얼마나 어려운지를 측정한다. SDMetrics가 구현한 분류기 2표본 검정(classifier-two-sample-test, C2ST)을 사용하며, 여기서는 로지스틱 회귀(logistic regression) 모델이 탐지기 역할을 한다.
+
+\subsubsection{기계학습 효율성}
+\label{appendix:mle}
+MLE에서는 먼저 각 데이터셋을 실제 학습 세트와 테스트 세트로 나눈다. 생성 모델은 실제 학습 세트로 학습한다. 학습이 끝나면 같은 크기의 합성 세트를 샘플링한다.
+
+MLE 과제에서 합성 데이터의 성능은 실제 학습 데이터를 썼을 때와 합성 학습 데이터를 썼을 때의 테스트 점수 차이로 평가한다. 이를 위해 먼저 실제 학습 세트로 기계학습 모델을 학습하는데, 실제 학습 세트를 $8:1$ 비율로 학습 세트와 검증 세트로 나눈다. 분류기/회귀기는 학습 세트로 학습하고, 최적 하이퍼파라미터 설정은 검증 세트에서의 성능에 따라 고른다. 최적 하이퍼파라미터 설정을 얻은 뒤, 해당 분류기/회귀기를 학습 세트로 다시 학습하고 실제 테스트 세트에서 평가한다. 합성 데이터의 성능도 같은 방식으로 얻는다.
+
+\section{방법 상세}
+\subsection{적응적으로 학습 가능한 노이즈 스케줄}
+\label{appendix:adaptively_learnable_noise_schedule}
+수치적 안정성을 위해 $\sigma_{\text{min}}$과 $\sigma_{\text{max}}$를 $(0, 1)$ 안으로 제한해야 한다. \Cref{eq:power_mean}에서 보듯, 우리의 거듭제곱 평균 노이즈 스케줄(power-mean noise schedule) 정식화는 노이즈 수준을 $\sigma_\text{min}$과 $\sigma_\text{max}$ 사이로 제한한다. 수치형 특성의 노이즈 수준도 제한되도록 $t$를 구간 $[\delta, 1-\delta]$로 선형 사상하며, 이에 따라 \Cref{eq:log_linear}을 다음과 같이 다시 쓴다.
+\begin{equation}
+    {\sigma_{k_j}^{\cat}(t) = -\log\left(1 - \left( (1 -  \delta) \cdot t^{k_j} + \delta \right) \right)}.
+\end{equation}
+
+\begin{rebuttal}
+\subsection{분류기 없는 유도}
+\label{appendix:cfg}
+이 절에서는 분류기 없는 유도(classifier-free guidance)를 적용한 조건부 생성을 구현하는 방법을 자세히 설명한다.
+
+\textbf{$\tilde{p}_{\theta}(\rvx_{s}^{\cat} | \rvx_t, \rvy)$를 계산하는 간단한 방법.} 먼저 우리의 간단한 마스킹 확산 프레임워크에서는 범주형 열에 대한 유도된 사후 확률 $\tilde{p}_{\theta}(\rvx_{s}^{\cat} | \rvx_t, \rvy)$를, 모델이 내놓은 $\rvx_0$의 원래 추정값, 즉 $\vmu_\theta^{\cat}(\rvx_t, \rvy, t)$와 $\vmu_\theta^{\cat}(\rvx_t, t)$를 직접 보간하는 것만으로 간단히 계산할 수 있음을 보인다.
+
+$\rvx_t$가 이미 마스킹이 풀려 있다면(즉, $\rvx = \rvm$), 앞에서와 같이 현재 상태에 머문다. 그렇지 않으면 \Cref{eq:cfg_cat_update}에 따라 사후 확률을 계산한다. 아래의 모든 연산은 원소별(element-wise)로 수행된다는 점에 유의한다.
+\begin{equation*}
+    \begin{aligned}
+        \log \tilde{p}_{\theta}(\rvx_{s}^{\cat} | \rvx_t, \rvy)
+    &= (1+\omega) \log p_{\theta}(\rvx_{s}^{\cat} | \rvx_t, \rvy)  - \omega \log {p}_{\theta}(\rvx_{s}^{\cat} | \rvx_t). \\
+    \tilde{p}_{\theta}(\rvx_{s}^{\cat} | \rvx_t, \rvy) &= \frac{p_{\theta}(\rvx_{s}^{\cat} | \rvx_t, \rvy)^{\omega+1}}{{p}_{\theta}(\rvx_{s}^{\cat} | \rvx_t)^{\omega}}
+    \\
+    \quad &= \frac{\left( \frac{(1 - \alpha_{s}) \rvm + (\alpha_{s} - \alpha_t) \vmu_{\theta}^{\cat}(\rvx_t, \rvy, t)}{1 - \alpha_t} \right)^{\omega+1} }{\left( \frac{(1 - \alpha_{s}) \rvm + (\alpha_{s} - \alpha_t) \vmu_{\theta}^{\cat}(\rvx_t, t)}{1 - \alpha_t} \right)^{\omega}}
+    \\
+    &= \frac{\left( (1 - \alpha_{s}) \rvm + (\alpha_{s} - \alpha_t) \vmu_{\theta}^{\cat}(\rvx_t, \rvy, t) \right)^{\omega+1}}{\left( (1 - \alpha_{s}) \rvm + (\alpha_{s} - \alpha_t) \vmu_{\theta}^{\cat}(\rvx_t, t) \right)^{\omega}} \frac{1}{1-\alpha_t}
+    \end{aligned}
+\end{equation*}
+$\vmu_{\theta}^{\cat}$와 $\rvm$은 상대가 양의 질량을 가질 수 있는 차원에서 반드시 확률 질량이 0이어야 하므로, 합의 거듭제곱을 거듭제곱의 합으로 바꿀 수 있다:
+\begin{equation*}
+    \begin{aligned}
+    &= \frac{\left( (1 - \alpha_{s}) \rvm \right)^{\omega+1} + \left((\alpha_{s} - \alpha_t) \vmu_{\theta}^{\cat}(\rvx_t, \rvy, t) \right)^{\omega+1}}
+    {\left( (1 - \alpha_{s}) \rvm \right)^{\omega} + \left( (\alpha_{s} - \alpha_t) \vmu_{\theta}^{\cat}(\rvx_t, t) \right)^{\omega}} \frac{1}{1-\alpha_t}
+    \end{aligned}
+\end{equation*}
+같은 성질에 의해 $\rvm$과 $\vmu_{\theta}^{\cat}$에 대해 나눗셈을 따로 수행할 수 있다:
+\begin{equation*}
+    \begin{aligned}
+    &= \left( (1 - \alpha_{s}) \rvm + (\alpha_{s} - \alpha_t) \frac{\vmu_{\theta}^{\cat}(\rvx_t, \rvy, t)^{\omega+1}}{\vmu_{\theta}^{\cat}(\rvx_t, t)^{\omega}}\right) \frac{1}{1-\alpha_t} \\
+    &= \frac{(1 - \alpha_{s}) \rvm + (\alpha_{s} - \alpha_t) \exp\bigl( (1+\omega)\log\vmu_{\theta}^{\cat}(\rvx_t, \rvy, t) - \omega\log\vmu_{\theta}^{\cat}(\rvx_t, t)  \bigr)}{1 - \alpha_t}
+    \end{aligned}
+\end{equation*}
+따라서 $\tilde{p}_{\theta}(\rvx_{s}^{\cat} | \rvx_t, \rvy)$를 다음과 같이 정식화할 수 있다.
+\begin{equation*}
+    \tilde{p}_{\theta}(\rvx_{s}^{\cat} | \rvx_t, \rvy) =
+    \begin{cases}
+    \cat(\rvx_{s}^{\cat}; \rvx_t^{\cat}) & \rvx_t^{\cat} \neq \rvm, \\
+    \cat\left( \rvx_{s}^{\cat}; \frac{(1 - \alpha_{s}) \rvm + (\alpha_{s} - \alpha_t) \tilde{\vmu}_{\theta}^{\cat}(\rvx_t, t)}{1 - \alpha_t} \right) & \rvx_t = \rvm,
+    \end{cases}
+\end{equation*}
+여기서 $\tilde{\vmu}_{\theta}^{\cat}(\rvx_t, t)$는 $\vmu_\theta^{\cat}(\rvx_t, \rvy, t)$와 $\vmu_\theta^{\cat}(\rvx_t, t)$의 보간으로 간단히 계산할 수 있다:
+\begin{equation*}
+    \log \tilde{\vmu}_{\theta}^{\cat}(\rvx_t, t) = (1+\omega)\log\vmu_{\theta}^{\cat}(\rvx_t, \rvy, t) - \omega\log\vmu_{\theta}^{\cat}(\rvx_t, t)
+\end{equation*}
+\end{rebuttal}
+
+\begin{rebuttal}

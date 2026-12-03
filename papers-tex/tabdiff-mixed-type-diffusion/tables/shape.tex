@@ -1,0 +1,44 @@
+\begin{table}[!t] 
+    \centering
+    \caption{\textbf{Shape} 오류율(\%) 성능 비교.
+    } 
+    \label{tbl:exp-shape}
+    \small
+    \begin{threeparttable}
+    {
+    % \scalebox{0.92}
+    \resizebox{\columnwidth}{!}
+    {
+	\begin{tabular}{lccccccc|g}
+            \toprule[0.8pt]
+            \textbf{방법} & \textbf{Adult} & \textbf{Default} & \textbf{Shoppers} & \textbf{Magic}  & \textbf{Beijing} &  \textbf{News} & \textbf{Diabetes} & \textbf{평균}  \\
+            \midrule 
+            CTGAN    & $16.84${\tiny$\pm$ $0.03$} & $16.83${\tiny$\pm$$0.04$} & $21.15${\tiny$\pm0.10$} & $9.81${\tiny$\pm0.08$}  &$21.39${\tiny$\pm0.05$} &   $16.09${\tiny$\pm 0.02$} & $9.82${\tiny$\pm$$0.08$}  & $15.99$  \\
+            TVAE     & $14.22${\tiny$\pm0.08$} & $10.17${\tiny$\pm$$0.05$} & $24.51${\tiny$\pm0.06$} & $8.25${\tiny$\pm0.06$}  &  $19.16${\tiny$\pm0.06$}  &  $16.62${\tiny$\pm0.03$} & $18.86${\tiny$\pm$$0.13$} &  $15.97$   \\
+            GOGGLE   & $16.97$ & $17.02$ & $22.33$ & $1.90$  & $16.93 $ &   $25.32$ & $24.92$ &  $17.91$ \\
+            GReaT     & $12.12${\tiny$\pm$$0.04$} & $19.94${\tiny$\pm$$0.06$}  & $14.51${\tiny$\pm0.12$}  &  $16.16${\tiny$\pm0.09$}   & $8.25${\tiny$\pm0.12$}  &  OOM & OOM &  $14.20$ \\
+            STaSy    & $11.29${\tiny$\pm0.06$} & $5.77${\tiny$\pm0.06$} & $9.37${\tiny$\pm0.09$} & $6.29${\tiny$\pm0.13$}   & $6.71${\tiny$\pm0.03$}  &  $6.89${\tiny$\pm0.03$} & OOM &  $7.72$ \\
+            CoDi  & $21.38${\tiny$\pm0.06$}  & $15.77${\tiny$\pm$ $0.07$}  & $31.84${\tiny$\pm0.05$}  & $11.56${\tiny$\pm0.26$}  & $16.94${\tiny$\pm0.02$} &    $32.27${\tiny$\pm0.04$} & $21.13${\tiny$\pm$$0.25$} &  $21.55$  \\
+            TabDDPM & $1.75${\tiny$\pm0.03$}  & $1.57${\tiny$\pm$ $0.08$}  & $2.72${\tiny$\pm0.13$}  & $1.01${\tiny$\pm0.09$}   & $1.30${\tiny$\pm0.03$}  &  $78.75${\tiny$\pm0.01$} & 
+            $31.44${\tiny$\pm0.05$} &  
+            $16.93$ \\
+            \tabsyn$^{1}$  & ${0.81}${\tiny${\pm0.05}$} & $\redbf{1.01}${\tiny$\redbf{\pm0.08}$} & ${1.44}${\tiny${\pm0.07}$} & ${1.03}${\tiny${\pm0.14}$}  & ${1.26}${\tiny${\pm0.05}$} & $\redbf{2.06}${\tiny$\redbf{\pm0.04}$}  & 
+            ${1.85}${\tiny${\pm0.02}$} &  
+            ${1.35} $ \\
+            \midrule
+            \method  &
+            $\redbf{0.63}${\tiny$\redbf{\pm0.05}$} & ${1.24}${\tiny${\pm0.07}$} & $\redbf{1.28}${\tiny$\redbf{\pm0.09}$} & $\redbf{0.78}${\tiny$\redbf{\pm0.08}$} & $\redbf{1.03}${\tiny$\redbf{\pm0.05}$} & ${2.35}${\tiny${\pm0.03}$}  & 
+            $\redbf{0.89}${\tiny$\redbf{\pm0.23}$} &  
+            $\redbf{1.17} $ \\
+            개선율 &  ${22.2 \% \downarrow} $ & $ {0.0\% \downarrow} $ & ${11.11\% \downarrow}$ & ${14.29\% \downarrow} $  & ${18.25\% \downarrow}$  &  ${0\% \downarrow }$ & ${46.39\% \downarrow }$ &  ${13.3\% \downarrow }$  \\
+		\bottomrule[1.0pt] 
+		\end{tabular}
+              }
+              }
+            \begin{tablenotes}
+            \item[1] \tabsyn의 성능은 우리가 재현해 얻었다. 나머지 기준 모델의 결과는 Diabetes를 제외하고 \\ \citet{zhang2024mixedtype}에서 가져왔다. OOM 항목은~\Cref{appendix:implementation_details}에서 설명한다. 
+        \end{tablenotes}
+    \vspace{-5pt}
+    \end{threeparttable}
+
+\end{table}

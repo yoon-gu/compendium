@@ -1,0 +1,31 @@
+\begin{table}[t]  
+    \centering
+    \caption{결측값 대치 과제에서 \method의 성능. \tabsyn이 사용한 생성적 접근법과 직접 비교하며, 참고용으로 XGBoost 분류기/회귀기의 성능을 함께 제시한다.
+    } 
+    \label{tbl:exp-impute}
+    \small
+    \begin{threeparttable}
+    {
+    % \scalebox{1.0}
+    \resizebox{\columnwidth}{!}
+    {
+	\begin{tabular}{lccccccc|g}
+            \toprule[0.8pt]
+            \multirow{2}{*}{방법} & {\textbf{Adult}} &{\textbf{Default}} & \textbf{Shoppers} & {\textbf{Magic}} &   {\textbf{Beijing}} & {\textbf{News}} & {\textbf{Diabetes}} & {\textbf{평균 개선율}} \\
+            \cmidrule{2-9} 
+            & AUC $\uparrow$ & AUC $\uparrow$ &  AUC $\uparrow$ &  AUC $\uparrow$  & RMSE $\downarrow$ &  RMSE $\downarrow$ & AUC $\uparrow$ & \%  \\
+            \midrule 
+            XGBoost로 예측 & $92.7$ & $77.0$ & $92.6$  & ${94.6}$  & $0.423$ & ${0.842}$ & ${70.4}$ & $0.0$ \\
+            \midrule
+            \tabsyn으로 대치  & ${93.1}$ & ${86.7}$ & $\redbf{96.5}$ & ${91.3}$ &  $\redbf{0.386}$ & ${0.818}$ & ${66.6}$ & ${4.99}$
+            \\ 
+            \method\ + \cfg\ \xspace $(\omega=0.0)$로 대치  & ${92.5}$ & ${91.6}$ & ${95.7}$ & ${92.5}$ &  ${0.424}$ & ${0.828}$ & ${66.0}$ & ${3.76}$
+            \\ 
+            \method\ + \cfg\ \xspace $(\omega=0.6)$로 대치 & $\redbf{93.2}$ & $\redbf{91.7}$ & ${96.4}$ & $\redbf{93.0}$ &  ${0.414}$ & $\redbf{0.815}$ & $\redbf{66.9}$ & $\redbf{5.60}$
+            \\ 
+		\bottomrule[1.0pt] 
+		\end{tabular}
+  }
+  }
+	\end{threeparttable}
+\end{table}

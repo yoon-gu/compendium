@@ -1,0 +1,31 @@
+\begin{table}[!t] 
+    \centering
+    \caption{주요 지표에서 \method와 기준 모델의 성능 비교. 각 열은 일곱 개 데이터셋에 걸친 지표별 평균 성능과 표준편차(std.)를 나타낸다. \textcolor{brickred}{\textbf{굵은 글씨}}는 지표별 최고 점수를 표시한다.}  
+    \label{tbl:exp-all}
+    \small
+    {
+    \resizebox{\columnwidth}{!}
+    {
+        \begin{tabular}{lccccccc|ccc}
+            \toprule[0.8pt]
+            {방법} & \textbf{Shape}$\downarrow$ & \textbf{Trend}$\downarrow$ & $\alpha$-\textbf{Precision}$\uparrow$ & $\beta$-\textbf{Recall}$\uparrow$ & \textbf{Detection}$\uparrow$ & \textbf{MLE div}$\downarrow$ \\
+            \midrule 
+            CTGAN    & $15.99${\tiny$\pm4.72$}  & $16.36${\tiny$\pm15.72$}  & $82.40${\tiny$\pm13.19$}  & $23.11${\tiny$\pm10.45$} & $64.44${\tiny$\pm10.72$} & $23.73${\tiny$\pm39.80$} \\
+            TVAE     & $15.97${\tiny$\pm16.26$}  & $16.43${\tiny$\pm16.82$} & $75.85${\tiny$\pm28.99$} & $25.32${\tiny$\pm10.00$} & $52.50${\tiny$\pm31.13$} & $20.15${\tiny$\pm27.89$} \\
+            GOGGLE  & $17.91${\tiny$\pm18.07$}  & $28.18${\tiny$\pm25.33$} & $70.82${\tiny$\pm26.24$} & $9.78${\tiny$\pm6.62$} & $33.79${\tiny$\pm34.33$} & $42.06${\tiny$\pm51.94$}  \\
+            GReaT    & $14.20${\tiny$\pm14.71$}  & $40.52${\tiny$\pm46.25$}  & $80.87${\tiny$\pm8.12$} & $42.86${\tiny$\pm4.42$} & $51.18${\tiny$\pm12.41$} & $13.31${\tiny$\pm23.03$} \\
+            STaSy    & $7.72${\tiny$\pm7.01$} & $7.77${\tiny$\pm6.43$} & $88.91${\tiny$\pm2.98$} & $42.32${\tiny$\pm8.66$} & $60.83${\tiny$\pm10.98$} & $10.95${\tiny$\pm21.64$} \\
+            CoDi & $21.56${\tiny$\pm21.59$} & $23.23${\tiny$\pm23.35$}  & $84.29${\tiny$\pm11.75$} & $27.12${\tiny$\pm$} &  $34.35${\tiny$\pm32.21$} & $30.18${\tiny$\pm32.01$} \\
+            TabDDPM  & $16.93${\tiny$\pm19.47$}  & $11.95${\tiny$\pm13.44$} & $72.48${\tiny$\pm43.18$} & $35.44${\tiny$\pm26.17$} & $70.44${\tiny$\pm44.19$} & $11.95${\tiny$\pm16.88$} \\
+            TabSyn & $1.35${\tiny$\pm1.44$}  & $2.33${\tiny$\pm2.39$} & ${97.86}$\tiny${\pm1.58}$ & ${46.77}$\tiny${\pm8.30}$ & $91.56${\tiny$\pm15.27$}  & $6.78${\tiny$10.54$}\\
+            \midrule
+            \method & 
+            $\redbf{1.17}${\tiny$\redbf{\pm1.26}$}  & 
+            $\redbf{1.80}$\tiny$\redbf{\pm1.85}$ & $\redbf{98.22}$\tiny$\redbf{\pm1.35}$ & 
+            $\redbf{49.40}$\tiny$\redbf{\pm6.62}$ & $\redbf{97.87}${\tiny$\redbf{\pm2.34}$} & $\redbf{5.71}${\tiny$\redbf{\pm12.27}$} \\
+            개선율 &  ${13.32\%}$ & ${22.64\%}$ & ${0.37\%}$ & ${5.62\%} $  & ${6.89\%}$ & ${15.8\%}$ \\
+		\bottomrule[1.0pt] 
+		\end{tabular}
+  }
+  }
+\end{table}

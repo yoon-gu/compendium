@@ -1,0 +1,28 @@
+\begin{table}[t!]  
+    \centering
+    \caption{DCR 점수. 생성된 데이터 샘플이 테스트 세트보다 학습 세트에 더 가까울 확률을 나타낸다. 점수가 $50\%$에 가까울수록 바람직하다.
+    \textcolor{brickred}{\textbf{굵은 글씨}}는 데이터셋별 최고 점수를 표시한다.
+    }
+    \label{tbl:dcr}
+    \small
+    \begin{threeparttable}
+    {
+    \resizebox{\columnwidth}{!}
+    {
+        \begin{tabular}{lcccccc}
+            \toprule[0.8pt]
+             \textbf{방법} & \textbf{Adult} & \textbf{Default} & \textbf{Shoppers} & \textbf{Beijing} & \textbf{News} &
+             \textbf{Diabetes} \\
+            \midrule 
+            STaSy & $50.33$\%{\tiny$\pm0.19$}  & $50.23$\%{\tiny$\pm0.09$} & $51.53$\%{\tiny$\pm0.16$} & $50.59$\%{\tiny$\pm0.29$}  & \redbf{$50.59$\%{\tiny$\pm0.14$}}  & OOM \\
+            CoDi  & $49.92$\%{\tiny$\pm0.18$}  & $51.82$\%{\tiny$\pm0.26$} & $51.06$\%{\tiny$\pm0.18$} & $50.87$\%{\tiny$\pm0.11$}  & $50.79$\%{\tiny$\pm0.23$}  & $51.12$\%{\tiny$\pm0.19$} \\
+            TabDDPM & $51.14$\%{\tiny$\pm0.18$}  & $52.15$\%{\tiny$\pm0.20$} & $63.23$\%{\tiny$\pm0.25$} & $80.11$\%{\tiny$\pm2.68$}  & $79.31$\% {\tiny$\pm0.29$}  & $37.76$\% {\tiny$\pm0.23$}   \\
+            \tabsyn & $50.94$\%{\tiny$\pm0.17$}  & $51.20$\%{\tiny$\pm0.18$} & $52.90$\% {\tiny$\pm0.22$} & \redbf{$50.37$\%{\tiny$\pm 0.13$}}  & $50.85$\% {\tiny$\pm0.33$}  & $50.62$\% {\tiny$\pm0.28$} \\
+            \midrule 
+            \method & \redbf{$50.10$\%{\tiny$\pm0.32$}} & \redbf{$51.11$\%{\tiny$\pm0.36$}} & \redbf{$50.24$\% {\tiny$\pm0.62$}}& $50.50$\% {\tiny$\pm0.36$} & $51.04$\% {\tiny$\pm.32$} & \redbf{$50.43$\% {\tiny$\pm0.18$}} \\
+		\bottomrule[1.0pt] 
+        \end{tabular}
+    }
+    }
+    \end{threeparttable}
+\end{table}

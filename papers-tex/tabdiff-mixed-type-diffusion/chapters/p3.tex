@@ -1,0 +1,127 @@
+\subsection{실험 설정}
+\textbf{데이터셋}. 실험은 일곱 개의 실제 표 형식 데이터셋(tabular dataset) -- Adult, Default, Shoppers, Magic, Faults, Beijing, News, Diabetes -- 에서 수행하며, 각 데이터셋은 수치형 속성과 범주형 속성을 모두 포함한다. 또한 각 데이터셋에는 분류 또는 회귀라는 고유한 기계학습 과제가 하나씩 있다. 데이터셋의 상세 정보는 \Cref{appendix:datasets}에 제시한다.
+
+\textbf{기준 모델}.
+제안하는 \method를 널리 쓰이는 여덟 가지 합성 표 형식 데이터 생성 방법과 비교한다. 이 방법들은 네 그룹으로 나뉜다. 1) GAN 기반 방법: CTGAN~\citep{ctgan}; 2) VAE 기반 방법: TVAE~\citep{ctgan}와 GOGGLE~\citep{goggle}; 3) 자기회귀 언어 모델(autoregressive language model): GReaT~\citep{great}; 4) 확산 기반 방법: STaSy~\citep{stasy}, CoDi~\citep{codi}, TabDDPM~\citep{tabddpm}, TabSyn~\citep{zhang2024mixedtype}.
+
+\textbf{평가 방법}. 선행 방법~\citep{zhang2024mixedtype}을 따라, 세 그룹으로 나뉘는 여덟 가지 지표로 합성 데이터(synthetic data)의 품질을 평가한다 -- 1) \textbf{충실도}: Shape, Trend, $\alpha$-Precision, $\beta$-Recall, Detection은 합성 데이터가 실제 데이터 분포를 얼마나 충실하게 복원하는지 평가한다; 2) \textbf{다운스트림 과제}: 기계학습 효율성(machine learning efficiency, MLE)과 결측값 대치는 모델이 다운스트림 과제를 뒷받침할 잠재력을 드러낸다; 3) \textbf{개인정보 보호}: 최근접 레코드 거리(Distance to Closest Records, DCR) 점수는 합성 데이터가 학습 데이터와 얼마나 가까운지를 측정해 개인정보 보호 수준을 평가한다. 이 모든 지표에 대한 자세한 소개는 \Cref{appendix:metrics}에 있다.
+
+\textbf{구현 세부 사항}. 보고하는 모든 실험 결과는 검증 성능이 가장 좋은 모델로 생성한 합성 데이터를 무작위로 20번 샘플링한 결과의 평균이다. 하드웨어/소프트웨어 정보와 하이퍼파라미터 설정 같은 추가 구현 세부 사항은 \Cref{appendix:implementation_details}에 있다.
+
+\subsection{데이터 충실도와 개인정보 보호}
+\textbf{Shape와 Trend}.
+먼저 Shape와 Trend 지표로 합성 데이터의 충실도를 평가한다. Shape는 합성 데이터가 각 단일 열의 주변 밀도(marginal density)를 포착하는 능력을 측정하고, Trend는 실제 데이터에서 서로 다른 열 사이의 상관관계를 재현하는 능력을 평가한다.
+
+% \looseness=-1
+데이터셋별로 측정한 Shape와 Trend 지표의 상세 결과는 각각 \Cref{tbl:exp-shape,tbl:exp-trend}에 제시한다.
+Shape 지표에서 \method는 일곱 개 데이터셋 중 다섯 개에서 모든 기준 모델을 능가하며, 현재 최고 성능 방법인 \tabsyn을 평균 $13.3\%$ 앞선다. 이는 \method가 다양한 데이터셋에서 개별 속성의 주변 분포를 유지하는 데 뛰어남을 보여 준다.
+Trend 지표에서 \method는 모든 기준 모델을 일관되게 능가하며 \tabsyn을 $22.6\%$ 앞선다. 이 큰 향상은 \method가 이전 방법들보다 열과 열 사이의 관계를 훨씬 잘 포착함을 시사한다. 특히 \method는 더 크고 범주형 비중이 높은 데이터셋인 Diabetes에서도 강한 성능을 유지하며, Shape와 Trend 모두에서 가장 경쟁력 있는 기준 모델을 $35\%$ 넘게 앞선다. 이처럼 뛰어난 성능은 우리 모델이 더 높은 차원과 이산 특성을 지닌 데이터셋을 모델링할 수 있음을 보여 준다.
+
+\textbf{추가 충실도 지표}. 나아가 $\alpha$-precision, $\beta$-recall, CS2T 점수로 충실도를 평가한다. 평균적으로 \method는 이 세 지표 모두에서 다른 방법들을 능가한다. 이 세 가지 추가 충실도 지표의 결과는~\Cref{appendix:alpha_beta_dcr}에 제시한다.
+
+
+\textbf{데이터 개인정보 보호}. 개인정보를 보호하는 능력은 합성 데이터를 평가할 때 또 하나의 중요한 요소다. 합성 데이터가 개별 실제 데이터 예시를 복사(또는 약간 수정)한 것이 아니라 데이터 분포 매니폴드에서 균일하게 샘플링되기를 바라기 때문이다. 이 절에서는 최근접 레코드 거리(DCR) 점수 지표~\citep{zhang2024mixedtype}를 사용한다. 이 지표는 합성 예시의 최근접 이웃이 학습 집합이 아닌 홀드아웃(holdout) 집합에서 나올 확률을 측정한다.
+
+지면 제약으로 인해, 추가 충실도 지표와 데이터 개인정보 보호 지표에 대한 설명 및 해당 실험은 \Cref{appendix:metrics,appendix:detailed_experiment_results}로 미룬다.
+
+\subsection{다운스트림 과제 성능}
+\label{sec:downstream_tasks}
+
+\input{tables/shape}
+\input{tables/trend}
+\input{tables/mle}
+\textbf{기계학습 효율성.} 고품질 합성 데이터의 핵심 장점은 실제 데이터셋을 대신하는 익명화된 대리물로 쓰여 분류·회귀 같은 다운스트림 과제에서 효과적인 학습을 뒷받침할 수 있다는 점이다. 합성 테이블이 다운스트림 과제 학습을 뒷받침하는 능력은 기계학습 효율성(MLE)으로 측정한다. 확립된 프로토콜 \citep{stasy, codi, ctgan}을 따라, 먼저 실제 데이터셋을 학습 집합과 테스트 집합으로 나눈 뒤 주어진 생성 모델을 실제 학습 집합으로 학습시킨다. 이어서 모델에서 실제 학습 집합과 같은 크기의 합성 데이터셋을 샘플링하고, 이를 사용해 XGBoost 분류기 또는 XGBoost 회귀기~\citep{xgboost}를 학습시킨다. 마지막으로 이 기계학습 모델들을 실제 테스트 집합으로 평가해, 분류 과제에서는 AUC 점수를, 회귀 과제에서는 RMSE를 계산한다.
+
+\Cref{tbl:exp-mle}에 제시한 MLE 결과에 따르면, \method는 모든 데이터셋에서 일관되게 최고 또는 두 번째 성능을 달성하며, 가장 높은 평균 성능으로 가장 경쟁력 있는 기준 모델 \tabsyn을 $15.0\%$ 앞선다. 이는 우리 방법이 다운스트림 기계학습 과제 학습과 가장 관련 깊은 실제 데이터의 핵심 특성을 포착하고 재현하는 능력이 뛰어남을 보여 준다. 다만 \method가 MLE에서 강한 성능을 보이기는 하지만, 데이터 충실도 지표에서는 성능이 서로 다른 방법들이 매우 비슷한 MLE 점수를 받을 수 있음을 관찰했다. 이는 현재 설정에서 평가한 MLE 점수가 데이터 품질의 신뢰할 만한 지표가 아닐 수 있음을 시사한다. 따라서~\Cref{appendix:detailed_experiment_results}에서 추가 품질 지표로 MLE를 보완하며, 이 지표들은 \method의 우수한 성능을 더 잘 드러낸다.
+
+\input{tables/impute}
+
+\textbf{결측값 대치.}
+나아가 결측값 대치 과제를 통해 \method의 조건부 생성 능력을 평가한다. \citet{zhang2024mixedtype}의 접근을 따라, 각 데이터셋 고유의 분류/회귀 과제를 대치 과제로 취급한다. 구체적으로, 각 테이블에 대해 학습 집합으로 생성 모델을 학습시켜 나머지 열을 조건으로 대상 열을 생성하게 한다. 대치 성능은 모델이 테스트 집합의 대상 열을 복원하는 정확도로 측정한다.
+이 과제에 분류기 없는 유도를 구현하는 것은 간단하다. 조건부 모델은 앞의 무조건부 생성 과제에서 모든 열로 학습시킨 무조건부 \method로 근사한다. 무조건부 모델로는 훨씬 작은 노이즈 제거 네트워크(denoising network)를 써서 대상 열만으로 \method를 학습시킨다. 상세한 구현은 \Cref{appendix:implementation_details}에, 결과는 \Cref{tbl:exp-impute}에 제시한다.
+
+결과에서 보듯이, \method는 일곱 개 데이터셋 중 다섯 개에서 \tabsyn보다 높은 대치 정확도를 달성하며, 생성 모델이 아닌 XGBoost 분류기보다 평균 $5.60\%$ 향상된다. 이는 \method가 조건부 표 형식 데이터 생성에서 뛰어난 능력을 지녔음을 나타낸다. 또한 모델이 $\omega=0.0$(CFG를 쓰지 않은 \method와 동일)보다 $\omega=0.6$에서 일관되게 더 좋은 성능을 보임을 실험으로 확인해, 우리 CFG 프레임워크의 효과를 입증한다.
+
+\subsection{제거 실험}
+\label{sec:ablation}
+\begin{figure}[t]
+\begin{minipage}[h]{0.45\textwidth} % Right column (Table)
+    \centering
+    \small
+    \begin{threeparttable}
+    {
+    % \resizebox{\columnwidth}{!}
+    {
+    \begin{tabular}{p{0.52\textwidth}p{0.1\textwidth}p{0.1\textwidth}} % Adjust the column widths here
+        \toprule[0.8pt]
+        \textbf{방법} & \textbf{Shape} & \textbf{Trend}  \\
+        \midrule
+        \tabsyn  & ${1.35}$ & ${2.33} $ \\
+        \midrule
+        \method-Fix.+Det.  & ${1.39}$ & ${2.29}$ \\
+        \method-Fix.+Sto.  & ${1.20}$ & ${1.93}$ \\
+        \method-Learn.+Det.  & ${1.24}$ & ${1.92}$ \\
+        \method-Learn.+Sto.  & ${\redbf{1.17}}$ & ${\redbf{1.80}}$ \\
+        \bottomrule[1.0pt]
+    \end{tabular}
+    }
+
+    \captionof{table}{확률적 샘플러와 학습 가능한 노이즈 스케줄에 대한 제거 실험.
+    }\label{tbl:exp-ablt}
+    }
+    \end{threeparttable}
+\end{minipage}
+\hspace{0.01\textwidth}
+\begin{minipage}[h]{0.54\textwidth} % Left column (Figure)
+    \centering
+    % \vspace{-5pt}
+    \includegraphics[width=1.0\linewidth]{figures/loss.pdf}
+    \vspace{-15pt} % Adjust this value to fine-tune spacing
+    \captionof{figure}{적응적으로 학습 가능한 노이즈 스케줄은 학습 손실을 줄인다.}
+    \label{fig:ablation}
+\end{minipage}
+\end{figure}
+
+\textbf{확률적 샘플러.}
+\Cref{sec:sampling with stochastic sampler}에서 논의한 확률적 샘플러의 효과를 평가하기 위해 제거 실험을 수행한다. 결과는 \Cref{tbl:exp-ablt}에 제시한다. `Det.'와 `Sto.'는 각각 결정론적 샘플러와 확률적 샘플러의 약어로 쓴다. 결정론적 샘플러는 \citet{vp, edm}에 기술된 일반적인 확산 역방향 과정을 가리키며, 일련의 결정론적 ODE 단계로 이루어진다. \Cref{tbl:exp-ablt}에 따르면, 고정된 노이즈 스케줄과 학습 가능한 노이즈 스케줄 모두에서, 학습 가능한 노이즈 스케줄을 켰는지와 무관하게, 확률적 샘플러를 쓴 \method는 충실도 지표 Shape와 Trend에서 결정론적 샘플러를 일관되게 능가한다. 이는 역방향 확산 샘플링 중 디코딩 오차를 줄이는 데 추가적인 확률성이 효과적임을 확인해 준다.
+
+\textbf{적응적으로 학습 가능한 노이즈 스케줄.} 다음으로, 우리의 적응적으로 학습 가능한 노이즈 스케줄(learnable noise schedule)의 효과를 평가하기 위해 제거 실험을 수행한다. 학습 가능한 스케줄을 쓴 모델을 학습 불가능한 노이즈 스케줄을 쓴 모델과 비교하는데, 후자에서는 수치형 특성의 노이즈 파라미터를 \Cref{eq:power_mean}에서 $\rho_i\equiv7, \, \forall i$로, 수치형 특성에 대해서는 \Cref{eq:log_linear}에서 $k_j\equiv1, \forall j$로 고정한다. 이 두 모델을 각각 `Learn.'과 `Fix.'라 부른다. \Cref{tbl:exp-ablt}의 결과에 따르면, 학습 가능한 노이즈 스케줄은 확률적 샘플러를 켰는지와 무관하게, 특히 Trend에서 성능을 크게 향상시킨다. 나아가 Adult 데이터셋에서 두 모델의 학습 손실 변화를 \Cref{fig:ablation}에 그려 학습 과정을 자세히 살펴본다. 그림에 따르면, 학습 가능한 스케줄(주황색 곡선)은 \Cref{eq:loss}의 수치형 손실과 범주형 손실을 모두 크게 줄인다.
+
+
+\subsection{합성 데이터 시각화}
+\begin{figure}[t]
+    \centering
+    \includegraphics[width = 1.0\linewidth]{figures/vis_1d.pdf}
+    \caption{생성된 데이터의 주변 밀도를 실제 데이터와 비교한 시각화. 위와 가운데: 개별 수치형 열; 아래: 개별 범주형 열.}
+    \vspace{-10pt}
+    \label{fig:1d}
+\end{figure}
+
+\begin{wrapfigure}[18]{r}{0.5\textwidth}
+\vspace{-20pt}
+\begin{center}
+   \centering
+    \includegraphics[width=1.0\linewidth]{figures/heatmap.pdf}
+    \caption{열 쌍 상관관계 히트맵. 값은 오차율을 나타낸다(밝을수록 좋다).}
+    \label{fig:heatmap}
+\end{center}
+\vspace{-5pt}
+\end{wrapfigure}
+
+네 가지 모델---CoDi, TabDDPM, \tabsyn, 그리고 우리의 \method---과 네 가지 데이터셋 Adult, Beijing, Magic, Shoppers에 걸쳐 단일 열 주변 분포와 열 쌍 상관관계를 비교하는 포괄적인 시각화를 제시한다. \Cref{fig:1d}에서는 선택한 수치형 특성에 대한 1차원 커널 밀도 추정(kernel density estimation, KDE) 곡선과 선택한 범주형 특성에 대한 히스토그램을 함께 보인다. 그림에 따르면 \method\ 샘플의 밀도가 실제 데이터의 밀도와 가장 가깝게 일치하며, 이는 \method가 원래의 분포 패턴을 포착하는 능력을 잘 보여 준다. 또한 \Cref{fig:heatmap}에는 각 열 쌍의 상관관계 오차율을 나타내는 상관관계 히트맵을 포함한다. 이 그림들은 \method가 실제 상관관계 점수에 가장 가깝게 일치함을 일관되게 보여 주며, 실제 데이터의 열별 상관관계를 포착하는 뛰어난 능력을 드러낸다.
+
+\vspace{-5pt}
+\section{결론}
+\vspace{-5pt}
+이 논문에서는 고품질 합성 데이터를 생성하기 위한 혼합형 확산 프레임워크인 \method를 소개했다. \method는 혼합 확산 과정을 결합해 수치형 특성과 범주형 특성을 각자의 본래 형식 그대로 다룬다. 특성들의 서로 다른 분포와 그 상호 관계를 다루기 위해, 학습 가능한 열별 노이즈 스케줄과 확률적 샘플러를 비롯한 몇 가지 핵심 혁신을 추가로 도입했다. 다양한 데이터셋과 지표로 광범위한 실험을 수행해 \method를 기존 접근법들과 포괄적으로 비교했다. 그 결과는 \method가 원래 데이터 분포를 학습하고, 다운스트림 과제를 뒷받침할 충실하고 다양한 합성 데이터를 생성하는 데 뛰어난 능력을 지녔음을 보여 준다.
+
+\section*{감사의 글}
+
+NSF 과제 번호 OAC-1835598 (CINES), CCF-1918940 (Expeditions), DMS-2327709 (IHBEM), IIS-2403318 (III)의 지원과 Stanford Data Applications Initiative, Wu Tsai Neurosciences Institute, Stanford Institute for Human-Centered AI, Chan Zuckerberg Initiative, Amazon, Genentech, GSK, Hitachi, SAP, UCB의 지원에 깊이 감사드린다.
+또한 ARO (W911NF-21-1-0125), ONR (N00014-23-1-2159), Chan Zuckerberg Biohub의 지원에도 깊이 감사드린다.
+Minkai Xu는 Sequoia Capital Stanford Graduate Fellowship의 아낌없는 지원에 감사드린다.
+
+\bibliography{iclr2025_conference}
+\bibliographystyle{iclr2025_conference}
+
+\newpage

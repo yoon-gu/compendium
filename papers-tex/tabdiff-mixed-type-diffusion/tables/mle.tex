@@ -1,0 +1,49 @@
+\begin{table}[t] 
+    \centering
+    \caption{\textbf{MLE}(기계학습 효율성, Machine Learning Efficiency) 평가: 분류 과제에는 AUC를, 회귀 과제에는 RMSE를 사용한다. 
+    } 
+    \label{tbl:exp-mle}
+    \small
+    \begin{threeparttable}
+    {
+    \resizebox{\columnwidth}{!}
+    {
+        \begin{tabular}{lccccccc|g}
+            \toprule[0.8pt]
+            \multirow{2}{*}{방법} & {\textbf{Adult}} &{\textbf{Default}} & \textbf{Shoppers} & {\textbf{Magic}} &   {\textbf{Beijing}} & {\textbf{News}}$^1$ & {\textbf{Diabetes}} & {\textbf{평균 격차}} \\
+            \cmidrule{2-9} 
+            & AUC $\uparrow$ & AUC $\uparrow$ &  AUC $\uparrow$ &  AUC $\uparrow$  & RMSE $\downarrow$ &  RMSE $\downarrow$ & AUC $\uparrow$ & $\%$ \\
+            \midrule 
+            실제 데이터 & $.927${\tiny$\pm.000$} & $.770${\tiny$\pm.005$} & $.926${\tiny$\pm.001$}  & $.946${\tiny$\pm.001$}  & $.423${\tiny$\pm.003$} & $.842${\tiny$\pm.002$} & $.704${\tiny$\pm.002$} & $0.0$  \\
+            \midrule
+            CTGAN & $.886${\tiny$\pm.002$} &$.696${\tiny$\pm.005$} & $.875${\tiny$\pm.009$} & $.855${\tiny$\pm.006$}    & $.902${\tiny$\pm.019$} & $.880${\tiny$\pm.016$} & $.569${\tiny$\pm.004$}  & $23.7$ \\
+            TVAE  & $.878${\tiny$\pm.004$} &$.724 ${\tiny$\pm.005$} & $.871${\tiny$\pm.006$} & $.887${\tiny$\pm.003$} & $.770${\tiny$\pm.011$} & $1.01${\tiny$\pm.016$} & $.594${\tiny$\pm.009$}  & $20.2$  \\
+            GOGGLE & $.778${\tiny$\pm.012$} & $.584${\tiny$\pm.005$} & $.658${\tiny$\pm.052$} & $.654${\tiny$\pm.024
+            $}  & $1.09${\tiny$\pm.025$} & $.877${\tiny$\pm.002$} & $.475${\tiny$\pm.008$}  & $42.1$  \\
+            GReaT & $.913${\tiny$\pm.003$} &$.755${\tiny$\pm.006$} & $.902${\tiny$\pm.005$} & $.888${\tiny$\pm.008$}  & $.653${\tiny$\pm.013$} & OOM  & OOM & $13.3$  \\
+            STaSy  & $.906${\tiny$\pm.001$} & $.752${\tiny$\pm.006$} & $.914${\tiny$\pm.005$} & $.934${\tiny$\pm.003$}  & $.656${\tiny$\pm.014$} & $.871${\tiny$\pm.002$} & OOM & $10.9$  \\ 
+            CoDi & $.871${\tiny$\pm.006$} & $.525${\tiny$\pm.006$} & $.865${\tiny$\pm.006$} & $.932${\tiny$\pm.003$}   & $.818${\tiny$\pm.021$} & $1.21${\tiny$\pm.005$} & $.505${\tiny$\pm.004$} & $30.2$  \\
+            TabDDPM & $.907${\tiny$\pm.001$}  & $.758${\tiny$\pm.004$}& $.918${\tiny$\pm.005$} & $.935${\tiny$\pm.003$} & $.592${\tiny$\pm.011$}& $4.86${\tiny$\pm3.04$} & $.521${\tiny$\pm.008$} & $11.95$ \\
+            \tabsyn & 
+            ${.909}${\tiny${\pm.001}$} & 
+            $\redbf{.763}${\tiny$\redbf{\pm.002}$} & 
+            ${.914}${\tiny${\pm.004}$} & 
+            $\redbf{.937}${\tiny$\redbf{\pm.002}$} &  
+            ${.580}${\tiny$\pm.009$} & 
+            $\redbf{.862}${\tiny$\redbf{\pm.024}$} & 
+            ${.684}${\tiny${\pm.002}$} & 
+            ${6.78}$ \\
+            \midrule
+            \method & 
+            $\redbf{.912}${\tiny$\redbf{\pm.002}$} & 
+            $\redbf{.763}${\tiny$\redbf{\pm.005}$} & $\redbf{.921}${\tiny$\redbf{\pm.004}$} & ${.936}${\tiny${\pm.003}$} &  
+            $\redbf{.555}${\tiny$\redbf{\pm.013}$} & 
+            ${.866}${\tiny${\pm.021}$} & 
+            $\redbf{.689}${\tiny$\redbf{\pm.016}$} & 
+            $\redbf{5.76}$ \\
+		\bottomrule[1.0pt] 
+		\end{tabular}
+  }
+  }
+\end{threeparttable}
+\end{table}

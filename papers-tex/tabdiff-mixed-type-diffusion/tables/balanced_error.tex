@@ -1,0 +1,41 @@
+\begin{figure}[t]
+\begin{minipage}[h]{0.60\textwidth} % Right column (Table)
+    \centering
+    \small
+    \begin{threeparttable}
+    { 
+    {
+    \begin{tabular}{lcccc}
+        \toprule[0.8pt]
+        \textbf{방법} & \textbf{Shape} & \textbf{Trend} & \textbf{Shape 표준편차} & \textbf{Trend 표준편차}  \\
+        \midrule
+        \tabsyn  & ${0.81}$ & ${1.93}$ & ${1.01}$ & ${0.88}$ \\
+        \midrule
+        \method-Fixed  & ${0.74}$ & ${1.73}$ & ${0.42}$ & ${0.75}$ \\
+        \method-Learn.  & $\redbf{0.63}$ & $\redbf{1.49}$ & $\redbf{0.29}$ & $\redbf{0.64}$ \\
+        \bottomrule[1.0pt]
+    \end{tabular}
+    }
+
+    \captionof{table}{열별 학습 편향 평가.
+    }\label{tbl:exp-balanced_error}
+    }
+    \end{threeparttable}
+\end{minipage}
+\hspace{0.01\textwidth}
+\begin{minipage}[h]{0.39\textwidth} % Left column (Figure)
+    \centering
+    \includegraphics[width=1.0\linewidth]{figures/balanced_error/balanced_shape.pdf}
+    \vspace{-20pt} % Adjust this value to fine-tune spacing
+    \captionof{figure}{학습 가능한 스케줄을 쓴 \method는 Shape 성능이 더 고르다.}
+    \label{fig:balanced_error_shape}
+\end{minipage}
+\begin{minipage}[h]{\textwidth} % Left column (Figure)
+    \centering
+    \vspace{5pt}
+    \includegraphics[width=0.6\linewidth]{figures/balanced_error/balanced_trend.pdf}
+    \vspace{-5pt}
+    \captionof{figure}{학습 가능한 스케줄을 쓴 \method는 Trend 성능이 더 고르다.}
+    \label{fig:balanced_error_trend}
+\end{minipage}
+\end{figure}

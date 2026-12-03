@@ -1,0 +1,42 @@
+\begin{figure}[t!]
+\begin{minipage}[h]{0.63\textwidth} % Right column (Table)
+    \centering
+    \small
+    \begin{threeparttable}
+    { 
+    {
+    \begin{tabular}{lccc}
+        \toprule[0.8pt]
+        \textbf{방법} & \textbf{Adult} & \textbf{Default} & \textbf{Beijing} \\
+        \midrule
+        \tabsyn\ (Shape)  & ${1.31}${\tiny$\realredbf{\pm0.64}$} & $\redbf{1.17}${\tiny$\realredbf{\pm0.21}$} & ${2.69}${\tiny$\realredbf{\pm1.44}$} \\
+        \tabsyn\ (Trend)  & ${2.73}${\tiny$\realredbf{\pm0.98}$} & ${5.05}${\tiny$\realredbf{\pm2.22}$} & ${5.05}${\tiny$\realredbf{\pm1.88}$} \\
+        \midrule
+        \method\ (Shape)  & $\redbf{0.65}${\tiny${\pm0.08}$} & ${1.19}${\tiny${\pm0.12}$} & $\redbf{1.07}${\tiny${\pm0.6}$}  \\
+        \method\ (Trend)  & $\redbf{1.47}${\tiny${\pm0.18}$} & $\redbf{2.46}${\tiny${\pm0.62}$} & $\redbf{2.61.}${\tiny${\pm0.20}$} \\
+        \bottomrule[1.0pt]
+    \end{tabular}
+    }
+
+    \captionof{table}{서로 다른 학습 실행 간 모델의 일관성.
+    }\label{tbl:consistency_across_different_training_runs}
+    }
+    \end{threeparttable}
+\end{minipage}
+\hspace{0.01\textwidth}
+\begin{minipage}[h]{0.36\textwidth} % Left column (Figure)
+    \centering
+    \includegraphics[width=1.0\linewidth]{figures/tabddpm_collapse/diabetes_loss.pdf}
+    \vspace{-20pt} % Adjust this value to fine-tune spacing
+    \captionof{figure}{TabDDPM은 Diabetes에서 수렴하지 못했다.}
+    \label{fig:tabddpm_diabetes_loss}
+\end{minipage}
+\begin{minipage}[h]{\textwidth} % Left column (Figure)
+    \centering
+    \vspace{5pt}
+    \includegraphics[width=\textwidth]{figures/tabddpm_collapse/Diabetes1dKDE_tabddpm.pdf}
+    \vspace{-5pt}
+    \captionof{figure}{TabDDPM은 Diabetes에서 의미 있는 샘플을 생성하지 못했다.}
+    \label{fig:tabddpm_density_diabetes}
+\end{minipage}
+\end{figure}

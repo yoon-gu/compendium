@@ -1,0 +1,169 @@
+\begin{thebibliography}{32}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Alaa et~al.(2022)Alaa, Van~Breugel, Saveliev, and van~der Schaar]{faithful}
+Ahmed Alaa, Boris Van~Breugel, Evgeny~S Saveliev, and Mihaela van~der Schaar.
+\newblock How faithful is your synthetic data? sample-level metrics for evaluating and auditing generative models.
+\newblock In \emph{International Conference on Machine Learning}, pp.\  290--306. PMLR, 2022.
+
+\bibitem[Assefa et~al.(2021)Assefa, Dervovic, Mahfouz, Tillman, Reddy, and Veloso]{privacy}
+Samuel~A. Assefa, Danial Dervovic, Mahmoud Mahfouz, Robert~E. Tillman, Prashant Reddy, and Manuela Veloso.
+\newblock Generating synthetic data in finance: Opportunities, challenges and pitfalls.
+\newblock In \emph{Proceedings of the First ACM International Conference on AI in Finance}, ICAIF '20. Association for Computing Machinery, 2021.
+\newblock ISBN 9781450375849.
+
+\bibitem[Austin et~al.(2021)Austin, Johnson, Ho, Tarlow, and Van Den~Berg]{d3pm}
+Jacob Austin, Daniel~D Johnson, Jonathan Ho, Daniel Tarlow, and Rianne Van Den~Berg.
+\newblock Structured denoising diffusion models in discrete state-spaces.
+\newblock \emph{Advances in Neural Information Processing Systems}, 34:\penalty0 17981--17993, 2021.
+
+\bibitem[Borisov et~al.(2023)Borisov, Sessler, Leemann, Pawelczyk, and Kasneci]{great}
+Vadim Borisov, Kathrin Sessler, Tobias Leemann, Martin Pawelczyk, and Gjergji Kasneci.
+\newblock Language models are realistic tabular data generators.
+\newblock In \emph{The Eleventh International Conference on Learning Representations}, 2023.
+
+\bibitem[Chawla et~al.(2002)Chawla, Bowyer, Hall, and Kegelmeyer]{smote}
+Nitesh~V Chawla, Kevin~W Bowyer, Lawrence~O Hall, and W~Philip Kegelmeyer.
+\newblock Smote: synthetic minority over-sampling technique.
+\newblock \emph{Journal of artificial intelligence research}, 16:\penalty0 321--357, 2002.
+
+\bibitem[Chen \& Guestrin(2016)Chen and Guestrin]{xgboost}
+Tianqi Chen and Carlos Guestrin.
+\newblock Xgboost: A scalable tree boosting system.
+\newblock In \emph{Proceedings of the 22nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining}, pp.\  785--794, 2016.
+
+\bibitem[Dhariwal \& Nichol(2021)Dhariwal and Nichol]{dhariwal2021diffusion}
+Prafulla Dhariwal and Alexander~Quinn Nichol.
+\newblock Diffusion models beat {GAN}s on image synthesis.
+\newblock In A.~Beygelzimer, Y.~Dauphin, P.~Liang, and J.~Wortman Vaughan (eds.), \emph{Advances in Neural Information Processing Systems}, 2021.
+
+\bibitem[Fonseca \& Bacao(2023)Fonseca and Bacao]{fonseca2023tabular}
+Joao Fonseca and Fernando Bacao.
+\newblock Tabular and latent space synthetic data generation: a literature review.
+\newblock \emph{Journal of Big Data}, 10\penalty0 (1):\penalty0 115, 2023.
+
+\bibitem[Hernandez et~al.(2022)Hernandez, Epelde, Alberdi, Cilla, and Rankin]{privacy_health}
+Mikel Hernandez, Gorka Epelde, Ane Alberdi, Rodrigo Cilla, and Debbie Rankin.
+\newblock Synthetic data generation for tabular health records: A systematic review.
+\newblock \emph{Neurocomputing}, 493:\penalty0 28--45, 2022.
+
+\bibitem[Ho \& Salimans(2022)Ho and Salimans]{ho2022classifierfreediffusionguidance}
+Jonathan Ho and Tim Salimans.
+\newblock Classifier-free diffusion guidance.
+\newblock \emph{arXiv preprint arXiv:2207.12598}, 2022.
+
+\bibitem[Ho et~al.(2020)Ho, Jain, and Abbeel]{ddpm}
+Jonathan Ho, Ajay Jain, and Pieter Abbeel.
+\newblock Denoising diffusion probabilistic models.
+\newblock In \emph{Proceedings of the 34th International Conference on Neural Information Processing Systems}, pp.\  6840--6851, 2020.
+
+\bibitem[Karras et~al.(2022)Karras, Aittala, Aila, and Laine]{edm}
+Tero Karras, Miika Aittala, Timo Aila, and Samuli Laine.
+\newblock Elucidating the design space of diffusion-based generative models.
+\newblock In \emph{Proceedings of the 36th International Conference on Neural Information Processing Systems}, pp.\  26565--26577, 2022.
+
+\bibitem[Kim et~al.(2022)Kim, Lee, Shin, Park, Kim, Park, and Cho]{sos}
+Jayoung Kim, Chaejeong Lee, Yehjin Shin, Sewon Park, Minjung Kim, Noseong Park, and Jihoon Cho.
+\newblock Sos: Score-based oversampling for tabular data.
+\newblock In \emph{Proceedings of the 28th ACM SIGKDD Conference on Knowledge Discovery and Data Mining}, pp.\  762--772, 2022.
+
+\bibitem[Kim et~al.(2023)Kim, Lee, and Park]{stasy}
+Jayoung Kim, Chaejeong Lee, and Noseong Park.
+\newblock Stasy: Score-based tabular data synthesis.
+\newblock In \emph{The Eleventh International Conference on Learning Representations}, 2023.
+
+\bibitem[Kingma et~al.(2021)Kingma, Salimans, Poole, and Ho]{vdm}
+Diederik Kingma, Tim Salimans, Ben Poole, and Jonathan Ho.
+\newblock Variational diffusion models.
+\newblock \emph{Advances in neural information processing systems}, 34:\penalty0 21696--21707, 2021.
+
+\bibitem[Kotelnikov et~al.(2023)Kotelnikov, Baranchuk, Rubachev, and Babenko]{tabddpm}
+Akim Kotelnikov, Dmitry Baranchuk, Ivan Rubachev, and Artem Babenko.
+\newblock Tabddpm: Modelling tabular data with diffusion models.
+\newblock In \emph{International Conference on Machine Learning}, pp.\  17564--17579. PMLR, 2023.
+
+\bibitem[Lee et~al.(2023)Lee, Kim, and Park]{codi}
+Chaejeong Lee, Jayoung Kim, and Noseong Park.
+\newblock Codi: Co-evolving contrastive diffusion models for mixed-type tabular synthesis.
+\newblock In \emph{International Conference on Machine Learning}, pp.\  18940--18956. {PMLR}, 2023.
+
+\bibitem[Liu et~al.(2023)Liu, Qian, Berrevoets, and van~der Schaar]{goggle}
+Tennison Liu, Zhaozhi Qian, Jeroen Berrevoets, and Mihaela van~der Schaar.
+\newblock Goggle: Generative modelling for tabular data by learning relational structure.
+\newblock In \emph{The Eleventh International Conference on Learning Representations}, 2023.
+
+\bibitem[Mueller et~al.(2024)Mueller, Gruber, and Fok]{mueller2024continuousdiffusionmixedtypetabular}
+Markus Mueller, Kathrin Gruber, and Dennis Fok.
+\newblock Continuous diffusion for mixed-type tabular data, 2024.
+\newblock URL \url{https://arxiv.org/abs/2312.10431}.
+
+\bibitem[Park et~al.(2018)Park, Mohammadi, Gorde, Jajodia, Park, and Kim]{tablegan}
+Noseong Park, Mahmoud Mohammadi, Kshitij Gorde, Sushil Jajodia, Hongkyu Park, and Youngmin Kim.
+\newblock Data synthesis based on generative adversarial networks.
+\newblock \emph{Proceedings of the VLDB Endowment}, 11\penalty0 (10), 2018.
+
+\bibitem[Rombach et~al.(2022)Rombach, Blattmann, Lorenz, Esser, and Ommer]{ldm}
+Robin Rombach, Andreas Blattmann, Dominik Lorenz, Patrick Esser, and Bj{\"o}rn Ommer.
+\newblock High-resolution image synthesis with latent diffusion models.
+\newblock In \emph{Proceedings of the IEEE/CVF conference on computer vision and pattern recognition}, pp.\  10684--10695, 2022.
+
+\bibitem[Sahoo et~al.(2024)Sahoo, Arriola, Schiff, Gokaslan, Marroquin, Chiu, Rush, and Kuleshov]{mdlm}
+Subham~Sekhar Sahoo, Marianne Arriola, Yair Schiff, Aaron Gokaslan, Edgar Marroquin, Justin~T Chiu, Alexander Rush, and Volodymyr Kuleshov.
+\newblock Simple and effective masked diffusion language models.
+\newblock \emph{arXiv preprint arXiv:2406.07524}, 2024.
+
+\bibitem[Shi et~al.(2024)Shi, Han, Wang, Doucet, and Titsias]{shijiaxin}
+Jiaxin Shi, Kehang Han, Zhe Wang, Arnaud Doucet, and Michalis~K Titsias.
+\newblock Simplified and generalized masked diffusion for discrete data.
+\newblock \emph{arXiv preprint arXiv:2406.04329}, 2024.
+
+\bibitem[Sohl-Dickstein et~al.(2015)Sohl-Dickstein, Weiss, Maheswaranathan, and Ganguli]{sohl-dickstein15}
+Jascha Sohl-Dickstein, Eric Weiss, Niru Maheswaranathan, and Surya Ganguli.
+\newblock Deep unsupervised learning using nonequilibrium thermodynamics.
+\newblock In \emph{International conference on machine learning}, pp.\  2256--2265. PMLR, 2015.
+
+\bibitem[Song \& Ermon(2019)Song and Ermon]{song2019generative}
+Yang Song and Stefano Ermon.
+\newblock Generative modeling by estimating gradients of the data distribution.
+\newblock \emph{Advances in neural information processing systems}, 32, 2019.
+
+\bibitem[Song et~al.(2021)Song, Sohl-Dickstein, Kingma, Kumar, Ermon, and Poole]{vp}
+Yang Song, Jascha Sohl-Dickstein, Diederik~P Kingma, Abhishek Kumar, Stefano Ermon, and Ben Poole.
+\newblock Score-based generative modeling through stochastic differential equations.
+\newblock In \emph{The Ninth International Conference on Learning Representations}, 2021.
+
+\bibitem[Vignac et~al.(2023)Vignac, Krawczuk, Siraudin, Wang, Cevher, and Frossard]{vignac2023digress}
+Clement Vignac, Igor Krawczuk, Antoine Siraudin, Bohan Wang, Volkan Cevher, and Pascal Frossard.
+\newblock Digress: Discrete denoising diffusion for graph generation.
+\newblock In \emph{The Eleventh International Conference on Learning Representations}, 2023.
+
+\bibitem[Xu et~al.(2019)Xu, Skoularidou, Cuesta-Infante, and Veeramachaneni]{ctgan}
+Lei Xu, Maria Skoularidou, Alfredo Cuesta-Infante, and Kalyan Veeramachaneni.
+\newblock Modeling tabular data using conditional gan.
+\newblock In \emph{Proceedings of the 33rd International Conference on Neural Information Processing Systems}, pp.\  7335–7345, 2019.
+
+\bibitem[Xu et~al.(2023)Xu, Deng, Cheng, Tian, Liu, and Jaakkola]{xu2023restart}
+Yilun Xu, Mingyang Deng, Xiang Cheng, Yonglong Tian, Ziming Liu, and Tommi Jaakkola.
+\newblock Restart sampling for improving generative processes.
+\newblock \emph{Advances in Neural Information Processing Systems}, 36:\penalty0 76806--76838, 2023.
+
+\bibitem[You et~al.(2020)You, Ma, Ding, Kochenderfer, and Leskovec]{you2020handling}
+Jiaxuan You, Xiaobai Ma, Yi~Ding, Mykel~J Kochenderfer, and Jure Leskovec.
+\newblock Handling missing data with graph representation learning.
+\newblock \emph{Advances in Neural Information Processing Systems}, 33:\penalty0 19075--19087, 2020.
+
+\bibitem[Zhang et~al.(2024)Zhang, Zhang, Shen, Srinivasan, Qin, Faloutsos, Rangwala, and Karypis]{zhang2024mixedtype}
+Hengrui Zhang, Jiani Zhang, Zhengyuan Shen, Balasubramaniam Srinivasan, Xiao Qin, Christos Faloutsos, Huzefa Rangwala, and George Karypis.
+\newblock Mixed-type tabular data synthesis with score-based diffusion in latent space.
+\newblock In \emph{The Twelfth International Conference on Learning Representations}, 2024.
+
+\bibitem[Zheng \& Charoenphakdee(2022)Zheng and Charoenphakdee]{TabCSDI}
+Shuhan Zheng and Nontawat Charoenphakdee.
+\newblock Diffusion models for missing value imputation in tabular data.
+\newblock \emph{arXiv preprint arXiv:2210.17128}, 2022.
+
+\end{thebibliography}
