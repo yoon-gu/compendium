@@ -279,39 +279,45 @@ def join_audio(scene_wavs: list[Path]) -> Path:
 
 
 # ---------- 화면 ----------
-# 옮겨 적은 노트: 종이색 바탕에 명조 한 문장, 강조는 색 글자가 아니라 잉크색 밑줄 하나. 카드·점·라벨·쪽번호 없음.
+# 밤에 펼친 노트: 어두운 바탕에 고운바탕 한 문장, 강조는 색 글자가 아니라 잉크색 밑줄 하나. 카드·점·라벨 없음.
+# 바탕이 어두우므로 script.md 의 `잉크:` 는 밝은 쪽에서 고른다(기본 #7FBD9E). 어두운 잉크는 밑줄이 안 보인다.
+PAPER, TXT, SUB, DIM = "#181B1A", "#ECEAE2", "#B3B8B2", "#8A918B"   # 야간 틀: 바탕·본문·보조·흐린 글자
+
+
 def css(ink: str) -> str:
     return f"""
 @page {{ size: {W}px {H}px; margin: 0; }}
+/* 고운바탕은 가족 이름("Gowun Batang")으로 부르면 Chrome 이 굵기 700 에 Regular 를 물어 온다.
+   local() 로 얼굴을 직접 지정해야 Bold 가 잡힌다 — 글꼴은 ~/Library/Fonts 에 깔려 있어야 한다. */
+@font-face {{ font-family: "Gowun"; font-weight: 400; src: local("Gowun Batang"), local("GowunBatang-Regular"); }}
+@font-face {{ font-family: "Gowun"; font-weight: 700; src: local("Gowun Batang Bold"), local("GowunBatang-Bold"); }}
 * {{ box-sizing: border-box; margin: 0; }}
-body {{ background: #F4F4F1; color: #141414; font-family: "NanumGothic", "Nanum Gothic", sans-serif; }}
-.f {{ width: {W}px; height: {H}px; padding: 150px 96px 140px; position: relative; break-after: page; background: #F4F4F1;
+body {{ background: {PAPER}; color: {TXT}; font-family: "NanumGothic", "Nanum Gothic", sans-serif; }}
+.f {{ width: {W}px; height: {H}px; padding: 150px 96px 140px; position: relative; break-after: page; background: {PAPER};
      word-break: keep-all; overflow-wrap: break-word; overflow: hidden; }}   /* 가로로 넘치면 Chrome 이 문서 전체를 축소 인쇄하므로 잘라낸다 */
 .f:last-child {{ break-after: auto; }}
-.src {{ font-size: 30px; line-height: 1.5; color: #6B6B68; max-width: 760px; }}
+.src {{ font-size: 30px; line-height: 1.5; color: {DIM}; max-width: 760px; }}
 .cover .src {{ visibility: hidden; }}
 .main {{ margin-top: 300px; display: flex; flex-direction: column; gap: 56px; }}
-h1 {{ font-family: "NanumMyeongjo ExtraBold", "NanumMyeongjoExtraBold", "NanumMyeongjo", serif; font-weight: 800;
+h1 {{ font-family: "Gowun", serif; font-weight: 700;
      font-size: 84px; line-height: 1.38; letter-spacing: -0.01em; }}
 .long h1 {{ font-size: 70px; }}
 .cover h1 {{ font-size: 100px; line-height: 1.3; }}
 .u {{ text-decoration: underline; text-decoration-color: {ink}; text-decoration-thickness: 12px; text-underline-offset: 16px;
      text-decoration-skip-ink: none; }}
-.sup {{ font-size: 42px; line-height: 1.55; color: #4A4A48; }}
-.q {{ font-family: "NanumMyeongjo", serif; font-weight: 700; font-size: 60px; line-height: 1.5; }}
-.by {{ font-size: 36px; line-height: 1.5; color: #6B6B68; margin-top: -24px; }}
+.sup {{ font-size: 42px; line-height: 1.55; color: {SUB}; }}
+.q {{ font-family: "Gowun", serif; font-weight: 700; font-size: 60px; line-height: 1.5; }}
+.by {{ font-size: 36px; line-height: 1.5; color: {DIM}; margin-top: -24px; }}
 /* 유튜브 세로 재생은 아래 ~20%를 제목·채널·진행바가, 오른쪽 가장자리를 버튼이 덮는다. 장 이름은 위쪽 출처 밑에 둔다 */
-.sec {{ position: absolute; left: 96px; top: 205px; font-size: 30px; color: #6B6B68; }}
-.abbr {{ position: absolute; left: 96px; right: 96px; bottom: 450px; font-size: 34px; line-height: 1.4; color: #4A4A48; }}   /* 약어 하나에 한 줄 */   /* 유튜브 UI 위, 본문 아래 */
-.abbr b {{ color: #141414; font-weight: 800; }}
-.b3 .abbr, .b3 .abbr b {{ color: #B9B9B4; }}
-.clip {{ width: 888px; height: 500px; background: #D9D9D4; border-radius: 6px; }}   /* 16:9 영상 자리, 본문 폭 */
+.sec {{ position: absolute; left: 96px; top: 205px; font-size: 30px; color: {DIM}; }}
+.abbr {{ position: absolute; left: 96px; right: 96px; bottom: 450px; font-size: 34px; line-height: 1.4; color: {SUB}; }}   /* 약어 하나에 한 줄 */   /* 유튜브 UI 위, 본문 아래 */
+.abbr b {{ color: {TXT}; font-weight: 800; }}
+.clip {{ width: 888px; height: 500px; background: #D9D9D4; }}   /* 16:9 영상 자리, 본문 폭. 회색은 with_clips 가 찾는 표식이라 모서리를 둥글리지 않는다 */
 .fig {{ margin: 8px 0 0; }}
 .fig img {{ display: block; max-width: 888px; max-height: 700px; }}
-.photo img {{ width: 888px; max-height: 700px; object-fit: cover; border-radius: 6px; }}   /* 사진은 본문 폭(888px)을 꽉 채운다. .fig img 뒤에 둘 것 */
+.photo img {{ width: 888px; max-height: 700px; object-fit: cover; }}   /* 사진은 본문 폭(888px)을 꽉 채운다. .fig img 뒤에 둘 것 */
 .math {{ font-size: 40px; line-height: 1.6; margin-top: 8px; }}
 .math .katex-display {{ margin: 0; text-align: left; }}
-.b3 .fig img {{ filter: invert(1) hue-rotate(180deg); }}
 """ + ("""
 .f { padding: 140px 96px 100px; }
 .main { margin-top: 36px; flex-direction: row; gap: 64px; align-items: flex-start; }
@@ -334,14 +340,13 @@ h1 { font-size: 72px; } .long h1 { font-size: 60px; } .cover h1 { font-size: 84p
 .big .sup { font-size: 29px; line-height: 1.45; }
 .src { max-width: 1400px; }
 """ if WIDE else "") + f"""
-.pg {{ position: absolute; right: 96px; top: 150px; font-size: 30px; line-height: 1.5; color: #6B6B68; font-variant-numeric: tabular-nums; }}
-/* 배경 6종을 화면마다 돌려 쓴다: 미색 / 크림 / 잉크 틴트 / 어두운 반전 / 상단 색 띠 / 청회 */
-.b1 {{ background: #F3EFE6; }}
-.b2 {{ background: color-mix(in srgb, {ink} 8%, #F4F4F1); }}
-.b3 {{ background: #1E1E1C; color: #F4F4F1; }}
-.b3 .src, .b3 .sec, .b3 .pg, .b3 .sup, .b3 .by {{ color: #B9B9B4; }}
-.b4 {{ background: linear-gradient(180deg, color-mix(in srgb, {ink} 16%, #F4F4F1) 0 300px, #F4F4F1 300px); }}
-.b5 {{ background: #EAEEF0; }}
+.pg {{ position: absolute; right: 96px; top: 150px; font-size: 30px; line-height: 1.5; color: {DIM}; font-variant-numeric: tabular-nums; }}
+/* 배경 6종을 화면마다 돌려 쓴다. 전부 어두운 변주다 — 밝은 판을 섞으면 그 판에 올릴 그림을 따로 그려야 한다 */
+.b1 {{ background: #1C1E1B; }}
+.b2 {{ background: color-mix(in srgb, {ink} 10%, {PAPER}); }}
+.b3 {{ background: #14181A; }}
+.b4 {{ background: linear-gradient(180deg, color-mix(in srgb, {ink} 22%, {PAPER}) 0 300px, {PAPER} 300px); }}
+.b5 {{ background: #1A1D20; }}
 """
 
 
@@ -386,7 +391,7 @@ def frame_html(frame: dict, scene: dict, meta: dict, cover: bool, page: int = 1,
             parts.append(f"<p class=sup>{inline(ln)}</p>")
     bg = (page - 1) % 6
     if any(p.startswith("<div class=clip") for p in parts) and bg not in (0, 4):
-        bg = 0 if page % 2 else 4   # 클립 바탕(#F4F4F1)과 다른 배경에는 클립을 얹지 않는다(어두운 b3 위 밝은 상자 금지)
+        bg = 0 if page % 2 else 4   # 클립 바탕과 다른 배경에는 클립을 얹지 않는다(틴트·띠 위에 평바탕 상자가 뜨면 사각형이 보인다)
     cls = f"f b{bg}" + (" cover" if cover else "") + (" long" if len(re.sub(r"\*", "", head)) > 44 else "")
     if WIDE and any(re.search(r"figures/(term|code)-[^)]*\.mp4", ln) for ln in rest):
         cls += " big"                                       # 실습 화면은 클립을 크게

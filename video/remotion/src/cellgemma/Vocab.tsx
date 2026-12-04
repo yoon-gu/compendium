@@ -1,7 +1,7 @@
 // 1a 어휘 세 층, 1b 왜 유전자에 칸을 따로 냈나. 캔버스 888x720, 제목은 슬라이드가 단다.
 import React from "react";
 import { C, Stage, Timing } from "../lib/ui";
-import { At, Code, MJ, MONO, Num, Row, Say, useMarks } from "./parts";
+import { At, Code, SERIF, MONO, Num, Row, Say, useMarks } from "./parts";
 
 const ROWS: [string, string, string][] = [
   ["262,144", "베이스 BPE", "다국어 서브워드"],
@@ -44,18 +44,18 @@ export const VocabWhy: React.FC<Timing> = ({ marks }) => {
         const col = i === 0 ? C.ink : C.bad;
         return (
           <React.Fragment key={sym}>
-            <At x={0} y={y} w={888} h={2} a={sa[i]} style={{ background: "#CFD2CB" }} />
-            <At x={0} y={y + 22} a={sa[i]} style={{ fontFamily: MONO, fontWeight: 700, fontSize: 38, color: C.txt }}>{sym}</At>
-            <At x={0} y={y + 78} w={720} a={sa[i]} style={{ fontFamily: MONO, fontSize: 30, color: col }}>{out}</At>
+            <At x={0} y={y} w={888} h={2} a={sa[i]} style={{ background: C.line }} />
+            <At x={0} y={y + 22} a={sa[i]} style={{ fontFamily: MONO, fontWeight: 700, fontSize: 41, color: C.txt }}>{sym}</At>
+            <At x={0} y={y + 78} w={720} a={sa[i]} style={{ fontFamily: MONO, fontSize: 33, color: col }}>{out}</At>
             <At x={560} y={y + 14} w={300} a={sa[i]} style={{ textAlign: "right" }}>
-              <span style={{ fontFamily: MJ, fontWeight: 800, fontSize: 64, color: col }}>{n}</span>
+              <span style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 54, color: col }}>{n}</span>
               <span style={{ fontSize: 32, color: C.gray }}> 토큰</span>
             </At>
-            <At x={560} y={y + 86} w={300} a={sa[i]} style={{ textAlign: "right", fontSize: 28, color: C.gray }}>{note}</At>
+            <At x={560} y={y + 96} w={300} a={sa[i]} style={{ textAlign: "right", fontSize: 28, color: C.gray }}>{note}</At>
           </React.Fragment>
         );
       })}
-      <Code y={590} a={cost} rule={C.ink} size={28}>{"유전자 이름 한 개 = 토큰 한 개\n목록을 길게 넣어도 값이 안 뛴다"}</Code>
+      <Code y={590} a={cost} rule={C.ink} size={31}>{"유전자 이름 한 개 = 토큰 한 개\n목록을 길게 넣어도 값이 안 뛴다"}</Code>
     </Stage>
   );
 };

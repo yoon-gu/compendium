@@ -3,13 +3,25 @@ import { loadFont } from "@remotion/fonts";
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 
+// 야간 틀. build.py 의 PAPER/TXT/SUB/DIM 과 같은 값을 쓴다 — 클립이 슬라이드에 그대로 박히므로 어긋나면 사각형이 보인다.
+// 틴트(inkT·okT…)는 어두운 바탕 위에 얹는 색이라 전부 바탕보다 조금 밝은 정도여야 한다. 밝은 상자를 올리면 눈이 아프다.
 export const C = {
-  paper: "#F4F4F1", ink: "#3F7A66", inkT: "#E3EEEA", txt: "#141414", gray: "#6B6B68", line: "#B9B9B4", soft: "#E4E4DF",
-  ok: "#4E8F76", okT: "#EAF3EE", warn: "#C9963A", warnT: "#F8F0E0", bad: "#C0605A", badT: "#F6E7E5",
+  paper: "#181B1A", txt: "#ECEAE2", sub: "#B3B8B2", gray: "#8A918B", line: "#363B38", soft: "#232725",
+  track: "#2A302D", code: "#1F2321",
+  ink: "#7FBD9E", inkT: "#232B27",
+  ok: "#8FCBA8", okT: "#212A25", warn: "#D7B169", warnT: "#2A2720", bad: "#E08C84", badT: "#2C2321",
 };
 
 for (const [w, f] of [["400", "Regular"], ["700", "Bold"], ["800", "ExtraBold"]] as const) {
   loadFont({ family: "NanumGothic", url: staticFile(`fonts/NanumGothic-${f}.ttf`), weight: w });
+}
+// 제목·숫자용 바탕체. build.py 슬라이드의 h1 과 같은 얼굴이라 클립과 슬라이드가 한 글꼴로 이어진다.
+for (const [w, f] of [["400", "Regular"], ["700", "Bold"]] as const) {
+  loadFont({ family: "Gowun", url: staticFile(`fonts/GowunBatang-${f}.ttf`), weight: w });
+}
+// 코드·토큰용 고정폭. 한글이 섞여도 한 글꼴로 간다. Menlo 보다 작게 나오므로 크기를 3px 올려 쓴다.
+for (const [w, f] of [["400", "Regular"], ["700", "Bold"]] as const) {
+  loadFont({ family: "NanumCoding", url: staticFile(`fonts/NanumGothicCoding-${f}.ttf`), weight: w });
 }
 
 // 클립 길이 = 그 화면의 길이(초), marks = 나레이션에서 각 요소가 언급되는 시각(초). timing.py 가 채운다.
@@ -39,7 +51,7 @@ type BoxProps = {
 };
 
 /** 둥근 상자 + 가운데 글. a 로 나타나고(투명도), rise 면 아래에서 살짝 올라온다. */
-export const Box: React.FC<BoxProps> = ({ x, y, w, h, a = 1, ec = C.line, fc = "#FFFFFF", lw = 3, r = 18, children, size = 34, color = C.txt, bold = false, rise = true }) => (
+export const Box: React.FC<BoxProps> = ({ x, y, w, h, a = 1, ec = C.line, fc = C.soft, lw = 3, r = 18, children, size = 34, color = C.txt, bold = false, rise = true }) => (
   <div
     style={{
       position: "absolute", left: x, top: y, width: w, height: h, boxSizing: "border-box",

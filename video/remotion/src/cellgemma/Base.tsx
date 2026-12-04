@@ -6,7 +6,7 @@ import { At, Code, Row, Say, useMarks } from "./parts";
 const KINDS: [string, string, string][] = [
   ["255,563", "일반 서브워드", "▁the   ration   CCNC"],
   ["3,344", "제어 예약", "<ctrl1> … <ctrl3360>"],
-  ["2,980", "꺾쇠 토큰", "<unused0>  <start_of_video>"],
+  ["2,980", "꺾쇠 토큰", "<unused0> <start_of_*>"],
   ["256", "바이트 폴백", "<0x00> … <0xFF>"],
   ["23", "특수 토큰", "<bos>  <|turn>  <|image|>"],
 ];
@@ -20,7 +20,7 @@ export const BaseKinds: React.FC<Timing> = ({ marks }) => {
         <Row key={name} y={40 + i * 96} a={ka[i]} v={v} name={name} note={ex} h={96} vw={240} nw={280}
           color={i >= 3 ? C.ink : C.txt} />
       ))}
-      <At x={0} y={520} w={888} h={2} style={{ background: "#CFD2CB" }} />
+      <At x={0} y={520} w={888} h={2} style={{ background: C.line }} />
       <Say y={560} a={note}>글자가 아닌 칸이 6,603개 — 어휘의 2.5%는 자리 표시자다</Say>
     </Stage>
   );
@@ -38,7 +38,7 @@ export const BaseSpecial: React.FC<Timing> = ({ marks }) => {
   return (
     <Stage>
       <At x={0} y={20} w={888} a={head} style={{ fontSize: 38, fontWeight: 800, color: C.gray }}>23개 중 CellGemma 가 쓰는 건 넷뿐이다</At>
-      <Code y={92} a={code} size={30}>{"<bos><|turn>user\n{프롬프트}<turn|>\n<|turn>model\n"}</Code>
+      <Code y={92} a={code} size={33}>{"<bos><|turn>user\n{프롬프트}<turn|>\n<|turn>model\n"}</Code>
       {JOBS.map(([t, job], i) => (
         <Row key={t} y={320 + i * 88} a={ja[i]} v={t} name={job} mono h={88} vw={420} nw={460} />
       ))}
