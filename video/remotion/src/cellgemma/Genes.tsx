@@ -1,7 +1,7 @@
-// 장면 1c: 유전자 심볼 19,881개의 유형 — 큰 계열 막대, 이름이 '모른다'는 뜻인 계열, 글자 구성, 영어 단어와 겹치는 160개. 캔버스 888x720.
+// 3a 유전자 심볼의 큰 계열, 3b 심볼이 생긴 모양. 캔버스 888x720.
 import React from "react";
 import { C, Stage, Timing } from "../lib/ui";
-import { At, Head, MONO, Pill, useMarks } from "./parts";
+import { At, Lane, MJ, MONO, Row, Say, useMarks } from "./parts";
 
 // [개수, 접두, 한국어 이름]
 const FAM: [number, string, string][] = [
@@ -11,58 +11,44 @@ const FAM: [number, string, string][] = [
   [237, "TMEM", "막단백질"],
   [217, "IG", "면역글로불린"],
   [186, "TR", "T세포 수용체"],
-  [158, "FAM", "서열 유사군"],
-  [152, "KRT", "케라틴"],
-  [134, "CCDC", "코일코일"],
-  [97, "RPL/RPS", "리보솜"],
 ];
 
+export const GenesFamily: React.FC<Timing> = ({ marks }) => {
+  const a = useMarks(marks, 7);
+  return (
+    <Stage>
+      {FAM.map(([n, p, ko], i) => (
+        <Lane key={p} y={30 + i * 86} a={a[i]} tag={p} label={ko} n={String(n)} frac={n / 560} i={i} />
+      ))}
+      <Say y={580} a={a[6]} tone="warn" size={34}>TMEM · FAM · CCDC 529개는 기능을 모를 때 붙이는 이름이다</Say>
+    </Stage>
+  );
+};
+
 const SHAPE: [string, string, string][] = [
-  ["17,244", "숫자가 섞인 심볼", "SLC25A36 · ZNF101 · CD274"],
-  ["2,637", "글자만", "AAAS · GAPDH · MYC"],
-  ["547", "하이픈", "MT-ND1 · IGHV1-24 · HLA-A · H1-0"],
+  ["17,244", "숫자가 섞인다", "SLC25A36 · CD274"],
+  ["2,637", "글자만", "GAPDH · MYC"],
+  ["547", "하이픈", "MT-ND1 · HLA-A"],
   ["2", "밑줄", "C4B_2 · GTF2H2C_2"],
 ];
 
-export const Genes: React.FC<Timing> = ({ marks }) => {
-  const [head, fam, placeholder, shape, hyphen, longest, reuse, words] = useMarks(marks, 8);
+export const GenesShape: React.FC<Timing> = ({ marks }) => {
+  const [s0, s1, s2, s3, longest, words] = useMarks(marks, 6);
+  const sa = [s0, s1, s2, s3];
   return (
     <Stage>
-      <Head a={head} step="1c — 유전자 어휘" title="19,881개는 어떻게 생겼나" sub="사람 단백질코딩 유전자를 통째로 담았다" />
-
-      {FAM.map(([n, p, ko], i) => {
-        const y = 152 + i * 30;
-        return (
-          <React.Fragment key={p}>
-            <At x={40} y={y} w={94} a={fam} style={{ fontFamily: MONO, fontSize: 18, fontWeight: 800, color: C.txt, textAlign: "right" }}>{p}</At>
-            <At x={146} y={y + 4} w={(n / 517) * 190} h={16} a={fam} style={{ background: C.ink, borderRadius: 4 }} />
-            <At x={348} y={y} w={56} a={fam} style={{ fontFamily: MONO, fontSize: 18, fontWeight: 800, color: C.ink, textAlign: "right" }}>{n}</At>
-            <At x={418} y={y} w={430} a={fam} style={{ fontSize: 18, color: C.gray }}>{ko}</At>
-          </React.Fragment>
-        );
-      })}
-
-      <Pill x={40} y={466} w={808} h={48} a={placeholder} tone="warn" size={21}>
-        TMEM · FAM · CCDC 529개는 기능을 모를 때 붙이는 이름이다
-      </Pill>
-
-      {SHAPE.map(([n, k, ex], i) => {
-        const y = 534 + i * 28;
-        return (
-          <React.Fragment key={k}>
-            <At x={40} y={y} w={94} a={shape} style={{ fontFamily: MONO, fontSize: 18, fontWeight: 800, color: C.txt, textAlign: "right" }}>{n}</At>
-            <At x={146} y={y} w={180} a={i === 2 ? hyphen : shape} style={{ fontSize: 18, fontWeight: 800, color: i === 2 ? C.warn : C.txt }}>{k}</At>
-            <At x={330} y={y} w={518} a={i === 2 ? hyphen : shape} style={{ fontFamily: MONO, fontSize: 17, color: C.gray }}>{ex}</At>
-          </React.Fragment>
-        );
-      })}
-
-      <At x={40} y={652} w={808} a={longest} style={{ fontSize: 18, color: C.gray }}>
-        가장 긴 심볼은 <span style={{ fontFamily: MONO, fontWeight: 700, color: C.txt }}>XNDC1N-ZNF705EP-ALG1L9P</span> (23자, readthrough 전사체) — 이것도 1토큰
+      {SHAPE.map(([v, name, ex], i) => (
+        <Row key={name} y={30 + i * 92} a={sa[i]} v={v} name={name} note={ex} h={92} vw={230} nw={280} />
+      ))}
+      <At x={0} y={398} w={888} h={2} style={{ background: "#CFD2CB" }} />
+      <At x={0} y={430} w={888} a={longest} style={{ fontSize: 32, color: C.gray }}>가장 긴 심볼도 1토큰</At>
+      <At x={0} y={474} w={888} a={longest} style={{ fontFamily: MONO, fontWeight: 700, fontSize: 36, color: C.txt }}>XNDC1N-ZNF705EP-ALG1L9P</At>
+      <At x={0} y={522} w={888} a={longest} style={{ fontSize: 30, color: C.gray }}>23자, 두 유전자가 이어 읽힌 전사체</At>
+      <At x={0} y={588} w={888} h={2} style={{ background: "#CFD2CB" }} />
+      <At x={0} y={616} w={888} a={words} style={{ fontSize: 32, color: C.gray }}>
+        <span style={{ fontFamily: MJ, fontWeight: 800, fontSize: 44, color: C.bad }}>160</span>개는 영어 단어와 글자가 겹친다
       </At>
-
-      <At x={40} y={684} w={240} a={reuse} style={{ fontSize: 19, fontWeight: 800, color: C.bad }}>영어와 겹치는 160개</At>
-      <At x={280} y={684} w={568} a={words} style={{ fontFamily: MONO, fontSize: 18, fontWeight: 700, color: C.bad }}>CLOCK CHAT GPT ESPN OMG SELL TANK BAD KIT</At>
+      <At x={0} y={672} w={888} a={words} style={{ fontFamily: MONO, fontWeight: 700, fontSize: 32, color: C.bad }}>CLOCK  CHAT  GPT  OMG  SELL  TANK  BAD  KIT</At>
     </Stage>
   );
 };

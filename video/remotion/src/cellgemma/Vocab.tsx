@@ -1,57 +1,61 @@
-// 장면 1: 어휘 282,240칸의 세 층 — 베이스 BPE + 유전자 전용 토큰 + 예비 슬롯, 그리고 압축 효과. 캔버스 888x720.
-// 층 안쪽 유형은 다음 두 장면(Base·Genes)에서 쪼갠다.
+// 1a 어휘 세 층, 1b 왜 유전자에 칸을 따로 냈나. 캔버스 888x720, 제목은 슬라이드가 단다.
 import React from "react";
 import { C, Stage, Timing } from "../lib/ui";
-import { At, Head, MONO, Pill, useMarks } from "./parts";
+import { At, Code, MJ, MONO, Num, Row, Say, useMarks } from "./parts";
 
-const ROWS: [string, string, string, string][] = [
-  ["", "262,144", "베이스 Gemma 4 BPE", "다국어 서브워드 + 제어·특수 토큰"],
-  ["+", "19,721", "유전자 전용 신규 토큰", "OXSM · KBTBD7 · MT-ND1 · CD274 …"],
-  ["+", "375", "예비 슬롯", "<unused_extra_0> … <unused_extra_374>"],
+const ROWS: [string, string, string][] = [
+  ["262,144", "베이스 BPE", "다국어 서브워드"],
+  ["+ 19,721", "유전자 전용", "OXSM · MT-ND1 · CD274 …"],
+  ["+ 375", "예비 슬롯", "<unused_extra_*>"],
 ];
 
-const COMP: [string, string, string][] = [
-  ["SLC25A36", "[SLC25A36]", "실제 유전자 · 1토큰"],
-  ["SLC25A99", "[SL][C2][5][A][9][9]", "가짜 심볼 · 6토큰"],
-  ["ENSG00000141510", "[ENS][G][0][0]…[1][0]", "Ensembl id · 13토큰"],
-];
-
-export const Vocab: React.FC<Timing> = ({ marks }) => {
-  const [head, base, gene, spare, total, why, c0, c1, c2] = useMarks(marks, 9);
-  const ca = [c0, c1, c2];
+export const VocabSum: React.FC<Timing> = ({ marks }) => {
+  const [r0, r1, r2, total, why] = useMarks(marks, 5);
+  const ra = [r0, r1, r2];
   return (
     <Stage>
-      <Head a={head} step="1 — 어휘" title="282,240칸, 세 층으로 쌓았다" sub="config.json 의 vocab_size 를 더해 보면 이렇게 나뉜다" />
+      {ROWS.map(([v, name, note], i) => (
+        <Row key={name} y={60 + i * 92} a={ra[i]} v={v} name={name} note={note} h={92} vw={260} nw={280}
+          color={i === 1 ? C.ink : C.txt} />
+      ))}
+      <At x={0} y={344} w={888} h={6} a={total} style={{ background: C.txt }} />
+      <At x={0} y={376} w={420} a={total} style={{ textAlign: "right" }}><Num>282,240</Num></At>
+      <At x={452} y={408} a={total} style={{ fontSize: 40, fontWeight: 800 }}>어휘 전체</At>
+      <Say y={520} a={why}>유전자 19,881개가 어휘에 통째로 들어가 있다</Say>
+    </Stage>
+  );
+};
 
-      {ROWS.map(([op, n, name, ex], i) => {
-        const a = [base, gene, spare][i];
+// [심볼, 쪼개진 모양, 토큰 수, 한 줄 설명]
+const SPLIT: [string, string, number, string][] = [
+  ["SLC25A36", "[SLC25A36]", 1, "실제 유전자"],
+  ["SLC25A99", "[SL][C2][5][A][9][9]", 6, "있을 법한 가짜 심볼"],
+  ["ENSG00000141510", "[ENS][G][0][0] … [1][0]", 13, "Ensembl 유전자 id"],
+];
+
+export const VocabWhy: React.FC<Timing> = ({ marks }) => {
+  const [head, s0, s1, s2, cost] = useMarks(marks, 5);
+  const sa = [s0, s1, s2];
+  return (
+    <Stage>
+      <At x={0} y={24} w={888} a={head} style={{ fontSize: 38, fontWeight: 800, color: C.gray }}>칸을 안 내주면 이렇게 쪼개진다</At>
+      {SPLIT.map(([sym, out, n, note], i) => {
+        const y = 100 + i * 170;
+        const col = i === 0 ? C.ink : C.bad;
         return (
-          <React.Fragment key={name}>
-            <At x={40} y={168 + i * 62} w={34} a={a} style={{ fontFamily: MONO, fontSize: 32, fontWeight: 800, color: C.gray, textAlign: "right" }}>{op}</At>
-            <At x={84} y={166 + i * 62} w={176} a={a} style={{ fontFamily: MONO, fontSize: 34, fontWeight: 800, color: i === 1 ? C.ink : C.txt, textAlign: "right" }}>{n}</At>
-            <At x={280} y={162 + i * 62} w={570} a={a} style={{ fontSize: 27, fontWeight: 800, color: i === 1 ? C.ink : C.txt }}>{name}</At>
-            <At x={280} y={194 + i * 62} w={570} a={a} style={{ fontSize: 21, color: C.gray, fontFamily: i === 2 ? MONO : undefined }}>{ex}</At>
+          <React.Fragment key={sym}>
+            <At x={0} y={y} w={888} h={2} a={sa[i]} style={{ background: "#CFD2CB" }} />
+            <At x={0} y={y + 22} a={sa[i]} style={{ fontFamily: MONO, fontWeight: 700, fontSize: 38, color: C.txt }}>{sym}</At>
+            <At x={0} y={y + 78} w={720} a={sa[i]} style={{ fontFamily: MONO, fontSize: 30, color: col }}>{out}</At>
+            <At x={560} y={y + 14} w={300} a={sa[i]} style={{ textAlign: "right" }}>
+              <span style={{ fontFamily: MJ, fontWeight: 800, fontSize: 64, color: col }}>{n}</span>
+              <span style={{ fontSize: 32, color: C.gray }}> 토큰</span>
+            </At>
+            <At x={560} y={y + 86} w={300} a={sa[i]} style={{ textAlign: "right", fontSize: 28, color: C.gray }}>{note}</At>
           </React.Fragment>
         );
       })}
-
-      <At x={84} y={356} w={766} h={4} a={total} style={{ borderTop: `4px solid ${C.txt}` }} />
-      <At x={84} y={366} w={176} a={total} style={{ fontFamily: MONO, fontSize: 38, fontWeight: 800, textAlign: "right", color: C.txt }}>282,240</At>
-      <At x={280} y={376} w={570} a={total} style={{ fontSize: 27, fontWeight: 800 }}>어휘 전체</At>
-
-      <Pill x={40} y={442} w={808} h={52} a={why} tone="ink" size={24}>왜 유전자에 칸을 따로 내줬나 — 쪼개지면 토큰이 몇 배로 분다</Pill>
-
-      {COMP.map(([src, out, note], i) => {
-        const tone = [C.ok, C.bad, C.bad][i];
-        return (
-          <React.Fragment key={src}>
-            <At x={40} y={516 + i * 66} w={290} a={ca[i]} style={{ fontFamily: MONO, fontSize: 21, fontWeight: 700, color: C.txt }}>{src}</At>
-            <At x={330} y={516 + i * 66} w={30} a={ca[i]} style={{ fontSize: 21, color: C.gray }}>→</At>
-            <At x={368} y={516 + i * 66} w={480} a={ca[i]} style={{ fontFamily: MONO, fontSize: 21, fontWeight: 700, color: tone }}>{out}</At>
-            <At x={40} y={544 + i * 66} w={808} a={ca[i]} style={{ fontSize: 19, color: tone === C.ok ? C.ok : C.gray }}>{note}</At>
-          </React.Fragment>
-        );
-      })}
+      <Code y={590} a={cost} rule={C.ink} size={28}>{"유전자 이름 한 개 = 토큰 한 개\n목록을 길게 넣어도 값이 안 뛴다"}</Code>
     </Stage>
   );
 };

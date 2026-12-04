@@ -1,51 +1,56 @@
-// 장면 3: 파인튜닝 — 10개 섭동 데이터셋, 목표를 전체 벡터에서 residual 로 바꾼다, Δ̄ 실측값. 캔버스 888x720.
+// 5a 파인튜닝 데이터와 목표 바꾸기, 5b 평균 이동 Δ̄ 의 실제 크기. 캔버스 888x720.
 import React from "react";
-import { Box, C, Stage, Timing } from "../lib/ui";
-import { At, Code, Dbar, Head, Pill, useMarks } from "./parts";
+import { C, Stage, Timing } from "../lib/ui";
+import { At, Code, Dbar, MJ, Say, useMarks } from "./parts";
 
-const SETS: [string, string, "ink" | "ok" | "warn" | "bad"][] = [
-  ["소분자", "Tahoe · L1000 · SciPlex · EmeraldBay", "ink"],
-  ["CRISPR", "Replogle · VCC · Norman", "ok"],
-  ["사이토카인", "Parse · Dong", "warn"],
-  ["임상", "TISCH2", "bad"],
+const SETS: [string, string][] = [
+  ["소분자", "Tahoe · L1000 · SciPlex · EmeraldBay"],
+  ["CRISPR", "Replogle · VCC · Norman"],
+  ["사이토카인", "Parse · Dong"],
+  ["임상", "TISCH2"],
 ];
 
-export const Finetune: React.FC<Timing> = ({ marks }) => {
-  const [head, sets, scale, usual, ours, formula, delta, nums] = useMarks(marks, 8);
+export const FinetuneTarget: React.FC<Timing> = ({ marks }) => {
+  const [s0, s1, s2, s3, scale, shift, formula] = useMarks(marks, 7);
+  const sa = [s0, s1, s2, s3];
   return (
     <Stage>
-      <Head a={head} step="3 — 파인튜닝" title="평균을 빼고 남은 몫만 맞힌다" sub="목표를 바꾼 것이 이 모델의 전부다" />
-
-      {SETS.map(([k, v, tone], i) => (
+      {SETS.map(([k, v], i) => (
         <React.Fragment key={k}>
-          <Pill x={40} y={148 + i * 48} w={140} h={40} a={sets} tone={tone} size={21}>{k}</Pill>
-          <At x={196} y={158 + i * 48} w={660} a={sets} style={{ fontSize: 22, color: C.gray }}>{v}</At>
+          <At x={0} y={20 + i * 80} w={888} h={2} a={sa[i]} style={{ background: "#CFD2CB" }} />
+          <At x={0} y={40 + i * 80} w={250} a={sa[i]} style={{ fontSize: 36, fontWeight: 800 }}>{k}</At>
+          <At x={260} y={42 + i * 80} w={628} a={sa[i]} style={{ fontSize: 32, color: C.gray }}>{v}</At>
         </React.Fragment>
       ))}
-      <Pill x={40} y={348} w={808} h={44} a={scale} tone="gray" size={22}>데이터셋 10개 · 섭동 15,905가지 · 세포주 235개 — 체크포인트는 하나</Pill>
+      <At x={0} y={344} w={888} a={scale} style={{ fontSize: 32, color: C.gray }}>데이터셋 10개 · 섭동 15,905가지 · 세포주 235개</At>
+      <Say y={404} a={shift} tone="bad" size={34}>보통은 처치 후 전체 벡터를 맞힌다</Say>
+      <Say y={506} a={formula} tone="ink" size={34}>
+        <span>CellGemma 는 평균 <Dbar /> 에서 벗어난 몫만 생성한다</span>
+      </Say>
+      <At x={0} y={636} w={888} a={formula} style={{ textAlign: "center", fontFamily: MJ, fontWeight: 800, fontSize: 48, color: C.txt }}>
+        <span>y = max(0, x<span style={{ fontSize: 32 }}>ctrl</span> + <Dbar />) + δ<span style={{ fontSize: 32 }}>res</span></span>
+      </At>
+    </Stage>
+  );
+};
 
-      <Box x={40} y={406} w={386} h={124} a={usual} ec={C.bad} fc={C.badT} lw={3} r={14} size={23} bold color={C.bad}>
-        보통 방식
-        <span style={{ fontSize: 20, fontWeight: 400, color: C.txt, marginTop: 8, lineHeight: 1.4 }}>
-          목표 = 처치 후 전체 벡터<br />손실의 대부분이 처치와<br />무관한 배경에 쓰인다
-        </span>
-      </Box>
-      <Box x={462} y={406} w={386} h={124} a={ours} ec={C.ok} fc={C.okT} lw={3} r={14} size={23} bold color={C.ok}>
-        CellGemma
-        <span style={{ fontSize: 20, fontWeight: 400, color: C.txt, marginTop: 8, lineHeight: 1.4 }}>
-          평균 몫은 프롬프트에 글로<br />적어 넣고, 거기서 벗어난<br />몫만 생성한다
-        </span>
-      </Box>
-
-      <Box x={40} y={542} w={808} h={54} a={formula} ec={C.ink} fc="#FFFFFF" lw={4} r={12} size={28} bold color={C.ink} rise={false}>
-        <span>y = max(0, x_ctrl + <Dbar />) + δ_res</span>
-      </Box>
-
-      <At x={40} y={608} w={808} a={delta} style={{ fontSize: 21, fontWeight: 800, color: C.gray }}><Dbar /> 실측 (tahoe) — 19,720개 중 |<Dbar />| &gt; 0.01 은 1,890개뿐</At>
-      <Code x={40} y={636} w={808} a={nums} size={19} ec={C.line} fc={C.soft}>
-        {`내려가는 쪽  MT-CO3 -0.20   MT-ND1 -0.17   GAPDH -0.12
-올라가는 쪽  PPP1R15A +0.14  MYH9 +0.14   HSP90AB1 +0.14`}
-      </Code>
+export const FinetuneDelta: React.FC<Timing> = ({ marks }) => {
+  const [head, few, down, up, why] = useMarks(marks, 5);
+  return (
+    <Stage>
+      <At x={0} y={20} w={888} a={head} style={{ fontSize: 38, fontWeight: 800, color: C.gray }}>
+        <span>그 <Dbar /> 는 실제로 얼마나 큰가 (tahoe)</span>
+      </At>
+      <At x={0} y={104} w={888} a={few} style={{ fontSize: 34 }}>
+        <span style={{ fontFamily: MJ, fontWeight: 800, fontSize: 56, color: C.ink }}>1,890</span>
+        <span style={{ color: C.gray }}> / 19,720 만 |<Dbar />| 가 0.01 을 넘는다</span>
+      </At>
+      <At x={0} y={196} w={888} a={few} style={{ fontSize: 30, color: C.gray }}>나머지는 평균적으로 거의 움직이지 않는다는 뜻이다</At>
+      <At x={0} y={282} w={888} a={down} style={{ fontSize: 32, fontWeight: 800, color: C.bad }}>가장 많이 내려가는 쪽</At>
+      <Code y={328} a={down} size={30} rule={C.bad}>{`MT-CO3 -0.20    MT-ND1 -0.17    GAPDH -0.12`}</Code>
+      <At x={0} y={446} w={888} a={up} style={{ fontSize: 32, fontWeight: 800, color: C.ok }}>가장 많이 올라가는 쪽</At>
+      <Code y={492} a={up} size={30} rule={C.ok}>{`PPP1R15A +0.14   MYH9 +0.14   HSP90AB1 +0.14`}</Code>
+      <Say y={600} a={why} tone="warn" size={32}>미토콘드리아 유전자가 내려가는 건 약 때문이 아니라 세포를 건드리면 늘 그렇다</Say>
     </Stage>
   );
 };
