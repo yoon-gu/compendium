@@ -10,6 +10,7 @@ import { GenesFamily, GenesShape } from "./Genes";
 import { OutputDecoder, OutputText } from "./Output";
 import { Pretrain } from "./Pretrain";
 import { PromptCost, PromptParts } from "./Prompt";
+import { Breadth, Mapping, Pairing, Scores, Screen } from "./Story";
 import { VocabSum, VocabWhy } from "./Vocab";
 
 type Scene = { id: string; component: React.FC<Timing>; duration: number; marks: number[] };
@@ -28,6 +29,11 @@ const SCENES: Scene[] = [
   { id: "prompt-cost", component: PromptCost, duration: 14, marks: [0.3, 1.8, 4.2, 6.4, 9.4] },
   { id: "output-text", component: OutputText, duration: 14, marks: [0.3, 1.8, 4.0, 6.2, 9.6] },
   { id: "output-decoder", component: OutputDecoder, duration: 16, marks: [0.3, 1.8, 3.8, 5.8, 8.2, 11.4] },
+  { id: "scores", component: Scores, duration: 16, marks: [0.3, 2.0, 4.0, 5.8, 7.6, 10.4] },
+  { id: "pairing", component: Pairing, duration: 16, marks: [0.3, 2.2, 5.0, 7.4, 10.4] },
+  { id: "breadth", component: Breadth, duration: 16, marks: [0.3, 2.0, 4.4, 6.8, 9.4, 12.0] },
+  { id: "screen", component: Screen, duration: 17, marks: [0.3, 2.2, 5.6, 8.6, 11.4] },
+  { id: "mapping", component: Mapping, duration: 17, marks: [0.3, 1.8, 3.4, 5.2, 7.0, 8.8, 11.6] },
 ];
 
 const frames = (seconds: number) => Math.ceil(seconds * FPS);

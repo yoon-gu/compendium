@@ -44,7 +44,7 @@ export const Lane: React.FC<{ y: number; a?: number; tag: string; label: string;
       <At x={0} y={y} w={w} h={h} a={a} style={{ background: C.track }} />
       <At x={0} y={y} w={w * frac} h={h} a={a} style={{ background: fill }} />
       <At x={24} y={y + (h - 42) / 2} a={a} style={{ fontFamily: MONO, fontWeight: 700, fontSize: 37, lineHeight: "42px", color: light ? C.paper : C.txt }}>{tag}</At>
-      <At x={196} y={y + (h - 42) / 2} a={a} style={{ fontSize: 36, lineHeight: "42px", color: light ? C.paper : C.txt }}>{label}</At>
+      <At x={tag ? 196 : 24} y={y + (h - 42) / 2} a={a} style={{ fontSize: 36, lineHeight: "42px", color: light ? C.paper : C.txt }}>{label}</At>
       <At x={0} y={y + (h - 48) / 2} w={inside ? w * frac - 24 : w - 24} a={a} style={{ textAlign: "right", fontFamily: SERIF, fontWeight: 700, fontSize: 44, lineHeight: "48px", color: inside ? C.paper : C.txt }}>{n}</At>
     </>
   );
