@@ -39,16 +39,19 @@ def render(slug: str) -> Path:
     long = len(re.sub(r"\*|/", "", m["title"])) > 20
     page = f"""<!doctype html><meta charset="utf-8"><style>
 * {{ margin: 0; box-sizing: border-box; }}
-body {{ width: {W}px; height: {H}px; background: #F4F4F1; color: #141414; font-family: "NanumGothic", "Nanum Gothic", sans-serif;
+/* 야간 틀. build.py 의 PAPER/TXT/SUB/DIM 과 같은 값을 쓴다 — 썸네일만 밝으면 영상을 열었을 때 딴 채널처럼 보인다.
+   고운바탕은 가족 이름으로 부르면 Chrome 이 굵기 700 에 Regular 를 물어 오므로 local() 로 얼굴을 직접 지정한다. */
+@font-face {{ font-family: "Gowun"; font-weight: 700; src: local("Gowun Batang Bold"), local("GowunBatang-Bold"); }}
+body {{ width: {W}px; height: {H}px; background: #181B1A; color: #ECEAE2; font-family: "NanumGothic", "Nanum Gothic", sans-serif;
        padding: 56px 72px 48px 92px; position: relative; overflow: hidden; word-break: keep-all; }}
 .bar {{ position: absolute; left: 0; top: 0; bottom: 0; width: 28px; background: {m["ink"]}; }}
-.top {{ display: flex; justify-content: space-between; gap: 40px; font-size: 30px; color: #6B6B68; white-space: nowrap; }}
+.top {{ display: flex; justify-content: space-between; gap: 40px; font-size: 30px; color: #8A918B; white-space: nowrap; }}
 .top span:last-child {{ overflow: hidden; text-overflow: ellipsis; }}
 .top b {{ color: {m["ink"]}; font-weight: 800; }}
-h1 {{ font-family: "NanumMyeongjo ExtraBold", "NanumMyeongjoExtraBold", "NanumMyeongjo", serif; font-weight: 800;
+h1 {{ font-family: "Gowun", serif; font-weight: 700;
       font-size: {96 if long else 124}px; line-height: 1.28; letter-spacing: -0.015em; margin-top: {44 if long else 56}px; max-width: 1110px; }}
 .u {{ text-decoration: underline; text-decoration-color: {m["ink"]}; text-decoration-thickness: 14px; text-underline-offset: 18px; text-decoration-skip-ink: none; }}
-.sub {{ position: absolute; left: 92px; right: 72px; bottom: 48px; font-size: 34px; line-height: 1.45; color: #4A4A48; }}
+.sub {{ position: absolute; left: 92px; right: 72px; bottom: 48px; font-size: 34px; line-height: 1.45; color: #B3B8B2; }}
 </style>
 <div class=bar></div>
 <div class=top><span><b>듣는편람</b> · {html.escape(m["week"])}</span><span>{html.escape(m["src"])}</span></div>

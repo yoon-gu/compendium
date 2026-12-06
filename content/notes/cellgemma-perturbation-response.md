@@ -2,6 +2,7 @@
 title: "평균은 이미 잘 맞힌다, 문제는 거기서 벗어난 몫 — 구글 딥마인드 CellGemma"
 date: 2026-12-04
 draft: false
+youtube: "EBw9ySET3sA"
 math: true
 source_url: "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/"
 author: "Eric Wang, Parsa Mahmoudieh 외 (Google DeepMind × University of Pennsylvania)"
