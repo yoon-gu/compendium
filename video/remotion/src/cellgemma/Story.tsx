@@ -11,18 +11,21 @@ const SCORE: [number, string, string][] = [
   [30.8, "TxPert", "최고 공개 모델"],
 ];
 
+/** SCORE 행 i 가 쓸 mark 번호. 나레이션이 48.9 → 32.7 → 30.8 → 43% 순으로 부르므로 Rhaister 가 가장 늦다. */
+const LANE_MARK = [0, 4, 1, 2];
+
 export const Scores: React.FC<Timing> = ({ marks }) => {
   const a = useMarks(marks, 6);
   return (
     <Stage>
       <At x={0} y={16} w={888} a={a[0]} style={{ fontSize: 34, color: C.gray }}>달성 가능한 신호 중 몇 %를 건졌나</At>
       {SCORE.map(([n, name], i) => (
-        <Lane key={name} y={80 + i * 104} h={72} a={a[i + 1]} tag="" label={name} n={n.toFixed(1)} frac={n / 55} i={i === 0 ? 0 : i + 1} />
+        <Lane key={name} y={80 + i * 104} h={72} a={a[LANE_MARK[i]]} tag="" label={name} n={n.toFixed(1)} frac={n / 55} i={i === 0 ? 0 : i + 1} />
       ))}
       {SCORE.map(([, name, note], i) => (
-        <At key={name} x={24} y={80 + i * 104 + 74} w={840} a={a[i + 1]} style={{ fontSize: 25, color: C.gray }}>{note}</At>
+        <At key={name} x={24} y={80 + i * 104 + 74} w={840} a={a[LANE_MARK[i]]} style={{ fontSize: 25, color: C.gray }}>{note}</At>
       ))}
-      <Say y={498} a={a[5]} tone="bad" size={34}>공개 딥러닝·파운데이션 모델 일곱 개 중 평균을 넘은 건 하나도 없었다</Say>
+      <Say y={498} a={a[3]} tone="bad" size={34}>공개 딥러닝·파운데이션 모델 일곱 개 중 평균을 넘은 건 하나도 없었다</Say>
       <At x={0} y={636} w={888} a={a[5]} style={{ fontSize: 30, color: C.gray }}>CellGemma 는 32개 설정 전부에서 넘은 유일한 모델이다</At>
     </Stage>
   );
@@ -55,8 +58,9 @@ const CUT: [string, string, string][] = [
 ];
 
 export const Breadth: React.FC<Timing> = ({ marks }) => {
-  const [head, c0, c1, c2, gene, lesson] = useMarks(marks, 6);
-  const ca = [c0, c1, c2];
+  const [head, m5pct, mFull, mCut, gene, lesson] = useMarks(marks, 6);
+  // 행 순서는 0.489 · 0.453 · 0.416 인데 나레이션은 0.453 → 0.489 → 0.416 순으로 부른다.
+  const ca = [mFull, m5pct, mCut];
   return (
     <Stage>
       <At x={0} y={16} w={888} a={head} style={{ fontSize: 34, color: C.gray }}>학습 데이터를 줄이는 방법을 셋으로 갈랐다</At>
