@@ -3,6 +3,7 @@ title: "토큰은 52배, 지출은 8배 — OpenRouter가 본 2026년 AI 사용�
 date: 2026-12-09
 draft: false
 math: false
+youtube: "BEOc4ZaRGKM"
 source_url: "https://openrouter.ai/state-of-ai/2026"
 author: "OpenRouter"
 tags: ["AI", "LLM", "에이전트", "OpenRouter", "토큰 가격", "프롬프트 캐시", "오픈 웨이트", "DeepSeek", "추론 시장", "비용 최적화"]
