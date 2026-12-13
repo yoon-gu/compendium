@@ -1,17 +1,18 @@
 ---
-title: "도구 출력을 컨텍스트 밖에 두다 — Context Mode"
+title: "도구 출력을 컨텍스트 밖에 두다: Context Mode"
 date: 2026-12-12
 draft: false
 math: false
+youtube: "oy6o67MQjX4"
 source_url: "https://github.com/mksglu/context-mode"
 author: "Mert Köseoğlu (Context Mode, 런던)"
 tags: ["AI", "코딩 에이전트", "컨텍스트 윈도우", "MCP", "Code Mode", "SQLite", "오픈소스", "Claude Code"]
 summary: "코딩 에이전트가 파일을 읽고 명령을 돌릴 때마다 그 결과가 통째로 컨텍스트 윈도우에 쌓인다. Context Mode는 그 출력을 내 컴퓨터의 SQLite 색인에 넣어 두고 에이전트에게는 물어본 부분만 돌려준다. 저자 벤치마크에서 10KB 이상 출력 36건의 중앙값이 99.4% 절감이다. 플러그인은 무료·로컬·텔레메트리 없음이고, 돈은 별도 유료 서비스인 Gateway가 번다."
 ---
 
-> **원문:** [Context Mode](https://github.com/mksglu/context-mode) — GitHub 저장소 README, 2026-12-11 기준
+> **원문:** [Context Mode](https://github.com/mksglu/context-mode). GitHub 저장소 README, 2026-12-11 기준
 >
-> **저자:** 메르트 쾨세오울루(Mert Köseoğlu) — 런던에서 일하는 개발자. Context Mode를 만들고 같은 이름의 회사를 차렸다. 저장소의 변경은 전부 본인이 쓴다고 README에 적어 두었다.
+> **저자:** 메르트 쾨세오울루(Mert Köseoğlu). 런던에서 일하는 개발자. Context Mode를 만들고 같은 이름의 회사를 차렸다. 저장소의 변경은 전부 본인이 쓴다고 README에 적어 두었다.
 >
 > 아래는 README의 흐름을 따라 요약하고 해설을 붙인 노트다. 수치는 모두 저자가 공개한 벤치마크에서 옮겼고, 그 수치를 어떻게 읽어야 하는지는 마지막 절에 따로 적었다.
 
@@ -214,13 +215,13 @@ Elastic License 2.0(ELv2)[^elv2]이다. 소스는 공개돼 있고, 쓰고 고�
 
 ## 함께 보기
 
-- [에이전트가 일하는 시대의 비판적 사고](/compendium/notes/critical-thinking-when-agents-do-the-work/) — 에이전트에게 맡길수록 결과를 덜 보게 되는 문제
-- [하니스 엔지니어링 101](/compendium/notes/harness-engineering-101/) — 에이전트 하니스가 컨텍스트를 어떻게 다루는지
+- [에이전트가 일하는 시대의 비판적 사고](/compendium/notes/critical-thinking-when-agents-do-the-work/): 에이전트에게 맡길수록 결과를 덜 보게 되는 문제
+- [하니스 엔지니어링 101](/compendium/notes/harness-engineering-101/): 에이전트 하니스가 컨텍스트를 어떻게 다루는지
 
-[^agent]: 코딩 에이전트(coding agent) — 사람 대신 코드를 읽고 쓰고 명령을 실행하는 AI 프로그램. 이 글에서는 Claude Code·Codex처럼 터미널에서 도는 것들을 가리킨다.
-[^claudecode]: Claude Code — Anthropic이 만든 터미널 기반 코딩 에이전트. 이 글에서는 Context Mode가 지원하는 11종 중 하나로 나온다.
-[^fts5]: FTS5 — SQLite에 내장된 전문 검색 확장. 별도 검색 엔진을 띄우지 않고 파일 하나로 색인과 검색을 끝낼 수 있어서, 로컬에서 도는 도구들이 즐겨 쓴다.
-[^bm25]: BM25 — 검색어와 문서의 관련도를 매기는 고전적인 점수 함수. 단어가 몇 번 나왔는지와 그 단어가 얼마나 흔한지를 함께 본다.
-[^rrf]: RRF(Reciprocal Rank Fusion) — 서로 다른 검색 결과 목록을 합치는 방법. 점수를 직접 더하지 않고 순위의 역수를 더해서, 점수 체계가 다른 목록도 섞을 수 있다.
-[^hn]: 해커 뉴스(Hacker News) — 와이 컴비네이터가 운영하는 기술 커뮤니티. 1면에 오르면 하루에 수만 명이 본다.
-[^elv2]: Elastic License 2.0(ELv2) — Elastic이 만든 소스 공개 라이선스. 소스를 볼 수 있고 쓸 수 있지만 호스팅 서비스로 되파는 것은 막는다. 오픈소스 정의를 만족하지는 않는다.
+[^agent]: 코딩 에이전트(coding agent). 사람 대신 코드를 읽고 쓰고 명령을 실행하는 AI 프로그램. 이 글에서는 Claude Code·Codex처럼 터미널에서 도는 것들을 가리킨다.
+[^claudecode]: Claude Code. Anthropic이 만든 터미널 기반 코딩 에이전트. 이 글에서는 Context Mode가 지원하는 11종 중 하나로 나온다.
+[^fts5]: FTS5. SQLite에 내장된 전문 검색 확장. 별도 검색 엔진을 띄우지 않고 파일 하나로 색인과 검색을 끝낼 수 있어서, 로컬에서 도는 도구들이 즐겨 쓴다.
+[^bm25]: BM25. 검색어와 문서의 관련도를 매기는 고전적인 점수 함수. 단어가 몇 번 나왔는지와 그 단어가 얼마나 흔한지를 함께 본다.
+[^rrf]: RRF(Reciprocal Rank Fusion). 서로 다른 검색 결과 목록을 합치는 방법. 점수를 직접 더하지 않고 순위의 역수를 더해서, 점수 체계가 다른 목록도 섞을 수 있다.
+[^hn]: 해커 뉴스(Hacker News). 와이 컴비네이터가 운영하는 기술 커뮤니티. 1면에 오르면 하루에 수만 명이 본다.
+[^elv2]: Elastic License 2.0(ELv2). Elastic이 만든 소스 공개 라이선스. 소스를 볼 수 있고 쓸 수 있지만 호스팅 서비스로 되파는 것은 막는다. 오픈소스 정의를 만족하지는 않는다.
