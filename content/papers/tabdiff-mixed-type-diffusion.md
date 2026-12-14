@@ -11,7 +11,7 @@ summary: "수치형 열과 범주형 열이 섞인 표 형식 데이터를 하�
 
 짧은 요약은 [/notes/tabdiff-mixed-type-diffusion/](/compendium/notes/tabdiff-mixed-type-diffusion/)에서 볼 수 있다.
 
-> **원문:** [TabDiff: a Mixed-type Diffusion Model for Tabular Data Generation](https://arxiv.org/abs/2410.20626) — Juntong Shi, Minkai Xu, Harper Hua, Hengrui Zhang, Stefano Ermon, Jure Leskovec, Stanford University·University of Southern California·University of Illinois Chicago, ICLR 2025, arXiv 2410.20626v3
+> **원문:** [TabDiff: a Mixed-type Diffusion Model for Tabular Data Generation](https://arxiv.org/abs/2410.20626). Juntong Shi, Minkai Xu, Harper Hua, Hengrui Zhang, Stefano Ermon, Jure Leskovec, Stanford University·University of Southern California·University of Illinois Chicago, ICLR 2025, arXiv 2410.20626v3
 >
 > **저자:** 교신저자 민카이 쉬(Minkai Xu)는 스탠퍼드 대학교 소속으로 확산 모델을 분자·그래프 같은 구조화된 데이터에 적용해 왔다. 공저자 스테파노 에르몬(Stefano Ermon)은 이 논문이 인용하는 점수 기반 생성 모델 연구(Song & Ermon, 2019)의 공저자인 스탠퍼드 교수이고, 유레 레스코베츠(Jure Leskovec)는 그래프 기계학습으로 이름난 스탠퍼드 교수다.
 >
@@ -19,7 +19,7 @@ summary: "수치형 열과 범주형 열이 섞인 표 형식 데이터를 하�
 
 **PDF 다운로드**
 
-- [한국어 번역본 PDF](/compendium/papers/tabdiff-mixed-type-diffusion.pdf) — 원문 레이아웃을 보존한 한국어판
+- [한국어 번역본 PDF](/compendium/papers/tabdiff-mixed-type-diffusion.pdf): 원문 레이아웃을 보존한 한국어판
 - [arxiv 원문 PDF](/compendium/papers/tabdiff-mixed-type-diffusion-original.pdf)
 
 ## 초록
@@ -107,7 +107,7 @@ $t \sim U (0, 1)$ 샘플링\
 $\boldsymbol \epsilon_{\text{num}} \sim \mathcal{N}(0, \mathbf{I}_M{_{\text{num}}})$ 샘플링\
 $\mathbf{x}_t^{\text{num}} = \mathbf{x}_0^{\text{num}} + \boldsymbol \sigma^{\text{num}}(t) \boldsymbol \epsilon_{\text{num}}$\
 $\boldsymbol \alpha_t = \exp(-\boldsymbol \sigma^{\text{cat}}(t))$\
-$\mathbf{x}_t^{\text{cat}} \sim \rm q(\mathbf{x}_t | \mathbf{x}_0, \boldsymbol \alpha_t)$ 샘플링 — 식 (6)\
+$\mathbf{x}_t^{\text{cat}} \sim \rm q(\mathbf{x}_t | \mathbf{x}_0, \boldsymbol \alpha_t)$ 샘플링 (식 (6))\
 $\mathbf{x}_t = [\mathbf{x}_t^{\text{num}}, \mathbf{x}_t^{\text{cat}}]$\
 $\nabla_{\theta, \rho, {k}} {\mathcal{L}}_{\text{TabDiff}}$로 경사 하강 한 단계 수행\
 until 수렴
@@ -153,14 +153,14 @@ $\triangleright$ 수치형 순방향 교란:\
 $\boldsymbol \epsilon^{\text{num}} \sim \mathcal{N}(0, \mathbf{I}_M{_{\text{num}}})$ 샘플링\
 $\mathbf{x}_{t^+}^{\text{num}} \leftarrow \mathbf{x}_t^{\text{num}} + \sqrt{\boldsymbol \sigma^{\text{num}}(t^+)^2 - \boldsymbol \sigma^{\text{num}}(t)^2}\boldsymbol \epsilon^{\text{num}}$\
 $\triangleright$ 범주형 순방향 교란:\
-$\mathbf{x}_{t^+}^{\text{cat}} \sim q \left( \mathbf{x}_{t^+}^{\text{cat}}|\mathbf{x}_{t}^{\text{cat}},\, 1 - \boldsymbol \alpha_{t^+}/ \boldsymbol \alpha_t \right)$ 샘플링 — 식 (6)\
+$\mathbf{x}_{t^+}^{\text{cat}} \sim q \left( \mathbf{x}_{t^+}^{\text{cat}}|\mathbf{x}_{t}^{\text{cat}},\, 1 - \boldsymbol \alpha_{t^+}/ \boldsymbol \alpha_t \right)$ 샘플링 (식 (6))\
 $\triangleright$ 이어 붙이기:\
 $\mathbf{x}_{t^+} = [\mathbf{x}_{t^+}^{\text{num}}, \mathbf{x}_{t^+}^{\text{cat}} ]$\
 $\triangleright$ 수치형 역방향 ODE:\
 $d\mathbf{x}^{\text{num}} = (\mathbf{x}_{t^+}^{\text{num}} - \mu_\theta^{\text{num}}(\mathbf{x}_{t^+}, t^+)) / \boldsymbol \sigma^{\text{num}}(t^+)$\
 $\mathbf{x}_{t-1}^{\text{num}} \leftarrow \mathbf{x}_{t^+}^{\text{num}} + (\boldsymbol \sigma^{\text{num}}(t-1) - \boldsymbol \sigma^{\text{num}}(t^+)) d\mathbf{x}^{\text{num}}$\
 $\triangleright$ 범주형 역방향 샘플링:\
-$\mathbf{x}_{t-1}^{\text{cat}}\sim p_{\theta} (\mathbf{x}_{t-1}^{\text{cat}} | \mathbf{x}_{t^+}^{\text{cat}},\mu_\theta^{\text{cat}}(\mathbf{x}_{t^+}, t^+))$ 샘플링 — 식 (8)\
+$\mathbf{x}_{t-1}^{\text{cat}}\sim p_{\theta} (\mathbf{x}_{t-1}^{\text{cat}} | \mathbf{x}_{t^+}^{\text{cat}},\mu_\theta^{\text{cat}}(\mathbf{x}_{t^+}, t^+))$ 샘플링 (식 (8))\
 end for\
 return $\mathbf{x}_0^{\text{num}}, \mathbf{x}_0^{\text{cat}}$
 
@@ -352,7 +352,7 @@ Zhang et al. (2024)에서 가져왔다. OOM 항목은 부록 D에서 설명한�
 <figcaption><b>그림 4.</b> 열 쌍 상관관계 히트맵. 값은 오차율을 나타낸다(밝을수록 좋다).</figcaption>
 </figure>
 
-네 가지 모델—CoDi, TabDDPM, TabSyn, 그리고 우리의 TabDiff—과 네 가지 데이터셋 Adult, Beijing, Magic, Shoppers에 걸쳐 단일 열 주변 분포와 열 쌍 상관관계를 비교하는 포괄적인 시각화를 제시한다. 그림 3에서는 선택한 수치형 특성에 대한 1차원 커널 밀도 추정(kernel density estimation, KDE) 곡선과 선택한 범주형 특성에 대한 히스토그램을 함께 보인다. 그림에 따르면 TabDiff 샘플의 밀도가 실제 데이터의 밀도와 가장 가깝게 일치하며, 이는 TabDiff가 원래의 분포 패턴을 포착하는 능력을 잘 보여 준다. 또한 그림 4에는 각 열 쌍의 상관관계 오차율을 나타내는 상관관계 히트맵을 포함한다. 이 그림들은 TabDiff가 실제 상관관계 점수에 가장 가깝게 일치함을 일관되게 보여 주며, 실제 데이터의 열별 상관관계를 포착하는 뛰어난 능력을 드러낸다.
+네 가지 모델(CoDi, TabDDPM, TabSyn, 그리고 우리의 TabDiff)과 네 가지 데이터셋 Adult, Beijing, Magic, Shoppers에 걸쳐 단일 열 주변 분포와 열 쌍 상관관계를 비교하는 포괄적인 시각화를 제시한다. 그림 3에서는 선택한 수치형 특성에 대한 1차원 커널 밀도 추정(kernel density estimation, KDE) 곡선과 선택한 범주형 특성에 대한 히스토그램을 함께 보인다. 그림에 따르면 TabDiff 샘플의 밀도가 실제 데이터의 밀도와 가장 가깝게 일치하며, 이는 TabDiff가 원래의 분포 패턴을 포착하는 능력을 잘 보여 준다. 또한 그림 4에는 각 열 쌍의 상관관계 오차율을 나타내는 상관관계 히트맵을 포함한다. 이 그림들은 TabDiff가 실제 상관관계 점수에 가장 가깝게 일치함을 일관되게 보여 주며, 실제 데이터의 열별 상관관계를 포착하는 뛰어난 능력을 드러낸다.
 
 ## 5 결론
 
