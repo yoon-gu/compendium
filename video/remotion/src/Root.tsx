@@ -4,6 +4,7 @@ import { AgentFolder } from "./agent";
 import { CellgemmaFolder } from "./cellgemma";
 import { ContextmodeFolder } from "./contextmode";
 import { OpenrouterFolder } from "./openrouter";
+import { TabdiffFolder } from "./tabdiff";
 import { TargetingFolder } from "./targeting";
 import { TossFolder } from "./toss";
 
@@ -15,5 +16,6 @@ export const RemotionRoot: React.FC = () => (
     <CellgemmaFolder />
     <OpenrouterFolder />
     <ContextmodeFolder />
+    <TabdiffFolder />
   </>
 );

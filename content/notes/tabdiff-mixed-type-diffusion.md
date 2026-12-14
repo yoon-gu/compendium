@@ -3,6 +3,7 @@ title: "숫자 열과 범주 열을 한 모델로, 표 형식 데이터를 만�
 date: 2026-12-03
 draft: false
 math: true
+youtube: "wqMFaoJzSOY"
 source_url: "https://arxiv.org/abs/2410.20626"
 author: "Juntong Shi, Minkai Xu, Harper Hua, Hengrui Zhang, Stefano Ermon, Jure Leskovec (Stanford University 외)"
 tags: ["AI", "Diffusion Model", "Tabular Data", "Synthetic Data", "Generative Model", "ICLR 2025"]
