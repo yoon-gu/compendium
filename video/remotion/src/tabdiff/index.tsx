@@ -306,7 +306,7 @@ const Joint: React.FC<Timing> = ({ marks }) => {
       {Array.from({ length: 7 }, (_, i) => <Dot key={i} x={8 + i * 64} y={464} r={7} a={cont} color={C.gray} />)}
       <Sm x={488} y={406} a={cont} w={400} color={INK}>연속 시간 · 어느 시각이든</Sm>
       <At x={488} y={460} w={400} h={8} a={cont} style={{ background: INK }} />
-      <Note y={488} a={cont} size={28}>몇 걸음에 되살릴지를 나중에 고를 수 있다</Note>
+      <Note y={488} a={cont} size={28}>몇 스텝에 되살릴지를 나중에 고를 수 있다</Note>
       <Row y={552} a={trans} v="1대" name="트랜스포머가 둘을 함께 푼다" h={76} vw={170} nw={718} />
       <Row y={628} a={noenc} v="0개" name="따로 학습하는 인코더" h={76} vw={170} nw={718} />
     </Stage>
@@ -462,7 +462,7 @@ const Sampler: React.FC<Timing> = ({ marks }) => {
       <Cells x0={148} y={416} w={148} a={remask} items={[["46.1", "num"], ["133", "num"], ["여성", "cat"], [M, "mask"], [M, "mask"]]} />
       {lab(484, again, "다음")}
       <Cells x0={148} y={484} w={148} a={again} items={[["45.2", "num"], ["130", "num"], ["여성", "cat"], ["서울", "cat"], ["교사", "catfix"]]} />
-      <Hi y={588} a={name} size={30}>확률적 샘플러 · 걸음마다 조금 망가뜨렸다가 되살린다</Hi>
+      <Hi y={588} a={name} size={30}>확률적 샘플러 · 스텝마다 조금 망가뜨렸다가 되살린다</Hi>
     </Stage>
   );
 };
@@ -669,14 +669,14 @@ const Steps: React.FC<Timing> = ({ marks }) => {
   const [fifty, tw5, ten, five, syn] = useMarks(marks, 5);
   return (
     <Stage>
-      <Head>걸음 수를 줄이면 Shape 오류율(%)은 (Adult)</Head>
-      <CBar y={64} a={fifty} label="50걸음 · 기본" n="0.63" frac={0.63 / 34.09} />
-      <CBar y={144} a={tw5} label="25걸음 · 품질 그대로" n="0.62" frac={0.62 / 34.09} />
-      <CBar y={224} a={ten} label="10걸음" n="1.55" frac={1.55 / 34.09} />
-      <CBar y={304} a={five} label="5걸음" n="12.51" frac={12.51 / 34.09} color={CAT} />
+      <Head>스텝 수를 줄이면 Shape 오류율(%)은 (Adult)</Head>
+      <CBar y={64} a={fifty} label="50스텝 · 기본" n="0.63" frac={0.63 / 34.09} />
+      <CBar y={144} a={tw5} label="25스텝 · 품질 그대로" n="0.62" frac={0.62 / 34.09} />
+      <CBar y={224} a={ten} label="10스텝" n="1.55" frac={1.55 / 34.09} />
+      <CBar y={304} a={five} label="5스텝" n="12.51" frac={12.51 / 34.09} color={CAT} />
       <Rule y={396} a={syn} />
-      <Sm y={410} a={syn}>같은 5걸음에서 TabSyn 은</Sm>
-      <CBar y={452} a={syn} label="TabSyn · 5걸음" n="34.09" frac={1} color={C.bad} />
+      <Sm y={410} a={syn}>같은 5스텝에서 TabSyn 은</Sm>
+      <CBar y={452} a={syn} label="TabSyn · 5스텝" n="34.09" frac={1} color={C.bad} />
       <Hi y={560} a={syn} size={31}>둘 다 무너지지만 TabDiff 가 덜 무너진다</Hi>
     </Stage>
   );
