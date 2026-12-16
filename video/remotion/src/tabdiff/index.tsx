@@ -266,7 +266,7 @@ const Prior: React.FC<Timing> = ({ marks }) => {
       <Note x={464} y={118} a={ddpm} w={424} size={29}>숫자 열과 범주 열에<br />확산을 따로 건다</Note>
       <Cell x={464} y={218} w={206} a={ddpm} kind="num">숫자 · 잡음</Cell>
       <Cell x={682} y={218} w={206} a={ddpm} kind="cat">범주 · 따로</Cell>
-      <Sm x={464} y={288} a={step} w={424} color={C.bad}>정해진 계단 위에서만 · 이산 시간</Sm>
+      <Sm x={464} y={288} a={step} w={424} color={C.bad}>정해진 스텝에서만 · 이산 시간</Sm>
       <Rule y={352} a={same} />
       <Sm y={368} a={same}>둘이 똑같이 놓친 것 · 열마다 분포가 다르다</Sm>
       {names.map((n, i) => (
@@ -302,7 +302,7 @@ const Joint: React.FC<Timing> = ({ marks }) => {
       <Cells x0={148} y={256} w={148} h={60} a={clock} items={[["잡음", "mask"], ["잡음", "mask"], ["잡음", "mask"], [M, "mask"], [M, "mask"]]} />
       <Note y={332} a={clock} size={28}><span style={{ color: INK }}>숫자는 잡음</span>, <span style={{ color: CAT }}>범주는 마스크</span>. 시계는 하나</Note>
       <Rule y={392} a={cont} />
-      <Sm x={0} y={406} a={cont} w={400}>이산 시간 · 정해진 계단만</Sm>
+      <Sm x={0} y={406} a={cont} w={400}>이산 시간 · 정해진 스텝만</Sm>
       {Array.from({ length: 7 }, (_, i) => <Dot key={i} x={8 + i * 64} y={464} r={7} a={cont} color={C.gray} />)}
       <Sm x={488} y={406} a={cont} w={400} color={INK}>연속 시간 · 어느 시각이든</Sm>
       <At x={488} y={460} w={400} h={8} a={cont} style={{ background: INK }} />
@@ -331,8 +331,8 @@ const PerColumn: React.FC<Timing> = ({ marks }) => {
       <Curve x={px} y={py} w={pw} h={ph} a={big} f={(t) => sigma(t, 7)} lw={6} />
       <Curve x={px} y={py} w={pw} h={ph} a={small} f={(t) => sigma(t, 1)} color={C.txt} lw={5} />
       <Curve x={px} y={py} w={pw} h={ph} a={small} f={(t) => sigma(t, 3)} color={C.gray} lw={4} dash />
-      <At x={624} y={250} w={264} a={small} style={{ fontSize: 28, lineHeight: 1.4 }}><b>ρ = 1</b><br /><span style={{ color: C.sub }}>일찍부터 세다</span></At>
-      <At x={624} y={380} w={264} a={big} style={{ fontSize: 28, lineHeight: 1.4, color: INK }}><b>ρ = 7</b><br />늦게까지 약하다가<br />끝에서 급히 세진다</At>
+      <At x={624} y={250} w={264} a={small} style={{ fontSize: 28, lineHeight: 1.4 }}><b>ρ = 1</b><br /><span style={{ color: C.sub }}>일찍부터 강하다</span></At>
+      <At x={624} y={380} w={264} a={big} style={{ fontSize: 28, lineHeight: 1.4, color: INK }}><b>ρ = 7</b><br />늦게까지 약하다가<br />끝에서 급히 강해진다</At>
       <Dot x={px} y={py + ph} a={ends} color={C.txt} />
       <Dot x={px + pw} y={py} a={ends} color={C.txt} />
       <Hi y={588} a={ends} size={29}>출발점과 도착점은 같다. 사이를 지나는 곡선만 열마다 다르다</Hi>
@@ -345,7 +345,7 @@ const SigmaCalc: React.FC<Timing> = ({ marks }) => {
   const bar = (y: number, a: number, label: string, n: string, frac: number, col: string) => <CBar y={y} a={a} label={<span style={{ fontFamily: MONO }}>{label}</span>} n={n} frac={frac} color={col} />;
   return (
     <Stage>
-      <Head>가장 약한 잡음과 가장 센 잡음 사이를 굽은 길로 잇는다</Head>
+      <Head>가장 약한 잡음과 가장 강한 잡음 사이를 굽은 길로 잇는다</Head>
       <At x={0} y={66} w={W} a={range} style={{ fontFamily: MONO, fontSize: 31, color: C.sub }}>σ_min = 0.002</At>
       <At x={0} y={66} w={W} a={range} style={{ fontFamily: MONO, fontSize: 31, color: C.sub, textAlign: "right" }}>σ_max = 80</At>
       <Rule y={118} a={half} />
@@ -687,7 +687,7 @@ const Caveats: React.FC<Timing> = ({ marks }) => {
   const [one, best, two, big, three, eight] = useMarks(marks, 6);
   return (
     <Stage>
-      <Head>읽으며 짚어 둘 점 셋</Head>
+      <Head>읽으며 짚어 둘 점 세 가지</Head>
       <Item y={70} a={one} i={1}>TabSyn 의 숫자는 저자가 다시 돌린 것</Item>
       <Note y={136} a={best}>본문 표에는 가장 잘 나온 실행을 넣었다고 밝혔다.<br />그래도 남의 모델을 내가 돌린 숫자다</Note>
       <Rule y={240} a={two} />

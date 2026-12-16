@@ -26,4 +26,4 @@
 2026-W49	cellgemma-perturbation-response	평균은 이미 잘 맞힌다, 세포 반응 예측 모델이 바꾼 건 학습 목표 하나 (Google DeepMind)	2026-12-04	https://youtu.be/EBw9ySET3sA	2026-12-07
 2026-W50	openrouter-state-of-ai-2026	AI 토큰값을 내린 건 정가 인하가 아니라 에이전트의 캐시였다, 1년 치 3130조 토큰으로 본 2026년 AI 사용량 (OpenRouter)	2026-12-09	https://youtu.be/bLrnN34Gfao	2026-12-09
 2026-W50-2	context-mode	모델이 협조하기를 기다리지 않는다, 코드 모드를 훅으로 강제하고 버린 출력은 디스크에 색인하는 Context Mode (Mert Köseoğlu)	2026-12-12	https://youtu.be/oy6o67MQjX4	2026-12-13
-2026-W49-2	tabdiff-mixed-type-diffusion	표의 열은 다 같지 않다, 열마다 망가지는 속도를 따로 배우는 표 생성 확산 모델 TabDiff (Stanford 외)	2026-12-03	https://youtu.be/wqMFaoJzSOY	2026-12-15
+2026-W49-2	tabdiff-mixed-type-diffusion	표의 열은 다 같지 않다, 열마다 망가지는 속도를 따로 배우는 표 생성 확산 모델 TabDiff (Stanford 외)	2026-12-03	https://youtu.be/XxqsYcvkd9A	2026-12-16
