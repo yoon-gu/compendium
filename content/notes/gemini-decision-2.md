@@ -7,6 +7,7 @@ source_url: "https://blog.google/innovation-and-ai/models-and-research/gemini-mo
 author: "Felix Yu, Sarah McCarthy (Google DeepMind)"
 tags: ["AI", "LLM", "결정 모델", "Gemini", "Google DeepMind", "분류", "멀티모달", "라우팅", "캘리브레이션", "블로그"]
 summary: "Google DeepMind가 결정 모델 Gemini Decision 2를 냈다. 글자를 하나도 만들지 않고, 텍스트·이미지·오디오·영상·PDF 입력 하나에 예/아니요·객관식·척도 질문을 한꺼번에 던지면 선택지마다 확률을 돌려준다. 구글 발표로는 Artificial Analysis Decision Index 79점(앞 세대보다 13점 위), 지연 120-170ms, 값은 입력 100만 토큰에 0.10달러이고 출력은 0달러다. 다만 점수는 구글이 낸 표이고, 표 안에서도 세 과목은 다른 모델이 앞선다."
+youtube: "SyzWcNsmjbw"
 ---
 
 > **원문:** [Gemini Decision 2: A frontier decision model](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/). Google 공식 블로그 The Keyword, 2026-12-15
