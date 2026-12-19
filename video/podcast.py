@@ -91,10 +91,16 @@ def chunks(text: str) -> list[str]:
     return out
 
 
+MARK = re.compile(r"\{([^{}|]+)\|([^{}|]+)\}")   # {표기|읽기}: 그 자리만 읽기를 지정한다(뜻에 따라 소리가 갈리는 낱말)
+
+
 def spoken(text: str) -> str:
-    for src, say in PRONOUNCE:
-        text = re.sub(rf"(?<![A-Za-z]){re.escape(src)}(?![A-Za-z])", say, text, flags=re.I)
-    return text
+    """TTS가 읽을 글자로 바꾼다. {표기|읽기} 는 읽기만 남기고(pronounce.tsv 보다 먼저), 나머지 글에 pronounce.tsv 를 적용한다."""
+    parts = MARK.split(text)                      # [글, 표기, 읽기, 글, …]
+    for i in range(0, len(parts), 3):
+        for src, say in PRONOUNCE:
+            parts[i] = re.sub(rf"(?<![A-Za-z]){re.escape(src)}(?![A-Za-z])", say, parts[i], flags=re.I)
+    return "".join(p for i, p in enumerate(parts) if i % 3 != 1)
 
 
 def cache_path(text: str, voice: str) -> Path:
