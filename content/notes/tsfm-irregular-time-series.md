@@ -7,6 +7,7 @@ source_url: "https://arxiv.org/abs/2612.29573"
 author: "Chin-Chia Michael Yeh, Minghua Xu, Leo Arnal 외 12명 (Splunk AI)"
 tags: ["AI", "Time Series", "Foundation Model", "Forecasting", "Irregular Time Series", "Temporal Point Process"]
 summary: "들쭉날쭉한 시각에 찍힌 관측을 일정한 격자에 억지로 맞추지 않고, 관측 하나를 '값과 직전 관측과의 간격'으로 적어 시계열 파운데이션 모델에 그대로 넣는다. 모델은 손대지 않는다. Time-IMM 85개 시계열에서 다섯 모델 모두 격자 방식보다 값 오차가 낮았다. 다만 비교 대상인 학습 모델들이 직전 값을 베끼는 것보다 못했다는 점은 걸러 읽어야 한다."
+youtube: "nJ6wAzIcwSM"
 ---
 
 > **원문:** [Time Series Foundation Models Can Be Effective Forecasters for Irregular Time Series](https://arxiv.org/abs/2612.29573). Chin-Chia Michael Yeh 외 14명, Splunk AI, arXiv 2612.29573
