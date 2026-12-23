@@ -31,7 +31,7 @@ jobs:
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: 'latest'
+          hugo-version: '0.172.4'  # 0.173.0이 languageCode·LanguageDirection을 지워 PaperMod 빌드가 깨짐. 테마를 올린 뒤 푼다
           extended: true
 
       - name: Build
