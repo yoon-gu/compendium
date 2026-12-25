@@ -29,3 +29,4 @@
 2026-W49-2	tabdiff-mixed-type-diffusion	표의 열은 다 같지 않다, 열마다 망가지는 속도를 따로 배우는 표 생성 확산 모델 TabDiff (Stanford 외)	2026-12-03	https://youtu.be/9BapjlmT0RU	2026-12-16
 2026-W51	gemini-decision-2	Google이 글을 쓰지 않는 Gemini를 냈다, 묻는 말에 확률로만 답하는 결정 모델 Gemini Decision 2	2026-12-17	https://youtu.be/IfnusysJMwA	2026-12-17
 2026-W52	tsfm-irregular-time-series	빈칸을 메우지 마라, 불규칙 시계열을 시계열 파운데이션 모델에 넣는 법 (Splunk AI)	2026-12-23	https://youtu.be/nJ6wAzIcwSM	2026-12-23
+2026-W52-2	train-your-own-decision-model	결정 모델은 직접 학습하라, 글 쓰는 LLM에서 확률만 꺼내는 원리와 헤드 학습법 (Gradiated)	2026-12-25	https://youtu.be/uKyJYUhx0IY	2026-12-25

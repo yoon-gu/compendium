@@ -5,6 +5,7 @@ import { CellgemmaFolder } from "./cellgemma";
 import { ContextmodeFolder } from "./contextmode";
 import { GdecisionFolder } from "./gdecision";
 import { TsirrFolder } from "./tsirr";
+import { TrainOwnFolder } from "./trainown";
 import { OpenrouterFolder } from "./openrouter";
 import { TabdiffFolder } from "./tabdiff";
 import { TargetingFolder } from "./targeting";
@@ -21,5 +22,6 @@ export const RemotionRoot: React.FC = () => (
     <TabdiffFolder />
     <GdecisionFolder />
     <TsirrFolder />
+    <TrainOwnFolder />
   </>
 );

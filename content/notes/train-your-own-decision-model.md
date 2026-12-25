@@ -3,6 +3,7 @@ title: "결정 모델은 직접 학습하는 편이 낫다: 채팅 모델에서 
 date: 2026-12-25
 draft: false
 math: true
+youtube: "uKyJYUhx0IY"
 source_url: "https://gradiated.com/library/train-your-own-decision-model/"
 author: "Charley Carriero (Gradiated)"
 tags: ["AI", "LLM", "결정 모델", "파인튜닝", "분류", "캘리브레이션", "Gemma", "오픈 웨이트", "Gradiated", "블로그"]

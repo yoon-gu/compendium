@@ -15,18 +15,18 @@ const OTH_T = C.warnT;
 const W = 888;
 
 /** 머리글은 처음부터 떠 있다 — 첫 언급이 늦은 화면에서 클립 자리가 비어 보이지 않게. */
-const Head: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+export const Head: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <At x={0} y={10} w={W} style={{ fontSize: 32, lineHeight: "44px", color: C.gray }}>{children}</At>
 );
 
-const Note: React.FC<{ y: number; a: number; size?: number; color?: string; x?: number; w?: number; children: React.ReactNode }> = ({ y, a, size = 28, color = C.sub, x = 0, w = W, children }) => (
+export const Note: React.FC<{ y: number; a: number; size?: number; color?: string; x?: number; w?: number; children: React.ReactNode }> = ({ y, a, size = 28, color = C.sub, x = 0, w = W, children }) => (
   <At x={x} y={y} w={w} a={a} style={{ fontSize: size, lineHeight: 1.45, color }}>{children}</At>
 );
 
-const Rule: React.FC<{ y: number; a: number }> = ({ y, a }) => <At x={0} y={y} w={W} h={2} a={a} style={{ background: C.line }} />;
+export const Rule: React.FC<{ y: number; a: number }> = ({ y, a }) => <At x={0} y={y} w={W} h={2} a={a} style={{ background: C.line }} />;
 
 /** 한 줄 강조. 왼쪽 굵은 괘선 + 평면 바탕. */
-const Hi: React.FC<{ y: number; a?: number; size?: number; tone?: "ink" | "oth" | "bad"; children: React.ReactNode }> = ({ y, a = 1, size = 30, tone = "ink", children }) => {
+export const Hi: React.FC<{ y: number; a?: number; size?: number; tone?: "ink" | "oth" | "bad"; children: React.ReactNode }> = ({ y, a = 1, size = 30, tone = "ink", children }) => {
   const col = { ink: INK, oth: OTH, bad: C.bad }[tone];
   const bg = { ink: INK_T, oth: OTH_T, bad: C.badT }[tone];
   return (
@@ -36,12 +36,12 @@ const Hi: React.FC<{ y: number; a?: number; size?: number; tone?: "ink" | "oth" 
   );
 };
 
-const Sm: React.FC<{ x?: number; y: number; a: number; w?: number; color?: string; align?: "left" | "center" | "right"; size?: number; children: React.ReactNode }> = ({ x = 0, y, a, w = W, color = C.gray, align = "left", size = 27, children }) => (
+export const Sm: React.FC<{ x?: number; y: number; a: number; w?: number; color?: string; align?: "left" | "center" | "right"; size?: number; children: React.ReactNode }> = ({ x = 0, y, a, w = W, color = C.gray, align = "left", size = 27, children }) => (
   <At x={x} y={y} w={w} a={a} style={{ fontSize: size, lineHeight: "38px", color, textAlign: align, whiteSpace: "nowrap" }}>{children}</At>
 );
 
 /** 번호가 붙은 항목 머리. */
-const Item: React.FC<{ y: number; a: number; i: number; size?: number; children: React.ReactNode }> = ({ y, a, i, size = 32, children }) => (
+export const Item: React.FC<{ y: number; a: number; i: number; size?: number; children: React.ReactNode }> = ({ y, a, i, size = 32, children }) => (
   <>
     <At x={0} y={y} w={56} a={a} style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 46, lineHeight: "56px", color: INK }}>{i}</At>
     <At x={66} y={y} w={W - 66} a={a} style={{ fontSize: size, fontWeight: 800, lineHeight: "56px", whiteSpace: "nowrap" }}>{children}</At>
@@ -50,7 +50,7 @@ const Item: React.FC<{ y: number; a: number; i: number; size?: number; children:
 
 type Tone = "plain" | "ink" | "on" | "oth" | "bad" | "off";
 /** 낮은 상자 하나. 이름표·칸에 쓴다. */
-const Chip: React.FC<{ x: number; y: number; w: number; h?: number; a?: number; tone?: Tone; size?: number; mono?: boolean; children?: React.ReactNode }> = ({ x, y, w, h = 52, a = 1, tone = "plain", size = 27, mono, children }) => {
+export const Chip: React.FC<{ x: number; y: number; w: number; h?: number; a?: number; tone?: Tone; size?: number; mono?: boolean; children?: React.ReactNode }> = ({ x, y, w, h = 52, a = 1, tone = "plain", size = 27, mono, children }) => {
   const col = { plain: C.txt, ink: INK, on: C.paper, oth: OTH, bad: C.bad, off: C.gray }[tone];
   const bg = { plain: C.soft, ink: INK_T, on: INK, oth: OTH_T, bad: C.badT, off: C.track }[tone];
   return (
@@ -61,7 +61,7 @@ const Chip: React.FC<{ x: number; y: number; w: number; h?: number; a?: number; 
 };
 
 /** 이름표와 숫자가 한 줄, 띠가 그 아래인 낮은 막대. 높이 58. lo 가 있으면 lo-frac 구간은 옅게(범위 표시). */
-const PBar: React.FC<{ x?: number; y: number; w?: number; a: number; label: React.ReactNode; n: string; frac: number; lo?: number; color?: string; size?: number }> = ({ x = 0, y, w = W, a, label, n, frac, lo, color = INK, size = 28 }) => (
+export const PBar: React.FC<{ x?: number; y: number; w?: number; a: number; label: React.ReactNode; n: string; frac: number; lo?: number; color?: string; size?: number }> = ({ x = 0, y, w = W, a, label, n, frac, lo, color = INK, size = 28 }) => (
   <>
     <At x={x} y={y} w={w} a={a} style={{ fontSize: size, lineHeight: "40px", whiteSpace: "nowrap" }}>{label}</At>
     <At x={x} y={y} w={w} a={a} style={{ textAlign: "right", fontFamily: SERIF, fontWeight: 700, fontSize: size + 8, lineHeight: "40px", color: color === C.gray ? C.txt : color }}>{n}</At>
