@@ -6,6 +6,7 @@ math: false
 source_url: "https://research.google/pubs/why-agentic-coding-feels-more-draining-than-manual-coding/"
 author: "Bryan Bonnet (Google)"
 tags: ["AI", "코딩 에이전트", "에이전트 코딩", "주의력", "몰입", "문맥 전환", "코드 리뷰", "생산성", "인지과학", "Google"]
+youtube: "jir6GwbGqzU"
 summary: "구글 엔지니어 브라이언 보넷이 에이전트에게 코딩을 시키는 일이 왜 손으로 짜는 것보다 더 지치는지를 주의, 보상, 스트레스의 관점에서 풀었다. 손 코딩은 몰입에 들어가지만 에이전트 코딩은 사람을 감독 자리에 세워 두고, 결과는 슬롯머신처럼 들쭉날쭉하며, 병렬 에이전트는 끼어들기를 늘린다. 실험이 아니라 한 사람의 경험과 기존 연구를 엮은 가설이다. 대처법 일곱 가지가 함께 실렸다."
 ---
 
