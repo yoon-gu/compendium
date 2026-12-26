@@ -31,3 +31,5 @@
 2026-W52	tsfm-irregular-time-series	빈칸을 메우지 마라, 불규칙 시계열을 시계열 파운데이션 모델에 넣는 법 (Splunk AI)	2026-12-23	https://youtu.be/nJ6wAzIcwSM	2026-12-23
 2026-W52-2	train-your-own-decision-model	결정 모델은 직접 학습하라, 글 쓰는 LLM에서 확률만 꺼내는 원리와 헤드 학습법 (Gradiated)	2026-12-25	https://youtu.be/uKyJYUhx0IY	2026-12-25
 2026-W52-3	agentic-coding-more-draining	코드는 에이전트가 짜는데 왜 내가 더 지치나, 에이전트 코딩이 손 코딩보다 고단한 이유 (Bryan Bonnet, Google)	2026-12-23	https://youtu.be/jir6GwbGqzU	2026-12-25
+2026-W52-4	parquet-file-anatomy	Parquet 파일은 왜 끝부터 읽나, 32행짜리 표로 해부한 파일 구조와 건너뛰기 (Miles Cole)	2026-12-26	https://youtu.be/cp0C4OyIbME	2026-12-26
+2026-W52-5	getting-started-open-models	코딩 에이전트는 세 겹이다, 하니스와 추론 API와 모델을 따로 고르는 오픈 웨이트 입문 (Alex Balashov)	2026-12-26	https://youtu.be/YNEiPhCTEX8	2026-12-26

@@ -6,6 +6,7 @@ math: false
 source_url: "https://milescole.dev/playground/parquet-file-anatomy/"
 author: "Miles Cole (Databricks)"
 tags: ["데이터 엔지니어링", "Parquet", "컬럼형 저장", "레이크하우스", "Delta Lake", "Iceberg", "Spark", "쿼리 최적화", "블룸 필터", "파일 포맷"]
+youtube: "cp0C4OyIbME"
 summary: "마일스 콜이 만든 대화형 도구는 32행짜리 주문 표를 Parquet 파일로 써 놓고 바이트 하나하나를 눌러 보게 한다. 파일은 4,588바이트이고 그 가운데 62퍼센트가 메타데이터다. 읽는 쪽은 맨 끝 8바이트부터 읽고, 푸터의 통계와 딕셔너리, 블룸 필터, 페이지 인덱스를 차례로 써서 읽지 않아도 될 바이트를 걸러 낸다. 도구에서 쿼리를 직접 돌려 얻은 숫자로 그 순서를 정리했다."
 ---
 
