@@ -6,7 +6,7 @@ math: false
 source_url: "https://gist.github.com/abalashov/8d0dcc9f036381b235c0e229541b78c0"
 author: "Alex Balashov (Evariste Systems)"
 tags: ["AI", "오픈 웨이트", "로컬 LLM", "에이전트 하니스", "OpenRouter", "추론 API", "토큰 비용", "프라이버시", "LM Studio", "코딩 에이전트"]
-youtube: "YNEiPhCTEX8"
+youtube: "r1g89-m1XFA"
 summary: "알렉스 발라쇼프가 오픈 웨이트 모델을 처음 써 보려는 사람에게 쓴 입문 안내다. 코딩 도구를 하니스, 추론 API, 모델 세 겹으로 나누고 겹마다 따로 고르라고 한다. 큰 모델은 OpenRouter로 남의 장비에서, 작은 모델은 LM Studio로 내 장비에서 돌린다. 비용은 모델과 하니스의 토큰 효율과 캐시 적중에 따라 크게 갈린다고 하고, 데이터가 새는 곳은 추론 API이며 사고를 치는 것은 모델이 아니라 하니스라고 짚는다. 한 사람의 경험에서 나온 의견이고 측정값은 없다."
 ---
 

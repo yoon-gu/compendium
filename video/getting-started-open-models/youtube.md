@@ -1,4 +1,4 @@
-코딩 에이전트는 세 겹이다, 하니스와 추론 API와 모델을 따로 고르는 오픈 웨이트 입문 (Alex Balashov)
+오픈 웨이트 모델, 어디서부터 시작할까? 하니스와 추론 API와 모델을 따로 고르는 입문 안내 (Alex Balashov)
 태그: 오픈 웨이트, open weight, 오픈 모델, open models, Getting started with open models, Alex Balashov, 에이전트 하니스, agent harness, 추론 API, OpenRouter, 오픈라우터, LM Studio, 로컬 LLM, local LLM, OpenCode, Goose, Kimi K3, GLM, DeepSeek, Qwen, 캐시 적중, 토큰 비용, 양자화, HuggingFace, Claude Code, Codex, 코딩 에이전트, AI 코딩, GPU 대여, 데이터 프라이버시, 도구 권한, MCP, llama.cpp, vLLM, 오픈소스 AI, 중국 AI 모델, 벤치마크, 구독 요금, API 요금, AI 에이전트, MLX, Runpod, Zed, 오픈 모델 입문, Kimi, ZDR, 추론 서버, 프롬프트 캐싱, safetensors, GGUF, Moonshot AI, Pi, 에이전트, LLM, AI, 듣는편람
 
 Claude Code나 Codex 말고 다른 모델을 써 보고 싶은데 무엇부터 바꿔야 할지 막막하신가요? 오픈 웨이트 모델은 내려받기만 하면 내 컴퓨터에서 쓸 수 있을까요?
