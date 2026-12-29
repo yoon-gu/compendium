@@ -9,6 +9,7 @@ import { TrainOwnFolder } from "./trainown";
 import { DrainFolder } from "./drain";
 import { ParquetFolder } from "./parquet";
 import { OpenWFolder } from "./openw";
+import { MusinsaFolder } from "./musinsa";
 import { OpenrouterFolder } from "./openrouter";
 import { TabdiffFolder } from "./tabdiff";
 import { TargetingFolder } from "./targeting";
@@ -29,5 +30,6 @@ export const RemotionRoot: React.FC = () => (
     <DrainFolder />
     <ParquetFolder />
     <OpenWFolder />
+    <MusinsaFolder />
   </>
 );

@@ -6,6 +6,7 @@ math: true
 source_url: "https://techblog.musinsa.com/%ED%96%89%EB%8F%99%EB%A7%8C-%EC%95%8C%EB%8D%98-%EA%B3%B5%EA%B0%84%EC%9D%B4-%EC%B2%98%EC%9D%8C-%EB%B3%B4%EB%8A%94-%EA%B2%80%EC%83%89%EC%96%B4%EB%A5%BC-%EC%9D%BD%EA%B8%B0%EA%B9%8C%EC%A7%80-dd34de5abd86"
 author: "오승모, 이석범 (무신사 Core-E Personalization 팀)"
 tags: ["AI", "Personalization", "Recommendation", "임베딩", "지식 그래프", "RotatE", "TransE", "검색", "A/B 테스트", "Musinsa"]
+youtube: "r1FENEKmxo4"
 summary: "무신사 개인화 팀은 유저 행동을 한 공간에 담은 통합임베딩을 두 번 고쳤다. 먼저 관계를 벡터 덧셈으로 나타내던 TransE를 회전으로 나타내는 RotatE로 바꿨고, 앱푸시 A/B 테스트에서 클릭률이 15.1% 올랐다. 그다음 언어모델을 행동 데이터로 함께 학습해 행동 기록이 없는 검색어도 같은 공간에 놓았다. 검색 결과 상단 배너 실험에서 사전에 없는 검색어의 클릭률이 인기순 배너보다 약 22% 높았다. 두 작업의 원리와 실험 설계, 그리고 숫자를 읽을 때 조심할 곳을 정리했다."
 ---
 
