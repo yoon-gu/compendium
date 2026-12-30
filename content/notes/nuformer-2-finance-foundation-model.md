@@ -32,7 +32,7 @@ summary: "Nubank는 고객의 금융 이벤트를 토큰으로 바꿔 언어 모
 
 ## 금융 파운데이션 모델이란 무엇인가
 
-> 참고: 원문 1-2장, [Revolut PRAGMA 노트](/compendium/notes/pragma-revolut-foundation-model/)
+> 참고: 원문 1-2장, [Revolut PRAGMA 노트](/compendium/notes/pragma-revolut-foundation-model/), [금융 파운데이션 모델 여섯 곳 비교](/compendium/notes/finance-foundation-models-landscape/)
 
 파운데이션 모델(foundation model)은 큰 데이터로 한 번 크게 학습해 두고 여러 일에 돌려쓰는 모델이다. 은행의 예측 모델은 오랫동안 그 반대로 만들어졌다. 연체 예측이면 연체 예측용 피처를 사람이 설계하고, 그 표로 트리 모델을 학습했다. 과제가 바뀌면 피처부터 다시 만들었다.
 
