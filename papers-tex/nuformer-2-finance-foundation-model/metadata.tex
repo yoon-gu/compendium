@@ -1,0 +1,19 @@
+\title{NuFormer 2.0}
+\subtitle{차세대 금융 파운데이션 모델}
+\shorttitle{NuFormer 2.0}
+\reporttype{기술 보고서(한국어 번역)}
+\date{2026년 11월 10일}
+
+\team{\noindent Nubank\hyperlink{cover-author-note}{%
+  \textcolor{nuPurple700}{\textsuperscript{1}}}}
+
+\abstract{%
+우리는 \textbf{NuFormer 2.0}을 소개한다. 순차적 사용자 이벤트로부터 학습해 고객의 미래 금융 결과를 예측하는 금융 파운데이션 모델(foundation model) 제품군이다. 과제 조건부(task-conditioned) 공유 디코더 하나가 다섯 범주(부도, 연체, 지출, 잔액, 손실 심도)에 걸친 40개 예측 타깃을 상품·고객군·예측 기간별로 지원한다. 가장 큰 구성인 NuFormer 2.1은 파라미터 \textbf{20억 개}, 컨텍스트 윈도우 \textbf{32K} 토큰에 이른다. 앞서 발표한 NuFormer 1.0과 견주면 파라미터 수는 약 \textbf{6배}, 컨텍스트 길이는 약 \textbf{16배}다.
+
+NuFormer 2.0은 금융 이력에 대한 다음 토큰 예측(next-token prediction)과 수치 결과에 대한 병렬 토큰 예측(parallel token prediction)으로 학습한다. 2.1에서는 이 학습 구성을 사전학습(pretraining)과 파인튜닝(fine-tuning)을 합쳐 추정 \textbf{9조} 토큰 위치 규모로 키웠다. 새 모델은 Gated DeltaNet(GDN) 선형 어텐션(linear attention)과 소프트맥스 어텐션(softmax attention)을 함께 쓴다. 전체 어텐션(full attention) 모델과 비교하면 긴 시퀀스에서 더 빨리 학습하고 예측 성능도 더 좋다.
+
+2025년의 NuFormer 1.0부터 2.1까지, 브라질 신용카드 리스크 예측에서 얻은 향상을 합치면 약 \textbf{3.4 AUC 퍼센트포인트로, 우리가 통상 잡는 연간 향상 기준치의 6.8배}다. NuFormer 2.0은 이제 콜롬비아와 멕시코 같은 시장에서도 리스크 예측을 개선하고 있다. 2.0 학습 스택은 1.0 스택에 비해 \textbf{모델 FLOPs 활용률(model FLOPs utilization)을 세 배 넘게} 끌어올려 Blackwell GPU에서 \textbf{40\% 가까이}에 이르렀고, 학습 처리량(throughput)을 \textbf{2.7배}로 늘렸다. 2.0 교사 모델을 NuFormer 2.0 Mini로 증류(distillation)하면 예측 품질은 거의 그대로이면서 \textbf{프로덕션 시퀀스 추론 처리량은 4.4배}, \textbf{시퀀스 모델 파라미터는 3.8분의 1}이 된다.
+
+NuFormer 2.0은 언어 모델 규모의 학습을 금융에 들여온다. 이로써 Nubank가 사업하는 어느 나라에서든, 자리를 잡은 브라질 사업부터 빠르게 크는 콜롬비아 사업까지, 최고 수준의 금융 예측을 위한 파운데이션 모델을 쓸 수 있게 된다.}
+
+\titlefooter{}

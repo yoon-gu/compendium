@@ -30,3 +30,6 @@ video/client_secret.json
 video/token.json
 video/token-manage.json
 video/_workspace/
+
+# NuFormer 2.0: Nubank 전용 서체(NuSansText)는 재배포하지 않는다. 빌드하려면 arXiv e-print(2612.30145)의 fonts/를 받아 넣는다.
+papers-tex/nuformer-2-finance-foundation-model/fonts/

@@ -1,0 +1,73 @@
+\documentclass[a4paper,noclassification,notoc,openfonts]{nubank-report}
+\input{paper-layout}
+\hyphenation{NuFormer}
+\usepackage{nubank-diagrams}
+\usepackage{needspace}
+\usepackage{placeins}
+\usepackage{float}
+\AtBeginEnvironment{thebibliography}{\raggedright\interlinepenalty=10000}
+\pretocmd{\section}{\Needspace{9\baselineskip}}{}{}
+\makeatletter
+\pretocmd{\subsection}{\if@nobreak\else\Needspace{6\baselineskip}\fi}{}{
+  \PackageError{nuformer}{Subsection page guard failed}{Check heading definition.}}
+\makeatother
+\input{metadata}
+\makeatletter
+\apptocmd{\ps@nubank}{\fancyfoot[L]{}}{}{%
+  \PackageError{nuformer}{Could not clear the report footer}{Check the toolkit page style.}}
+\makeatother
+\pagestyle{nubank}
+
+\begin{document}
+\newgeometry{textwidth=160mm,top=10mm,bottom=14mm,headheight=16pt,headsep=7.5mm,footskip=7mm,hcentering}
+\begingroup
+\fontsize{10}{12}\selectfont
+\setlength\parskip{4pt plus 1pt minus 1pt}
+\maketitle
+\vspace{1.2mm}
+\noindent\begin{minipage}{\linewidth}
+  \input{figures/abstract-page/figure}\par
+  \captionsetup{justification=raggedright,singlelinecheck=false,labelsep=period,skip=2mm}
+  \captionof{figure}{\textbf{NuFormer 2.0}은 공유 디코더 하나로 순차적 사용자 이벤트에서 \textbf{40개 금융 예측 타깃}을 모델링한다.
+    NuFormer 1.0(\citeauthor{braithwaite2026nuformer}, \citeyear{braithwaite2026nuformer})은 과제마다 예측 시스템을 따로 파인튜닝했다. 2.0은 과제 프롬프트(task prompt)로 공유 디코더에 같은 고객 이력에서 어떤 결과를 예측할지 알려 준다.
+    NuFormer 2.0은 모델 크기와 컨텍스트 길이도 키웠고 학습 처리량도 늘렸다.}
+  \label{fig:abstract-overview}
+\end{minipage}\par
+\input{sections/cover-contacts}
+\clearpage
+\endgroup
+\restoregeometry
+
+\input{sections/01-introduction}
+\input{sections/02-related-work}
+\input{sections/02-data-and-transaction-representation}
+\input{sections/03-architecture-and-design-rationale}
+\input{sections/04-pretraining-and-adaptation}
+\input{sections/06-training-infrastructure}
+\clearpage
+\input{sections/08-experiments-and-results}
+\input{sections/11-production-evaluation-and-operating-behavior}
+\FloatBarrier
+\input{sections/13-conclusion}
+
+\Needspace{13\baselineskip}
+\pdfbookmark[0]{개인정보와 데이터 이용}{privacy-data-use}
+\subsection*{개인정보와 데이터 이용}
+NuFormer는 정해진 금융 예측 과제를 위해 개발한다. 개발과 적용에 쓰는 개인정보는 적용되는 개인정보 보호 법률, 문서화된 목적과 법적 근거, 그리고 적절한 데이터 최소화·접근·보존·보안·모델 거버넌스 통제에 따라 처리한다. 이 논문에서 다룬 시장 간 실험에서는 대상 시장 모델을 초기화하려고 모델 가중치만 옮겼다. 고객 단위 기록은 국가 사이에 옮기지 않았다. 대상 시장 모델은 현지 데이터로 학습하고 평가하고 보정했다. 이런 안전장치가 있다고 해서 적용되는 투명성 의무나 개인의 권리(자동화된 결정에 관한 권리 포함)가 없어지지는 않는다.
+
+\setlength{\bibsep}{3.5pt minus 1.5pt}
+\renewcommand\bibsection{%
+  \Needspace{9\baselineskip}%
+  \pdfbookmark[0]{\refname}{references-bookmark}%
+  \section*{\refname}}
+\begingroup
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\-}
+\makeatother
+\input{main.bbl}
+\endgroup
+
+\input{sections/appendices}
+
+\input{sections/authors}
+\end{document}

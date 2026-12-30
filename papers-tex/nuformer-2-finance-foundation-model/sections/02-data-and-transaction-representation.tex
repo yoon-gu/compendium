@@ -1,0 +1,67 @@
+\section{데이터와 표현}\label{sec:2}
+
+\subsection{데이터 소스}
+
+NuFormer 1.0은 순차적 사용자 이벤트 소스 다섯 개에서 학습했다. NuFormer 2.1 구성은 이 소스들을 그대로 두고 19개를 더해 모두 24개를 쓴다. 이 소스들 덕분에 사용자 이력은 금융 거래를 넘어 다른 고객 행동, 이벤트, 프로필 데이터까지 아우른다. 대출과 상환, 앱 보안 이벤트, 투자, 계좌 잔액, 신용정보기관 보고서 등이 여기에 들어간다(표~\ref{tab:data-v1-v2}).
+
+데이터 파이프라인은 레코드를 원래 형식 그대로 읽고, 각 활동을 설명하는 필드를 보존한다. 신용 거래의 대출 할부금부터 계좌 잔액의 주기적 스냅숏까지 모두 그렇다. 우리는 쓸 수 있는 레코드를 사용자와 예측 시점마다 하나의 시간순 이력으로 합친다. 학습 구성에 따라 이 소스 가운데 일부만 쓸 수도 있다.
+
+NuFormer 1.0은 이벤트 하나에 평균 14개 토큰을 썼다 \citep[부록~A]{braithwaite2026nuformer}. 2,048토큰 컨텍스트 윈도우에는 이벤트가 약 146개 들어갔다. NuFormer 2.1은 이 윈도우를 32K로 늘렸고, 평균 토큰 밀도가 같다면 이벤트 2,000개 넘게 들어간다. 실제로 몇 개가 남는지는 사용자의 활동량, 소스 구성, 인코딩된 각 레코드의 길이에 달려 있다.
+
+\begingroup
+\setlength{\intextsep}{4pt}
+\begin{table}[H]
+  \centering
+  \captionsetup{position=bottom}
+  \includegraphics{figures/data-representation/source-summary/figure.pdf}
+  \caption{NuFormer 1.0과 2.1의 금융 데이터 소스. NuFormer 2.1은 소스를 다섯 개에서 24개로 늘려 더 넓은 범위의 고객 활동과 금융 정보를 다룬다.}
+  \label{tab:data-v1-v2}
+\end{table}
+\endgroup
+\FloatBarrier
+\vspace{-8pt}
+
+\subsection{이벤트 표현}
+
+NuFormer 1.0 \citep{braithwaite2026nuformer}을 따라, 자주 나오는 금융 이벤트 필드에는 특수 토큰을 쓰고 설명은 텍스트로 인코딩한다. 일부 실험은 금융 데이터로 바이트 쌍 인코딩(byte-pair encoding) 학습을 한 토크나이저를 쓴다. 다른 실험은 오픈소스 토크나이저에 같은 종류의 금융 이벤트 토큰을 더해 쓴다(\ref{sec:open-weight-models}절). 그림~\ref{fig:data-representation}b에서는 결제 방향과 금액 구간을 별도 토큰으로 인코딩하고 가맹점 이름은 텍스트로 인코딩한다. 이벤트마다 경과 시간 토큰(age token)이 붙는다. 이벤트와 예측 시점 사이의 시간을 나타내며, 모든 소스에서 같은 방식으로 잰다.
+
+\subsection{이력 선택}
+
+그림~\ref{fig:data-history}a는 자주 일어나는 이벤트가 다른 정보를 밀어내지 않도록 토큰 예산을 소스별로 배분하는 방식을 보여 준다. 남긴 이벤트를 하나씩 인코딩한 다음(그림~\ref{fig:data-history}b) 시간순으로 정렬한다. 연달아 나오는 이벤트들이 공유하는 공통 특수 토큰은 한 번만 인코딩하고, 이벤트마다 다른 세부 정보는 그대로 둔다(그림~\ref{fig:data-history}c).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics{figures/data-representation/combined/figure.pdf}
+  \caption{\textbf{고객 기록에서 모델 입력까지.} 여러 소스의 이벤트를 골라 토큰으로 인코딩하고, 하나의 간결한 고객 이력으로 합친다.}
+  \label{fig:data-history}
+  \label{fig:data-representation}
+\end{figure}
+\FloatBarrier
+
+\subsection{학습 규모}
+
+샘플 하나는 어느 예측 시점의 고객 이력을 담는다. 2.1은 짧은 시퀀스로 사전학습한 뒤 더 긴 이력으로 파인튜닝한다.
+
+표~\ref{tab:data-capacity}는 NuFormer 네 버전의 학습 규모를 정리한다. 학습 예제가 늘고 시퀀스가 길어지면서 추정 학습량은 1.0의 약 0.5조 토큰에서 2.1의 9조 토큰으로 늘었다. 이 가운데 약 5조 토큰은 사전학습에, 4조 토큰은 파인튜닝에 쓴다. 2.0에서 2.1로 늘어난 분량은 두 컨텍스트 윈도우를 모두 두 배로 늘려, 모델이 고객 한 명당 더 긴 이력을 쓸 수 있게 한 데서 나온다.
+
+\begingroup
+\setlength{\intextsep}{6pt}
+\begin{table}[htbp]
+  \centering
+  \captionsetup{position=bottom}
+  \includegraphics[trim=0 6mm 0 0,clip]{figures/data-representation/training-scale/figure.pdf}
+  \caption{NuFormer 버전별 학습 규모. 샘플 수 $\times$ 컨텍스트 길이로 계산하며, T는 조(trillion)를 뜻한다.}
+  \label{tab:data-capacity}
+\end{table}
+
+그림~\ref{fig:model-training-scale}는 NuFormer 2.1의 학습 규모를 다른 금융 파운데이션 모델, 범용 LLM과 비교한다. 우리 스케일링 실험에서는 시험한 모든 모델 크기에서 토큰 예산이 클수록 검증 AUC가 꾸준히 좋아졌다(\ref{sec:results-ablations}절). 내부 데이터를 더 쓰면 잠재 학습량이 약 \mbox{50조 토큰}까지 늘 수 있다고 추정한다.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[trim=0 2mm 0 7mm,clip]{figures/data-representation/model-training-scale/figure.pdf}
+  \caption{\textbf{금융 모델과 범용 LLM의 학습 규모.} NuFormer는 사전학습과 파인튜닝을 나눠 표시했고, 다른 모델의 막대는 기본 학습량이다. 50T까지 이어진 점선은 내부 데이터를 더 썼을 때의 추정 합계다.}
+  \label{fig:model-training-scale}
+\end{figure}
+\endgroup
+
+\clearpage

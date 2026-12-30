@@ -1,0 +1,197 @@
+\appendix
+\pdfbookmark[0]{부록}{appendices-bookmark}
+
+\section{아키텍처와 학습 세부 사항}\label{app:b}
+
+\input{sections/appendix-hybrid-studies}
+
+\input{sections/appendix-decoder-components}
+
+\input{sections/appendix-training-recipes}
+
+\FloatBarrier
+
+\section{추가 결과}\label{app:d}
+
+\subsection{신용카드 프로덕션 평가 확장}\label{sec:extended-production-eval}
+
+\ref{sec:11}절의 신용카드 평가를 넓혀 리스크 등급 구간 배정과 월별 예측 품질을 살펴본다. 그림~\ref{fig:production-deployment-supplement}(a)는 교사 후기 융합 시스템과 Mini 후기 융합 시스템이 같은 관측을 같은 리스크 십분위나 이웃한 십분위에 얼마나 자주 배정하는지 보여 준다. 패널~(b)는 학습 종료 시점 전후의 시퀀스 모델 AUC 격차를 추적한다. 이 사후 진단들은 집계 AUC를 보완한다.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics{figures/compression-deployment/supplement.pdf}
+    \caption{신용카드 배포 진단~\citep{smallcreditmodels}. \textbf{(a)} 홀드아웃·학습 기간 이후 관측에서의 후기 융합 리스크 십분위 일치도. 행은 교사의 십분위 안에서의 비율이고, 임곗값은 모델마다 따로 정한다. \textbf{(b)} 6개월 부도 예측에서 Mini와 교사 시퀀스 모델의 월별 상대 ROC AUC 차이(\%)(과거 관측 1,000만 건). 점선은 학습 종료 시점(2025년 8월 31일)이다. 결과는 사후 점 추정치다.}
+    \label{fig:production-deployment-supplement}
+    \label{fig:production-band-migration}
+    \label{fig:production-monthly-sequence}
+\end{figure}
+
+\textbf{확률 품질.} 확률 품질은 재보정 없이 6개월 Brier 점수로 평가했다(그림~\ref{fig:production-diagnostics}a).
+
+\textbf{리스크 등급 구간 일치도.} 두 후기 융합 시스템이 한 관측을 같은 번호의 구간에 배정한 비율을 비교해 리스크 등급 구간 일치도를 쟀다(그림~\ref{fig:production-deployment-supplement}a). 표본 외·학습 기간 이후 모집단에서 이 비율은 교사의 구간에 따라 63.6\%에서 90.1\% 사이였고, 나머지 관측은 대부분 바로 옆 구간에 배정됐다. 모델마다 임곗값을 스스로 정하므로, 이 일치도는 상대 순위에 관한 것이지 고정된 정책 임곗값에서 결정이 똑같다는 뜻은 아니다.
+
+\textbf{계정 모집단.} 계정 모집단을 비교하려고, 홀드아웃 계정의 관측과 함께 학습에 들어 있던 계정의 관측 1,480,705건을 평가했다~\citep{smallcreditmodels}. 그림~\ref{fig:production-diagnostics}b는 2025년 9월과 10월에 교사, Turbo, Mini의 상대 6개월 ROC AUC 격차를 보여 준다. 학습량, 초기화, 지도 방식이 서로 다르므로 이 격차를 모델 용량 하나로만 설명할 수는 없다.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics{figures/production-diagnostics/figure.pdf}
+    \caption{신용카드 확률 품질과 모집단 비교~\citep{smallcreditmodels}. \textbf{(a)} 홀드아웃·학습 기간 이후 관측에서의 6개월 Brier 점수. 재보정하지 않은 원래 확률을 썼고, 낮을수록 좋다. \textbf{(b)} 2025년 9월과 10월의 상대 6개월 ROC AUC 격차 $100(\mathrm{AUC}_{\mathrm{training}}/\mathrm{AUC}_{\mathrm{heldout}}-1)$. 양의 격차는 학습 계정 관측에서 AUC가 더 높다는 뜻이다. 두 모집단에는 서로 다른 계정이 들어 있고, 결과는 신뢰구간 없는 점 추정치다.}
+    \label{fig:production-diagnostics}
+\end{figure}
+
+\textbf{추론 작업 소요 시간.} \ref{sec:11}절은 프로덕션 처리량을 초당 행 수로 보고했다. 길이 버킷을 쓰고 버킷마다 배치 크기를 따로 골라 측정한 값이다. 학습 기간 이후의 공통 워크로드로 프로덕션 작업을 따로 비교했을 때는 교사가 6,520.60\,s, Mini가 1,551.56\,s로 $4.20$배 빨랐다. 그다음 Mini의 길이 버킷을 다시 튜닝해 소요 시간을 1,481\,s로 줄였고, 속도 배수는 $4.40$배로 올랐다.
+
+\textbf{배포 구성.}\label{sec:deployment-configuration} 신용카드 배포에는 Mini를 골랐다~\citep{smallcreditmodels}. 약 5억 800만 파라미터짜리 시퀀스 교사를 1억 3,400만 파라미터짜리 학생으로 바꾼 것이다. 깊이는 교사의 28층에서 6층으로 줄었고, 은닉 폭과 최대 컨텍스트는 각각 1,024와 16K 토큰 그대로다. Mini는 무작위 가중치로 초기화하고, 고정한 파인튜닝 교사에서 예제 약 2억 3,700만 개로 증류했다. 교사 파인튜닝 예제 수의 두 배다. 이는 \ref{sec:10}절의 1억 4,360만 예제 비교와는 별개의, 더 큰 실행이다.
+
+예측 시스템은 후기 융합으로 시퀀스 임베딩과 테이블형 피처를 결합한다. 우리는 시퀀스 모델과 후기 융합 예측을 둘 다 증류했다. 학생 융합 네트워크는 Mini의 임베딩과 테이블형 피처를 입력으로 받고, 관측 레이블과 교사 후기 융합 점수로 학습했다. 교사 융합 네트워크와 학생 융합 네트워크는 아키텍처가 같다~\citep{smallcreditmodels}.
+
+일 단위 점수 산정에는 학생 시스템을 썼지만, 모델을 준비하는 데는 여전히 교사 연산이 필요했다. 그 결과 비용 면에서는 교사 준비와 추가 학생 학습에 드는 비용을, 되풀이되는 추론이 싸지는 것과 맞바꾸게 된다.
+
+
+
+\subsection{고정 컨텍스트에서의 시퀀스 아키텍처}
+4K 토큰 고정 컨텍스트에서, 두 하이브리드 아키텍처 모두 최종 체크포인트에서 전체 어텐션 베이스라인을 넘었다(그림~\ref{fig:results-architecture}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics{figures/experiments-results/architecture/figure.pdf}
+  \caption{\textbf{4K 토큰 컨텍스트에서의 시퀀스 아키텍처.} 각 모델의 학습 예산은 약 410억 토큰이었다. Gated DeltaNet 하이브리드와 Kimi Delta Attention(KDA) 하이브리드~\citep{kimi2025linear}의 최종 검증 ROC AUC 향상폭은 전체 어텐션을 기준으로 한 값이다.}
+  \label{fig:results-architecture}
+\end{figure}
+
+\FloatBarrier
+
+\section{증류 방법과 보충 결과}\label{app:e}
+
+이 부록은 \ref{sec:10}절의 압축 연구를 뒷받침한다. 아키텍처 탐색의 수식화, 후보 목록, 통제된 증류 절차와 결과를 싣는다.
+
+\subsection{하드웨어 인지 아키텍처 탐색}\label{sec:formulation}
+아키텍처 탐색에는 밀집(dense) BF16 실행과, 지원되는 가지치기(pruning)·양자화(quantization) 정책을 넣었다~\citep{smallcreditmodels}. 정책 $c$는 그 연산들이 후보 기하와 대상 하드웨어·소프트웨어에 맞을 때만 후보가 된다. 밀집 실행을 탐색에 남겨 두었으므로 추가 압축은 선택 사항이 된다.
+
+지연 시간은 실행 가능한 기하와 정책의 유한한 목록에 대해 구성 요소별 측정값에서 추정했다. 프로파일에 추론 시점의 변환 연산과 레이아웃 연산을 넣어, 파라미터 수나 연산 수만으로는 드러나지 않는 텐서 모양 의존 성능과 런타임 오버헤드를 잡아냈다.
+
+기하 $q$는 잔차 폭, MLP 폭, 헤드 기하를 정한다. GDN 셋에 SDPA 하나가 오는 패턴을 쓰고, 선택한 깊이에서 잘랐으며, 명시적인 위치 임베딩은 쓰지 않았다. 각 등급 안에서는 어휘, 컨텍스트 길이, 배치 크기, 임베딩 묶기(tying) 여부를 고정했다. Turbo와 Mini는 임베딩 가중치와 출력 가중치를 묶지 않았고, Extra Mini와 Nano는 묶었다.
+
+유효한 $(q,c)$마다 전체 깊이 $L$과 SDPA 수 $m$을 바꿔 가며, GDN 블록은 $L-m$개가 되게 했다. 밀집 부모 모델의 파라미터 수 $P_0$는 $(L,m)$에 대한 아핀 함수다. BF16 추정 지연 시간 $\widehat T_0$와 정책별 지연 시간 $\widehat T_c$는 각각 모델 수준의 고정 비용과 MLP를 포함한 블록 전체 비용의 합이다. 명목 파라미터 목표 $x>0$에 대해 다음 문제를 풀었다.
+\begin{equation}
+\begin{aligned}
+ \min_{L,m,e}\quad
+ &\frac{(1-\alpha)\widehat T_0+\alpha\widehat T_c}{T_{\mathrm{ref}}}
+   +\lambda\frac{e}{x}\\
+ \text{s.t.}\quad
+ &L_{\min}\le L\le L_{\max},\\
+ &4m\le L\le4m+3,\\
+ &e\ge P_0-x,\quad e\ge x-P_0,\\
+ &L,m\in\mathbb Z_{\ge0},\quad e\ge0.
+\end{aligned}
+\label{eq:grouped-block-milp}
+\end{equation}
+블록 수 제약은 잘라 낸 하이브리드 패턴이 요구하는 대로 $m=\lfloor L/4\rfloor$를 주고, 모든 등급에서 $L_{\min}=6$을 쓴다. 가중치 $\alpha\in[0,1]$는 밀집 지연 시간 추정치와 정책별 추정치를 섞고, $\lambda\ge0$는 파라미터 목표에서 벗어난 만큼 페널티를 준다. 변수 $e$는 $|P_0-x|$의 상계이며, 파라미터 수를 강제하는 범위는 두지 않았다. 양수인 지연 시간 정규화 상수 $T_{\mathrm{ref}}$는 한 탐색 안의 모든 선택지에 공통이다.
+
+$(\alpha,\lambda)$ 설정 하나하나를 유효한 기하-정책 쌍 전체에 대해 평가했다. 목적 함수 값을 비교하고 가중치를 바꿔 가며 후보를 얻은 뒤, 종단 간 실행 시간과 메모리를 점검하고, 증류와 예측 성능 평가로 넘어갔다. 압축에 따른 속도 배수는 각 후보의 밀집 베이스라인을 기준으로 나타낸다. 지연 시간과 처리량의 역수 관계는 입력 배치가 같다고 가정한 것이다.
+
+\subsection{후보 아키텍처}\label{sec:compressed_model_variants}
+밀집 부모 모델의 규모 네 가지를 탐색했다. Turbo는 약 508M 파라미터, Mini는 133.8M, Extra Mini는 14.26M, Nano는 3M이다~\citep{smallcreditmodels}. 구성 요소는 B200 GPU 한 대에서 배치 크기 8, 컨텍스트 길이 16K로 프로파일링했다. 후보 목록은 32,770 토큰 어휘, 위에서 말한 하이브리드 패턴과 임베딩 묶기 선택, 최소 6층을 쓴다.
+
+$\alpha\in\mathcal A=\{0,0.25,0.5,0.75,1\}$와 $\lambda\in\{1,3,10\}$를 조합해 등급마다 설정 15개를 만들었고, 주 분석에는 $\lambda=3$을 썼다. 표~\ref{tab:candidate-architectures}은 선택된 아키텍처 아홉 개와, 각 아키텍처를 고른 가중치 쌍 전체를 싣는다. 여기서 $\mathcal A_+=\{0.25,0.5,0.75,1\}$이고, 파라미터 수는 압축 전 밀집 부모 모델의 것이다.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrccrcc@{}}
+\toprule
+& \multicolumn{3}{c}{백본} &
+\multicolumn{3}{c}{어텐션 기하} &
+& \multicolumn{2}{c}{선택 가중치} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){9-10}
+모델 & $d$ & $L$ & $f$ & $n_G/n_S$ & $h_G$ &
+$(h_Q/h_{KV})\!\times\!d_h$ & $P_0$ (M) & $\alpha$ & $\lambda$ \\
+\midrule
+\multicolumn{10}{@{}l}{\textit{Turbo: 목표 508.000M, 임베딩과 출력 가중치를 묶지 않음}} \\
+C1 & 2,048 & 6 & 8,064 & $5/1$ & 12 & $16/8\times128$ & 507.330 & $\mathcal A_+$ & $\{1,3,10\}$ \\
+C2 & 2,048 & 6 & 8,096 & $5/1$ & 12 & $16/8\times128$ & 508.509 & $0$ & $\{1,3,10\}$ \\
+\addlinespace[4pt]
+\multicolumn{10}{@{}l}{\textit{Mini: 목표 133.765M, 임베딩과 출력 가중치를 묶지 않음}} \\
+C1 & 1,280 & 6 & 272 & $5/1$ & 12 & $8/4\times128$ & 133.645 & $0$ & $\{3,10\}$ \\
+C2 & 768 & 6 & 4,064 & $5/1$ & 9 & $6/3\times128$ & 126.106 & $0$ & $1$ \\
+C3 & 1,280 & 6 & 256 & $5/1$ & 12 & $8/4\times128$ & 133.276 & $0.25$ & $1$ \\
+C4 & 1,024 & 6 & 1,728 & $5/1$ & 12 & $8/4\times128$ & 133.765 & $\mathcal A_+$ & $\{3,10\}$ \\
+   &      &   &      &       &    &
+   &         & $\{0.5,0.75,1\}$ & $1$ \\
+\addlinespace[4pt]
+\multicolumn{10}{@{}l}{\textit{Extra Mini: 목표 14.263M, 임베딩과 출력 가중치를 묶음}} \\
+C1 & 256 & 6 & 800 & $5/1$ & 3 & $2/1\times128$ & 14.266 & $\mathcal A$ & $\{3,10\}$ \\
+C2 & 256 & 6 & 768 & $5/1$ & 3 & $2/1\times128$ & 14.118 & $\mathcal A$ & $1$ \\
+\addlinespace[4pt]
+\multicolumn{10}{@{}l}{\textit{Nano: 목표 3.000M, 임베딩과 출력 가중치를 묶음}} \\
+C1 & 64 & 6 & 624 & $5/1$ & 1 & $2/1\times32$ & 3.000 & $\mathcal A$ & $\{1,3,10\}$ \\
+\bottomrule
+\end{tabular*}
+\caption{시험한 격자에서의 후보 아키텍처와 이를 고른 가중치 쌍 전체~\citep{smallcreditmodels}. 탐색 가중치 $\alpha$는 밀집 지연 시간 추정치와 최적화된 지연 시간 추정치를 섞고, $\lambda$는 밀집 부모 모델의 파라미터 목표에서 벗어난 만큼 페널티를 준다.}
+\label{tab:candidate-architectures}
+\end{table}
+
+선택된 후보는 모두 6층이다. GDN 블록 다섯에 SDPA 블록 하나다. Turbo는 MLP 폭만 다르다. C2는 밀집 전용 목적 함수가 골랐고, C1은 시험한 양의 $\alpha$ 모두가 골랐다. Mini C1과 C3는 넓은 잔차 스트림에 좁은 MLP를 결합하고, C2는 반대로 잔차 폭이 작고 MLP가 넓다. C2는 파라미터 목표보다 5.73\% 적고, 예산 페널티가 가장 약한 $(\alpha,\lambda)=(0,1)$에서만 나타난다.
+
+Extra Mini에서는 $\lambda$가 선택되는 MLP 폭을 바꾸지만 나머지 기하는 바꾸지 않는다. Nano는 설정 15개 모두에서 3M 파라미터에 가까운 아키텍처 하나가 선택된다. 두 등급 모두 BF16 실행을 고른다. 이 결과는 유한한 후보 목록 안에서 지연 시간 목적 함수가 낸 답이다. 예측 품질은 여전히 증류와 평가를 거쳐야 알 수 있다. 파라미터 목표도, 6층이라는 해도 AUC가 유지된다는 것을 보장하지 않는다.
+
+\subsection{통제된 증류: 학습과 평가}\label{app:controlled-distillation}
+교사와 학생의 예측 분포 사이 발산에서 증류 손실 두 가지를 계산한다. $\mathcal{L}_{\mathrm{KD,act}}$는 레이블 예측 위치에서만 평균하고, $\mathcal{L}_{\mathrm{KD,all}}$은 레이블 위치를 포함해 유효한 예측 위치 전체에서 평균한다. 혼합 가중치 $w$가 두 손실의 상대적 기여를 조절한다.
+\begin{equation}
+\mathcal{L}_{\mathrm{KD}}(w) = w\,\mathcal{L}_{\mathrm{KD,act}} + (1-w)\,\mathcal{L}_{\mathrm{KD,all}}, \qquad w \in [0,1].
+\label{eq:distill}
+\end{equation}
+이 증류 항을 관측 레이블 지도와 결합해 학습 목적 함수를 얻었다.
+\begin{equation}
+\begin{split}
+\mathcal{L} = {} & \alpha(t)\,\mathcal{L}_{\mathrm{KD}}(w) \\
+& + (1-\alpha(t))\left(0.5\,\mathcal{L}_{\mathrm{CE,all}} + 0.5\,\mathcal{L}_{\mathrm{BCE,label}}\right).
+\end{split}
+\label{eq:controlled-kd-objective}
+\end{equation}
+지도 학습 항은 행동 가중치를 바꾸는 동안 고정해 두었다. 따라서 $w{=}0$이어도 과제 레이블 지도가 빠지지는 않았고, $w{=}1$은 증류 성분을 행동 토큰 위치로만 한정했다.
+
+온라인 행동 가중치 절제 실험에서는 어휘 상위 16개 항목으로 한정한 교사 예측, 온도 1.5, 스큐 파라미터 0.1의 스큐 역방향 쿨백-라이블러 발산(skew reverse Kullback-Leibler divergence) 손실, FP32 발산 계산을 썼다~\citep{smallcreditmodels}. KD 계수 $\alpha(t)$는 학습의 처음 10\% 동안 0으로 두고, 다음 5\%에 걸쳐 0.9까지 선형으로 올린 뒤 고정했다. Muon으로 학습했고 학습률 $6\times10^{-4}$, 가중치 감쇠 0.01, 워밍업 갱신 2,000회, 코사인 감쇠를 썼으며, 컨텍스트는 16K 토큰, 전역 배치는 256이었다. 각 아키텍처 안에서는 행동 가중치가 달라져도 초기화, 데이터 시드 42, 학습 예산, 옵티마이저, 스케줄, 하드웨어 배치를 고정했다.
+
+식~\ref{eq:distill}의 두 KD 항은 각자의 유효 위치에서 따로 평균했고, 패딩과 무시 대상 레이블은 뺐다. 전체 위치 항에는 행동 레이블이 들어간다. 행동 항은 관측 레이블 직전의 인과적 출력을 쓰므로, 그 레이블은 예측 컨텍스트에 없다. 양 끝의 경로는 $w{=}0$에서 전체 위치 KD, $w{=}1$에서 행동 전용 KD다. 교사의 상위 16개 인덱스가 공유 어휘 지지 집합(support)을 정한다. 온도 스케일링 뒤에 교사 분포와 학생 분포를 그 지지 집합 위에서 다시 정규화했다. 분포 손실에는 온도 제곱 배수를 그대로 둔다.
+
+KD 계수 $\alpha(t)$는 부록~\ref{sec:formulation}의 아키텍처 탐색 가중치와 별개다. 목표값 0.9에서 관측 레이블 지도는 모든 $w$에 대해 $0.05\mathcal{L}_{\mathrm{CE,all}}+0.05\mathcal{L}_{\mathrm{BCE,label}}$만큼 기여한다. 따라서 행동 전용 증류 중에도 시퀀스 교차 엔트로피는 계속 작동한다.
+
+Mini와 Extra Mini는 B200 GPU 여덟 대에서 GPU당 시퀀스 네 개, 누적 스텝 여덟 번으로 전역 배치 256을 맞춰 학습했다. 에폭의 약 5\%마다 검증했고, 실험마다 검증 AUC가 최대인 체크포인트를 테스트 체크포인트로 골랐다.
+
+테스트 추론은 BF16, 배치 4, 컨텍스트 길이 16,384, 모델당 독립 추론 액터 여덟 개로 돌렸다. 점수를 내기 전에 예측을 점검했다. 계정/타임스탬프 키가 고유하고 널이 아닌지, 관측과 레이블이 원본 데이터와 정확히 정렬되는지, 점수가 $[0,1]$ 안의 유한한 값인지를 봤다. 상대 테스트 AUC 변화는 본문의 퍼센트 정의와 고정된 교사 기준을 써서 나타낸다.
+
+\subsubsection{과제별 증류}\label{app:task-specific-distillation}
+
+행동 가중치는 \ref{sec:10-distillation}절에서 말한, 예제 1,000만 개의 통제된 연구에서 평가했다. Mini의 경우 시드 하나로 돌린 이 연구에서 교사와의 상대 테스트 AUC 격차가 $w=0$의 $0.93\%$에서 $w=0.5$의 $0.34\%$로 줄었다(그림~\ref{fig:mini-action-weight})~\citep{smallcreditmodels}. $w=1$에서는 격차가 $0.41\%$였다. 행동 전용 교사 예측을 캐시하기 쉽도록, 오프라인 레시피에는 이 설정을 골랐다.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics{figures/mini-action-weight/figure.pdf}
+    \caption{Mini 행동 가중치 연구(학습 예제 1,000만 개, 시드 하나)~\citep{smallcreditmodels}. 막대는 고정된 교사 기준 대비 상대 테스트 ROC AUC 부족분 $100(1-\mathrm{AUC}_{\mathrm{Mini}}/\mathrm{AUC}_{\mathrm{teacher}})$을 보여 주며, 실행마다 검증 AUC가 가장 좋은 체크포인트를 썼다. 격차가 작을수록 AUC가 높다.}
+    \label{fig:mini-action-weight}
+\end{figure}
+
+표~\ref{tab:extra-mini-validation-components}의 지도 학습 손실은 혼합 가중치를 곱하기 전에 따로 기록한 것이고, 낮을수록 좋다. 시퀀스 교차 엔트로피는 중간 행동 가중치에서 가장 낮다. 이 관측은 행동 가중치가 커질수록 다음 토큰 모델링이 단조롭게 나빠진다는 생각을 뒷받침하지 않는다.
+
+\noindent\begin{minipage}{\linewidth}
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.1}
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{@{}rrr@{}}
+        \toprule
+        $w$ & 시퀀스 CE & 레이블 BCE \\
+        \midrule
+        0 & 0.425783 & 0.272651 \\
+        0.5 & \textbf{0.421170} & \textbf{0.265917} \\
+        1 & 0.429326 & 0.265998 \\
+        \bottomrule
+    \end{tabular}
+    \captionof{table}{혼합 가중치를 곱하기 전의 Extra Mini 검증 손실~\citep{smallcreditmodels}. 낮을수록 좋고, 굵은 글씨는 각 손실 열에서 가장 낮은 값이다.}
+    \label{tab:extra-mini-validation-components}
+\end{minipage}
+
+\FloatBarrier

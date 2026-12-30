@@ -1,0 +1,14 @@
+\subsection{증류한 학생 모델의 품질과 처리량}\label{sec:10}
+
+브라질 신용카드 부도 리스크용 NuFormer 2.0 모델을 교사로 삼아 학생들의 예측 품질과 추론 처리량을 비교한다~\citep{smallcreditmodels}. \ref{sec:10-distillation}절에서 설명한 아키텍처 탐색으로 학생 등급 네 개가 나왔다. 명목 파라미터 예산은 0.5B(Turbo), 0.13B(Mini), 14.3M(Extra Mini), 3M(Nano)이다(표~\ref{tab:candidate-architectures}). 부록~\ref{app:task-specific-distillation}은 통제된 증류 절제 실험을 보고하고, \ref{sec:11}절은 배포한 모델을 평가한다.
+
+후보 아키텍처는 예제 1억 4,360만 개에 대한 학습 에폭 하나의 20\%를 마친 시점에 추렸다. 예비 실험에서 후보들의 순위는 대체로 이 시점이면 안정됐다. 그래서 선택된 학생들만 에폭을 끝까지 돌렸다. \ref{sec:11}절의 배포된 Mini는 더 많은 데이터로 따로 학습한 것이다(부록~\ref{sec:deployment-configuration}).
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics{figures/compression-tradeoff/figure.pdf}
+    \caption{브라질 신용카드 과제의 증류 학생 모델(학습 예제 1억 4,360만 개)~\citep{smallcreditmodels}. \textbf{(a)} 선택된 학생 네 개의 학습 중 검증 ROC AUC. 교사의 고정된 최고 검증 체크포인트를 기준으로 한 값이다. \textbf{(b)} 교사 대비 최종 테스트 AUC 변화와 추론 처리량 배수. AUC 변화는 상대 퍼센트 $100(\mathrm{AUC}_{\mathrm{student}}/\mathrm{AUC}_{\mathrm{teacher}}-1)$이고, 처리량 축은 로그 축이다.}
+    \label{fig:final-suite-test-throughput}
+\end{figure}
+
+학습을 마쳤을 때 검증 AUC가 교사에 가장 가까운 것은 Turbo와 Mini였고, Extra Mini와 Nano가 뒤를 이었다(그림~\ref{fig:final-suite-test-throughput}a). 내부 벤치마크(그림~\ref{fig:final-suite-test-throughput}b)에서 Mini는 상대 테스트 AUC가 $0.07\%$ 낮아지는 대신 교사의 $5.53$배 처리량을 냈고, Nano는 $0.63\%$ 낮아지는 대신 $35.19$배 처리량에 이르렀다. 길이 버킷과 버킷별 배치 크기를 쓰는 프로덕션 시퀀스 추론 파이프라인에서는 Mini가 교사의 약 $4.4$배 처리량을 냈다(\ref{sec:11}절).

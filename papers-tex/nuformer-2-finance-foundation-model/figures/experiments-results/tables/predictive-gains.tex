@@ -1,0 +1,75 @@
+\begin{table}[p]
+\centering
+\begingroup
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+{\raggedright\fontsize{17}{21}\selectfont\bfseries 시장과 상품별 예측 향상폭\par}
+\vspace{1.3mm}
+\definecolor{gainInk}{HTML}{230A37}
+\definecolor{gainPaper}{HTML}{FBF5FF}
+\definecolor{gainWarm}{HTML}{BB8AE0}
+\definecolor{gainTick}{HTML}{79409B}
+\definecolor{gainBerry}{HTML}{52217B}
+\newcommand{\gainBand}[1]{%
+  \begingroup
+  \pgfmathsetmacro{\gainTint}{min(100,100*#1/4.5)}%
+  \colorlet{gainSurface}{gainWarm!\gainTint!gainPaper}%
+  \begin{tikzpicture}[x=5.2mm,y=1mm,baseline=-.90mm]
+    \path[use as bounding box] (-.21,-2.10) rectangle (6.33,2.10);
+    \fill[gainSurface] (-.21,-2.10) rectangle (6.33,2.10);
+    \draw[gainTick!27!gainSurface,line width=.35pt] (0,0) -- (4.5,0);
+    \draw[gainTick,line width=.50pt] (.5,-1.42) -- (.5,1.42);
+    \draw[gainBerry,line width=1.50pt] (0,0) -- (#1,0);
+    \node[anchor=base east,text=gainInk,inner sep=0pt,outer sep=0pt,
+      font=\tabularnums\bfseries\fontsize{9.6}{10}\selectfont] at (6.13,-1.13)
+      {+#1\ifstrequal{#1}{3.0}{\phantom{0}}{}};
+  \end{tikzpicture}%
+  \endgroup}
+\newcommand{\resultrow}[4]{#1 & #2 & #3 & \gainBand{#4}\\}
+\newcommand{\market}[1]{%
+  \noalign{\vskip 1.7mm}
+  \multicolumn{4}{@{}l@{}}{\bfseries\fontsize{12.3}{14}\selectfont\color{gainBerry}#1}\\[.25mm]
+  \noalign{{\color{gainWarm!65!white}\hrule height .45pt}\vskip .45mm}}
+\newcommand{\product}[1]{\multicolumn{4}{@{}l@{}}{\bfseries #1}\\[.35mm]}
+\newcommand{\coltitle}[1]{{\fontsize{10.4}{12.2}\selectfont\bfseries\color{gainBerry}#1}}
+\setlength{\tabcolsep}{0pt}
+\renewcommand{\arraystretch}{1.24}
+\fontsize{9.2}{11}\selectfont
+\begin{tabular*}{\linewidth}{@{}>{\raggedright\arraybackslash}p{36mm}@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{35mm}>{\raggedright\arraybackslash}p{39mm}r@{}}
+\multicolumn{1}{@{}l}{\coltitle{모델 또는 상품}} & \multicolumn{1}{@{}l}{\coltitle{베이스라인}} & \multicolumn{1}{@{}l}{\coltitle{예측 기간}} & \coltitle{ROC AUC 향상폭(pp)}\\
+\market{브라질}
+\product{개인 신용카드}
+\resultrow{NuFormer 1.0}{파운데이션 모델 이전}{장기}{0.90}
+\resultrow{NuFormer 1.1}{NuFormer 1.0}{장기}{0.50}
+\resultrow{NuFormer 2.0}{NuFormer 1.1}{장기}{1.35}
+\resultrow{NuFormer 2.1}{NuFormer 2.0}{장기}{0.63}
+\noalign{\vskip 1.8mm}
+\product{브라질 리스크 모델에 NuFormer 피처를 더한 경우}
+\resultrow{개인 신용카드}{\multirow[t]{8}{=}{각 상품의 테이블형 예측기 단독}}{중기}{0.65}
+\resultrow{}{}{장기}{0.85}
+\resultrow{재활성화된 개인 신용카드}{}{중기}{4.36}
+\resultrow{사업자 신용카드}{}{장기}{1.24}
+\resultrow{개인 대출}{}{단기}{3.78}
+\resultrow{}{}{장기}{3.63}
+\resultrow{사업자 대출}{}{단기}{2.89}
+\resultrow{}{}{중기}{2.80}
+\market{멕시코}
+\product{신용카드용 NuFormer}
+\resultrow{신용한도 심사 하위 그룹}{\multirow[t]{2}{=}{현지 테이블형 모델}}{장기}{1.52}
+\resultrow{한도 상향 대상 계정}{}{장기}{1.58}
+\market{콜롬비아}
+\product{신용카드용 NuFormer}
+\resultrow{신용한도 심사 하위 그룹}{직전 프로덕션 테이블형 모델}{장기}{1.03}
+\market{전이}
+\product{시장과 상품 사이}
+\resultrow{브라질 → 콜롬비아, 신용카드}{무작위 초기화}{장기}{0.46}
+\resultrow{브라질 → 멕시코, 개인 대출}{현지 테이블형 대출 모델}{중기}{3.0}
+\resultrow{브라질, 카드 → 대출}{프로덕션 개인 대출 모델}{장기}{0.57}
+\end{tabular*}\par
+\captionsetup{position=bottom,justification=raggedright,singlelinecheck=false,skip=2.4mm}
+\caption[시장과 상품별 예측 향상폭]{\textbf{NuFormer는 브라질, 멕시코, 콜롬비아에서 신용 리스크 예측을 개선한다.} 달력 기준 타깃에서 단기, 중기, 장기는 각각 대략 1개월, 3-4개월, 6개월의 예측 기간에 해당한다. 세로 눈금은 +0.50, 곧 성과가 좋은 한 해의 기준값을 표시한다.}
+\label{tab:country-foundation-baselines}
+\endgroup
+\par\medskip
+{\raggedright\normalsize 브라질의 사업자 대출부터 콜롬비아와 멕시코의 신용카드까지, NuFormer는 표~\ref{tab:country-foundation-baselines}의 모든 베이스라인보다 나았다.\par}
+\end{table}

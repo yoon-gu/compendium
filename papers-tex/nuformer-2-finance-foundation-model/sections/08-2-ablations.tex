@@ -1,0 +1,53 @@
+\subsection{절제 실험}\label{sec:results-ablations}
+
+\subsubsection{모델 크기와 학습 데이터}
+우리는 학습 데이터의 양과 모델 크기가 브라질 신용카드 부도 과제에서 NuFormer의 성능에 어떤 영향을 주는지 알고 싶었다. 그래서 파라미터 8억 개에서 90억 개에 이르는 모델을 두 가지 토큰 예산으로 학습했다. 작은 두 모델에서는 오픈소스 가중치에서 출발하면 파인튜닝 뒤 AUC가 좋아지는지도 시험했다\footnote{\href{https://huggingface.co/Qwen/Qwen3.5-0.8B}{0.8B} 체크포인트와 \href{https://huggingface.co/Qwen/Qwen3.5-2B}{2B} 체크포인트의 모델 카드.}(그림~\ref{fig:results-scale}b). 모든 모델 크기에서 학습 예산을 약 4억 토큰에서 40억 토큰으로 늘리자 검증 AUC가 2.09에서 2.44 퍼센트포인트 좋아졌다(그림~\ref{fig:results-scale}a).
+
+\begin{figure}[H]
+\centering
+\includegraphics{figures/experiments-results/ablation-panels/scale-initialization.pdf}
+\caption{\textbf{브라질 신용카드 부도 예측에서의 모델 규모와 초기화.} (a) 모델 크기와 학습 데이터에 따른 검증 AUC 향상폭. (b) 파인튜닝 뒤의 테스트 AUC 향상폭. 같은 토큰 예산에서 사전학습 가중치 초기화와 무작위 초기화를 비교한다.}
+\label{fig:results-scale}
+\end{figure}
+
+\textbf{전체 규모로 돌린 NuFormer 2.0과 2.1 학습에서는 포화의 뚜렷한 징후가 보이지 않는다(그림~\ref{fig:nuformer-2-pretraining}는 2.0 학습을 보여 준다). 사전학습이 이어지는 동안 검증 AUC는 오르는 추세이고 검증 손실은 계속 내려간다.}
+
+\begin{figure}[H]
+\centering
+\includegraphics{figures/experiments-results/pretraining-progress/figure.pdf}
+\caption{NuFormer 2.0은 약 2.5조 토큰으로 사전학습했다. 그림은 사전학습의 마지막 60\%를 확대한 것이다. 검증 AUC는 오르는 추세였고 검증 손실은 계속 내려갔으며, 학습이 끝날 때까지 뚜렷한 정체 구간이 없었다. 각 계열은 자기 범위에 맞춰 스케일했고 절댓값은 생략했다.}
+\label{fig:nuformer-2-pretraining}
+\end{figure}
+
+\Needspace{9\baselineskip}
+\subsubsection{오픈 웨이트 모델 적응}\label{sec:open-weight-models}
+NuFormer 2.1의 초기화 방식을 정하려고, 2B 아키텍처를 한 번은 처음부터, 한 번은 호환되는 오픈소스 모델~\citep{prism2026bonsai}의 가중치에서 출발해 사전학습했다. 두 실행 모두 약 400억 토큰 예산을 썼다. 파인튜닝 전 기준으로, 오픈소스 가중치에서 출발한 쪽의 ROC AUC가 검증에서 0.55 퍼센트포인트, 테스트 세트에서 0.96포인트 높았다(그림~\ref{fig:bonsai-init}).
+\begin{figure}[H]
+\centering
+\includegraphics{figures/experiments-results/bonsai-initialization/figure.pdf}
+\caption{\textbf{NuFormer 2.1 아키텍처의 초기화.} 향상폭은 파인튜닝 전, 금융 사전학습이 끝난 시점에 잰 것이다. 두 실행 모두 같은 학습 레시피와 4K 컨텍스트 윈도우를 썼다.}
+\label{fig:bonsai-init}
+\end{figure}
+
+\subsubsection{시퀀스 아키텍처와 학습 연산량}\label{sec:architecture-results}
+16K 토큰에서 Gated DeltaNet 하이브리드는 전체 어텐션을 앞질렀고, 학습 처리량이 적어도 13\% 높았다(부록~\ref{app:hybrid-speed}). 300건이 넘는 브라질 신용 리스크 실험에서, 가장 좋은 하이브리드 모델들은 비슷한 연산 예산에서 검증 AUC도 더 높았다. \textbf{하이브리드는 긴 컨텍스트에서 더 빨리 학습했고, 같은 검증 AUC에서 전체 어텐션을 따라잡는 데 드는 추정 학습 FLOPs가 약 82\% 적었다(그림~\ref{fig:results-compute}).}
+\begin{figure}[H]
+\centering
+\includegraphics{figures/experiments-results/compute/figure.pdf}
+\caption{\textbf{같은 검증 AUC에서의 학습 연산량.} 점은 검증 체크포인트다. 선은 각 연산 예산에서 도달한 최고 AUC를 잇는다. 화살표는 같은 AUC에서 두 곡선을 비교한다.}
+\label{fig:results-compute}
+\end{figure}
+
+\FloatBarrier
+
+\Needspace{9\baselineskip}
+\subsubsection{분류와 회귀의 공동 학습}\label{sec:9}
+\textbf{우리는 회귀 과제를 더하면 분류 성능이 좋아지는지, 그리고 두 유형의 예측이 학습 데이터에 따라 어떻게 스케일하는지 시험했다.} NuFormer 2.1은 분류 타깃 15개와 회귀 타깃 25개를 지원한다. 4K 컨텍스트의 28층 전체 어텐션 디코더를 쓴 연구용 벤치마크에서 분류만 학습한 경우와 분류·회귀를 함께 학습한 경우를 비교했다. 공동 학습 모델은 세 가지 학습 예산 모두에서 두 분류 그룹의 평균 AUC가 조금 더 높았다(그림~\ref{fig:multitask-forty-scaling}). 회귀 성능도 학습 데이터가 늘수록 좋아졌다.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics{figures/experiments-results/multitask-scaling/figure.pdf}
+  \caption{\textbf{연구 규모에서의 분류·회귀 공동 학습.} 패널 (a,b)는 강조한 분류 타깃과 그 밖의 분류 타깃에서 분류 전용 학습과 공동 학습을 비교한다. 패널 (c)는 회귀 성능을 보여 준다. 향상폭은 가중치를 두지 않은 그룹 평균의 상대 변화다. 패널 (a,b)는 82억 토큰 위치의 분류 전용 모델을 AUC 기준으로 삼고, (c)는 82억의 공동 학습 모델을 $R^2$ 기준으로 삼으며 확률 가중 수치 디코딩을 쓴다. 분류 타깃 두 개는 관련된 학습 타깃의 점수를 쓴다.}
+  \label{fig:multitask-forty-scaling}
+\end{figure}
+\FloatBarrier

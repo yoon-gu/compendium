@@ -1,0 +1,15 @@
+\section{관련 연구}\label{sec:related-work}
+
+\paragraph{금융 예측의 학습 규모.}
+최근 나온 금융 파운데이션 모델로는 Visa의 TREASURE~\citep{yeh2026treasure}, Stripe의 Payments Foundation Model~\citep{stripe2025payments}, Mastercard의 대형 테이블형 모델~\citep{flinter2026mastercard}, Plaid의 거래 파운데이션 모델과 순차 파운데이션 모델~\citep{plaid2026transaction,plaid2026sequential}이 있다. NuFormer 2.1은 금융 사전학습에 약 5조, 파인튜닝에 약 4조 토큰 위치를 쓴다(표~\ref{tab:data-capacity}). Revolut의 PRAGMA는 2,070억 토큰 코퍼스를 보고했고~\citep{ostroukhov2026pragma}, JPMorgan Chase의 Large Payments Model(LPM)은 최대 4,000억 토큰으로 사전학습했다고 보고했다~\citep{raman2026lpm}. 그림~\ref{fig:model-training-scale}는 이 수치들을 범용 모델의 기본 학습량 보고치와 나란히 놓는다. Reflection의 Beam(24.75조, 중간 학습 포함)~\citep{reflection2026beam}, NVIDIA의 Nemotron 3 Super(25.05조, 컨텍스트 확장 포함)~\citep{nvidia2026nemotron3super}, Z.ai의 GLM-5(약 28.5조)~\citep{glm5team2026glm5}, Alibaba의 Qwen3-Next(15조)~\citep{qwen2025qwen3next}, Meta의 Llama 4 Maverick(약 22조)~\citep{meta2025llama4}이 그것이다.
+
+\paragraph{금융 이력의 표현과 선택.}
+TabBERT는 합성 카드 거래에서 가린 필드를 복원하고~\citep{padhi2021tabformer}, CoLES는 같은 고객 이력에서 나온 조각끼리 짝을 맞춘다~\citep{babaev2022coles}. LLM4ES는 거래를 텍스트로 인코딩하고~\citep{shestov2025llm4es}, LATTE는 텍스트 요약으로 거래 인코더를 학습한다~\citep{fadeev2025latte}. NuFormer 1.0은 정형 필드와 거래 설명을 결합한다~\citep{braithwaite2026nuformer}. 윈도우 크기가 고정돼 있으면 최근 결제들이 오래된 대출 상환 기록을 밀어낼 수 있다. NuFormer 2.0은 소스별로 토큰을 배분한 다음, 선택한 이벤트를 시간순으로 정렬한다.
+
+\paragraph{공동 예측과 시장 간 전이.}
+EventGPT는 다음 이벤트 확률을 써서 고객이 다음 달에 특정 유형의 거래를 처음으로 할지 추정한다~\citep{burakov2026eventgpt}. TransactionGPT도 레이블이 있는 결과로 학습한다~\citep{dou2025transactiongpt}. MBD-mini에서는 시퀀스 모델 예측과 트리 모델 예측을 결합했을 때 트리만 쓴 경우보다 상품 구매 순위 예측이 좋아졌다~\citep{relvas2026boosting}. NuFormer 1.0은 타깃마다 디코더와 테이블형 모델을 함께 튜닝했다~\citep{braithwaite2026nuformer}. PRAGMA는 새 과제마다 예측기나 어댑터를 학습하고~\citep{ostroukhov2026pragma}, LPM은 결제 재시도 뒤 최종 승인 여부를 예측하도록 적응시킨다~\citep{raman2026lpm}. Featurespace는 사전학습된 인코더를 재사용해 새 시장의 발급사 세 곳에서 사기 분류기를 학습했다~\citep{skalski2023purchasing}. NuFormer 2.0은 과제 조건부 예측을 응용별 후기 융합과 결합한다. 과제 프롬프트 덕분에 체크포인트 하나가 여러 예측 타깃을 맡을 수 있다. 브라질에서 학습한 모델이 다른 상품과 시장에 어떻게 적응하는지는 따로 평가한다(\ref{sec:predictive-performance}절).
+
+\paragraph{긴 이력과 추론 비용.}
+이력이 길어져도 Gated DeltaNet은 고정 크기 상태를 유지하고~\citep{yang2025gated}, 전체 어텐션은 앞선 이벤트에 직접 접근한다. Olmo Hybrid는 합성 시퀀스에서 상태 추적과 회상(recall)이 가능함을 보였다~\citep{merrill2026olmohybrid}. Mini를 포함한 우리 2.0 모델은 Qwen3-Next의 패턴을 따른다. Gated DeltaNet 층 셋 뒤에 전체 어텐션 층 하나를 두고, 이를 각 모델의 깊이까지 되풀이한다(표~\ref{tab:decoder-configurations})~\citep{qwen2025qwen3next}. 우리는 금융 이력에서 전체 어텐션을 Gated DeltaNet 하이브리드, Kimi Delta Attention 하이브리드~\citep{kimi2025linear}와 비교한다(부록 그림~\ref{fig:results-architecture}).
+
+WeChat Pay는 사기 점수 산정에 쓰려고 고객 임베딩을 캐시한다~\citep{li2025panther}. Tencent에서는 이후 활동까지 볼 수 있는 교사 모델이 가입 시점에 쓰는 리스크 모델을 지도한다~\citep{liu2025horizon}. 우리는 일 단위 신용 점수 산정을 위해 Puzzle~\citep{bercovich2025puzzle}에 바탕을 둔 하드웨어 인지 탐색으로 더 작은 디코더를 고른다. 디코더를 바꾸면 테이블형 모델이 쓰는 임베딩이 달라지므로, 토큰 예측과 최종 리스크 점수를 둘 다 증류한다~\citep{smallcreditmodels}.

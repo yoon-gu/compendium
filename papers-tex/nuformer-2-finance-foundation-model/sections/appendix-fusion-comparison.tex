@@ -1,0 +1,14 @@
+\begingroup
+\edef\fusionPreviousFigure{\arabic{figure}}
+\renewcommand{\thefigure}{\thesection.\arabic{figure}}
+\renewcommand{\theHfigure}{fusion.\arabic{figure}}
+\setcounter{figure}{0}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics{figures/appendix/fusion-comparison/figure.pdf}
+  \caption{\textbf{공동 융합은 시퀀스 표현을 조정하고, 후기 융합은 그대로 둔다.} NuFormer 1.0은 기본 가중치를 고정한 채 LoRA 어댑터와 헤드를 함께 학습한다~\citep{braithwaite2026nuformer}. NuFormer 2.0 교사 헤드는 캐시된 임베딩을 쓴다. 둘 다 결합(concatenation) 전에 테이블형 피처에만 교차 층(cross layer)을 적용한다. NuFormer 1.0은 패딩이 아닌 마지막 토큰의 임베딩을 정규화한다.}
+  \label{fig:appendix-fusion-comparison}
+\end{figure}
+\FloatBarrier
+\setcounter{figure}{\fusionPreviousFigure}
+\endgroup

@@ -1,0 +1,9 @@
+\makeatletter
+\patchcmd{\HyOrg@maketitle}{\vspace{17mm}}{\vspace{3mm}}{}{\PackageError{nuformer}{Cover logo gap override failed}{Check toolkit definition.}}
+\patchcmd{\HyOrg@maketitle}{\vspace{10pt}}{\vspace{6pt}}{}{\PackageError{nuformer}{Cover subtitle gap override failed}{Check toolkit definition.}}
+\patchcmd{\HyOrg@maketitle}{\vspace{10mm}}{\vspace{3mm}}{}{\PackageError{nuformer}{Cover team gap override failed}{Check toolkit definition.}}
+\patchcmd{\HyOrg@maketitle}{\ifx\nu@abstract\@empty\else\vspace{8mm}}{\ifx\nu@abstract\@empty\else\vspace{3mm}}{}{\PackageError{nuformer}{Cover abstract gap override failed}{Check toolkit definition.}}
+\patchcmd{\HyOrg@maketitle}{\vspace{6pt}\setlength\parskip}{\vspace{3pt}\setlength\parskip}{}{\PackageError{nuformer}{Cover abstract heading gap override failed}{Check toolkit definition.}}
+\makeatother
+
+\captionsetup[table]{position=bottom}

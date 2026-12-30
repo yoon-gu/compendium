@@ -1,0 +1,22 @@
+\subsection{학습 레시피와 목적 함수 정의}\label{app:training-recipes}\label{sec:optimizers-schedules}
+두 모델 모두 표~\ref{tab:training-schedules}의 기본 학습률, 전역 배치, 스케줄 모양을 쓴다. NuFormer 2.1의 파인튜닝은 옵티마이저를 새로 만들어 32K 컨텍스트에서 시작했다.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \begin{tabular}{@{}llrrr@{}}\toprule
+  모델 & 단계 & 컨텍스트(토큰) & 워밍업(갱신 횟수) & 가중치 감쇠 \\
+  \midrule
+  2.1 & 사전학습 & 8K & 300 & 0.1 \\
+  2.1 & 파인튜닝 & 32K & 418 & 0.1 \\
+  2.0 & 사전학습 & 4K & 2,000 & 0.1 \\
+  2.0 & 파인튜닝 & 16K & 2,000 & 0.01 \\
+  \bottomrule\end{tabular}
+  \caption{학습 단계별 컨텍스트 길이, 선형 워밍업, 가중치 감쇠.}
+  \label{tab:reference-training-schedules}
+\end{table}
+
+\textbf{이진 손실.} NuFormer 2.1은 토큰 손실만으로 사전학습했다. 패딩은 손실에 0을 보태지만, 정렬된 모든 위치가 분모에 들어간다. 파인튜닝은 무시 대상이 아닌 타깃(결과 포함)에 대한 토큰 손실과, 로짓 차이 $z_{+}-z_{-}$에 대한 이진 교차 엔트로피에 같은 가중치를 준다. 양성 레이블의 가중치는 2, 음성은 1이다. 분모는 가중치를 곱하기 전의 유효 결과 수를 센다. 데이터 로더는 1이 아닌 레이블을 모두 음성으로 인코딩하므로, 누락된 레이블은 상류에서 걸러 내야 한다.
+
+\textbf{수치 손실.} 수치 예측에는 토큰 교차 엔트로피만 쓰고, 지도 대상 토큰에 대해 평균한다. 각 예제의 이력은 한 번만 기여한다. 관측된 결과만 프롬프트, 부호, 숫자 타깃을 낸다.
+\FloatBarrier

@@ -1,0 +1,66 @@
+\begingroup
+\newcommand{\coversize}[1]{\fontsize{#1}{#1}\selectfont}%
+\newcommand{\coverdisplay}{\fontseries{mb}\selectfont}%
+\begin{tikzpicture}[nu diagram,x=1mm,y=1mm,
+  every node/.style={inner sep=0,outer sep=0,text=nuUV},
+  heading/.style={anchor=west,font=\coverdisplay\coversize{14}},
+  gloss/.style={anchor=west,font=\coversize{8.2},text=nuGrey700},
+  event/.style={anchor=west,font=\coversize{9.25}},
+  target/.style={anchor=west,font=\fontseries{eb}\selectfont\coversize{9.5}},
+  value/.style={anchor=base west,font=\coverdisplay\coversize{23.5},text=nuPurple},
+  label/.style={anchor=base west,font=\fontseries{eb}\selectfont\coversize{9.3},text=nuPurple}]
+\path[use as bounding box] (0,12) rectangle (152,83.2);
+\fill[white] (0,12) rectangle (152,83.2);
+\begin{scope}[yshift=6.2mm]
+\node[heading] at (.3,72.6) {고객 한 명의 이력};
+\node[heading] at (82.3,72.6) {5개 범주, 40개 타깃};
+\draw[nuGrey300,line width=.6pt] (2.4,65.1) -- (2.4,37.8);
+\foreach \y/\day/\ev in {62.7/2/카드 결제,53.7/7/송금,44.7/23/대출 상환}{
+  \filldraw[fill=white,draw=nuGrey600,line width=.65pt] (2.4,\y) circle[radius=.94];
+  \node[gloss] at (5.8,\y) {7월 \day일};
+  \node[event] at (20.3,\y) {\ev};
+}
+\draw[nuGrey600,line width=.68pt] (2.4,37.9) .. controls (2.4,35) and (3.35,34.6) .. (6.1,34.6) -- (36.4,34.6)
+    .. controls (45.8,34.6) and (45.2,53.5) .. (54.5,53.5);
+
+\coordinate (decoder) at (62.0,53.5);
+\draw[nuPurple300,line width=.58pt] (62.0,53.5) ++(126:9.9) arc[start angle=126,end angle=234,radius=9.9];
+\draw[nuPurple300,line width=.58pt] (62.0,53.5) ++(54:9.9) arc[start angle=54,end angle=-54,radius=9.9];
+\fill[nuPurple] (decoder) circle[radius=7.8];
+\begin{scope}[shift={(decoder)}]
+  \foreach \j in {-1,0,1}{
+    \draw[white,line width=.75pt] (-3.45,{-1.4+1.6*\j}) .. controls (-.22,{-1.4+1.6*\j}) and (.22,{1.4+1.6*\j}) .. (3.45,{1.4+1.6*\j});
+  }
+\end{scope}
+\node[font=\fontseries{eb}\selectfont\coversize{9.1}] at (62,39.7) {공유 디코더};
+\node[font=\coversize{8},text=nuGrey700] at (62,35.4) {과제 프롬프트};
+
+\foreach \yc/\n/\ncol/\name in {
+   65.0/7/7/{카드 부도},
+   56.8/8/8/{대출 연체},
+   48.6/5/5/{평균 카드 지출},
+   40.4/18/9/{이자가 붙는 카드 잔액},
+   32.2/2/2/{카드 손실 심도}}{
+   \draw[nuPurple,line width=.65pt] (69.6,53.5)
+       .. controls (75.0,53.5) and (76.5,\yc) .. (81.4,\yc);
+   \foreach \k in {1,...,\n}{
+     \pgfmathsetmacro{\xx}{83.35+1.36*mod(\k-1,\ncol)}
+     \pgfmathsetmacro{\yy}{\yc+.8*(ceil(\n/\ncol)-1)-1.6*int((\k-1)/\ncol)}
+     \fill[nuPurple] (\xx,\yy) circle[radius=.56];
+   }
+   \node[target] at (97.0,\yc) {\name};
+   \node[anchor=east,font=\fontseries{eb}\selectfont\coversize{9.5},text=nuPurple] at (151.5,\yc) {\n};
+}
+\end{scope}
+  \draw[nuGrey300,line width=.55pt] (0,31.2) -- (152,31.2);
+  \foreach \x/\metric/\metriclabel in {
+    0/{6×}/{모델 파라미터},
+    32/{16×}/{컨텍스트 윈도우},
+    62.5/{9조}/{토큰},
+    87.0/{2.7×}/{학습 처리량},
+    116.9/{39.3\%}/{Blackwell GPU의 MFU}}{
+    \node[value] at (\x,20.6) {\metric};
+    \node[label] at (\x,14.8) {\metriclabel};
+  }
+\end{tikzpicture}
+\endgroup%

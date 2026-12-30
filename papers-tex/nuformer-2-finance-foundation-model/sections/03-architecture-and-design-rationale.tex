@@ -1,0 +1,64 @@
+\section{모델 아키텍처}\label{sec:3}
+\subsection{아키텍처}\label{sec:v2-overview}\label{sec:architecture}
+NuFormer 2.0과 2.1은 Gated DeltaNet(GDN) 하이브리드 어텐션을 쓴다. 긴 컨텍스트에서 더 빨리 학습하고 예측 품질도 더 좋기 때문이다. 두 모델은 Qwen3-Next~\citep{qwen2025qwen3next}처럼 GDN 블록 셋~\citep{yang2025gated} 뒤에 인과적 소프트맥스 어텐션 블록 하나가 오는 묶음을 되풀이한다. NuFormer 2.0 Mini는 6층 디코더에 같은 블록 패턴을 쓴다(그림~\ref{fig:model-backbones}). 디코더는 토큰화된 금융 이벤트를 읽고, 그 뒤에 오는 과제 프롬프트를 읽는다. 폭이 고정돼 있을 때 GDN의 연산량은 시퀀스 길이에 선형으로 늘고, 전체 어텐션은 제곱으로 는다. 두 블록 유형 모두 RMSNorm, 잔차 연결(residual connection), SwiGLU 피드포워드 층을 쓴다~\citep{zhang2019rmsnorm,shazeer2020glu}.
+
+컨텍스트가 길어지면 우리 하이브리드 GDN 모델이 전체 어텐션을 앞지른다. 16K 컨텍스트에서 학습 처리량이 약 13\% 높다(부록~\ref{app:hybrid-speed}).
+
+\begin{figure}[H]
+  \centering
+  \renewcommand{\thesubfigure}{\Alph{subfigure}}
+  \captionsetup[subfigure]{hypcap=true}
+  \begin{subfigure}[t]{\linewidth}
+    \phantomcaption\label{fig:model-backbones}
+    \includegraphics[width=\linewidth]{figures/model-architecture/panel-a.pdf}
+  \end{subfigure}\par\nointerlineskip
+  \begin{subfigure}[t]{\linewidth}
+    \phantomcaption\label{fig:model-late-fusion}
+    \includegraphics[width=\linewidth]{figures/model-architecture/panel-b.pdf}
+  \end{subfigure}
+  \caption{\textbf{NuFormer 백본과 후기 융합.} (A) NuFormer 2.0, 2.1, 2.0 Mini의 하이브리드 백본. (B) 고정한 디코더의 임베딩과 테이블형 피처의 후기 융합.}
+  \label{fig:model-architecture}
+\end{figure}
+
+우리 비교에서는 하이브리드 어텐션의 검증 AUC도 더 높았다. 학습 연산량이 비슷할 때 그랬고(그림~\ref{fig:results-compute}), 4K 컨텍스트에서 한 번씩 돌려 비교했을 때도 그랬다(부록 그림~\ref{fig:results-architecture}). 부록~\ref{app:toy-architecture}는 토이 과제 비교를 보고한다. Olmo Hybrid의 정리~1(상태 기반 회상 분리, State-Based Recall Separation)이 이론적 근거가 된다. 그 정리의 가정 아래에서는 순환(recurrence)과 어텐션을 함께 쓸 때 어느 한쪽만으로는 풀 수 없는 상태 기반 회상을 풀 수 있다~\citep{merrill2026olmohybrid}. 가정은 부록~\ref{app:hybrid-theory}에 적었다.
+
+\subsection{모델 구성}\label{sec:model-configurations}
+표~\ref{tab:decoder-configurations}은 발표된 1.0 베이스라인을 2.0(0.5B), 2.1(2B), 2.0 Mini(0.13B)와 비교한다. 여기서 보고하는 2.0 Mini 결과는 2.0을 교사로 쓴 것이다.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{2pt}
+  \renewcommand{\arraystretch}{1.06}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+    \toprule
+    \addlinespace[2pt]
+    & \shortstack[r]{\textbf{1.0}\\(0.33B)} & \shortstack[r]{\textbf{2.0}\\(0.5B)} & \shortstack[r]{\textbf{2.1}\\(2B)} & \shortstack[r]{\textbf{2.0 Mini}\\(0.13B)} \\
+    \midrule
+    파라미터 수(백만) & $\approx330$ & 508.4 & 1,886.7 & 133.8 \\
+    GDN / 전체 어텐션 블록 수 & 0 / 24 & 21 / 7 & 18 / 6 & 5 / 1 \\
+    은닉 폭 & 1,024 & 1,024 & 2,048 & 1,024 \\
+    블록 정규화 & LayerNorm & RMSNorm & RMSNorm$^{*}$ & RMSNorm \\
+    피드포워드 유형 & GELU MLP & SwiGLU & SwiGLU & SwiGLU \\
+    피드포워드 폭 & 4,096 & 3,072 & 6,144 & 1,728 \\
+    어텐션 헤드 수(쿼리 / 키-값) & 16 / 16 & 16 / 8 & 8 / 2 & 8 / 4 \\
+    어텐션 헤드 폭 & 64 & 128 & 256 & 128 \\
+    어텐션 Q/K 정규화 & 없음 & RMSNorm & RMSNorm$^{*}$ & RMSNorm \\
+    어텐션 출력 게이트 & 없음 & 없음 & Sigmoid & 없음 \\
+    GDN 헤드 수 & -- & 12 & 16 & 12 \\
+    헤드당 GDN 상태(키 $\times$ 값) & -- & $64\times128$ & $128\times128$ & $64\times128$ \\
+    어텐션 헤드당 회전(rotary) 차원 & 0 & 0 & 64 & 0 \\
+    어휘 크기 & 16,384 & 32,770 & 250,680 & 32,770 \\
+    \bottomrule
+  \end{tabular*}
+  \caption{\textbf{디코더 구성.} NuFormer 1.0의 파라미터 수는 근삿값이다~\citep{braithwaite2026nuformer}. 나머지 합계는 어휘 가중치를 포함한다. Mini는 네 번째 블록에 어텐션을, 나머지 다섯 블록에 GDN을 쓴다. 어텐션 행은 소프트맥스 블록에 대한 것이다. $^{*}$영점 중심(zero-centered) RMSNorm. 프로젝션과 편향에 관한 세부 사항은 부록~\ref{app:decoder-components}에 있다.}
+  \label{tab:decoder-configurations}
+\end{table}
+\FloatBarrier
+
+\subsection{과제 조건부 예측과 후기 융합}\label{sec:task-conditioned-prediction}\label{sec:late-fusion}\label{sec:regression-targets}
+학습된 과제 프롬프트가 예측할 결과와 예측 기간을 지정한다. 분류 과제에서는 디코더가 과제 프롬프트 위치의 결과 로짓을 클래스 확률로 바꾼다. 같은 위치의 은닉 상태는 다운스트림 모델에 넘기는 임베딩으로도 쓸 수 있다.
+
+지출이나 잔액 같은 수치 결과에는 병렬 자릿수 예측(parallel-digit prediction)을 쓴다. 타깃 하나를 부호 하나와 숫자 일곱 자리로 표현하고, 소수점 위치는 타깃마다 고정한다. 부호와 각 자리 숫자는 과제 프롬프트 뒤에 놓인 각자의 마커 위치에서 예측한다. 소프트맥스 어텐션 마스크가 마커끼리 서로 참조하지 못하게 막으므로, 디코더는 여덟 토큰을 하나씩 차례로 디코딩하지 않고 순전파 한 번에 병렬로 예측한다. 학습에는 스칼라 회귀 손실이 아니라 부호와 숫자에 대한 토큰 교차 엔트로피(cross-entropy)를 쓰며, 타깃 값은 입력에 절대 나타나지 않는다. 수치 예측값은 부호 확률과 자릿수 확률을 각 자리의 자릿값과 결합해 복원한다(부록~\ref{app:numeric-readout}).
+
+후기 융합은 캐시해 둔 디코더 임베딩과 응용별 테이블형 피처를 작은 DCNv2에서 결합한다(그림~\ref{fig:model-late-fusion}; \citealp{wang2021dcnv2}). 우리 적응 실험에서는 캐시된 임베딩 위에서 융합 헤드만 학습하는 편이 디코더 어댑터와 융합 헤드를 함께 학습하는 것보다 대략 $10$--$20$배 빨랐다(부록~\ref{app:numeric-readout}).

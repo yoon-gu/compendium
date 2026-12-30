@@ -1,0 +1,24 @@
+\section{응용 평가와 운영 동작}\label{sec:11}\label{sec:deployment}
+
+우리는 신용카드 부도 예측, 개인 대출, 다중 과제 신용 리스크 점수 산정에 과제 특화 학생 모델을 배포했다. 각자의 서빙 구성에서 학생들은 교사의 약 $4.4$배 시퀀스 추론 처리량을 냈다~\citep{smallcreditmodels}. 아래에서는 신용카드 배포를 자세히 살펴본다.
+
+\textbf{학습 기간 이후(out-of-time) 품질.} 신용카드 배포에서는 학습이 끝난 뒤 내려진 홀드아웃 신용 결정 765만 건에서 장기 부도 타깃을 평가했다~\citep{smallcreditmodels}. 이 결정들 전체에서, 배포된 Mini 후기 융합 시스템의 ROC AUC는 교사 후기 융합 시스템보다 0.03\% 낮았다. 시퀀스 모델만 놓고 보면 Mini의 ROC AUC는 교사보다 0.05\% 낮았다. 상대 ROC AUC 차이는 $100(\mathrm{AUC}_{\mathrm{model}}/\mathrm{AUC}_{\mathrm{reference}}-1)$로, 퍼센트 단위로 나타낸다.
+
+\textbf{순위와 안정성.} 각 모델은 같은 신용 결정들을 예측 부도 리스크 순으로 줄 세웠다. 우리는 각 순위에서 리스크가 가장 낮은 결정을 같은 비율만큼 고르고, 그 결정들의 관측된 장기 부도 리스크를 비교했다(그림~\ref{fig:compression-deployment}a)~\citep{smallcreditmodels}. 50\% 기준에서 Mini가 고른 그룹의 리스크는 이전 프로덕션 모델이 고른 그룹보다 19.5\% 낮았다. 교사 후기 융합 시스템에서는 이 감소폭이 20.3\%였다. 이 사후 비교는 순위 매기기 동작을 보여 줄 뿐, 신용 정책을 바꿨을 때의 효과를 입증하지는 못한다.
+
+우리는 과거 관측 1,000만 건 표본에서 장기 부도 타깃에 대한 Mini와 교사의 상대 ROC AUC 격차를 시간에 따라 추적했다. 그림~\ref{fig:compression-deployment}b는 후기 융합 비교를 보여 주고, 부록~\ref{sec:extended-production-eval}(그림~\ref{fig:production-deployment-supplement}b)에는 시퀀스 모델 비교가 있다. Mini와 대응하는 교사 사이의 상대 AUC 격차는 시간에 따라 오르내렸지만, 홀드아웃 기간에 눈에 띄게 벌어지지는 않았다. 그 기간에 격차는 시퀀스 모델 단독보다 후기 융합 시스템에서 더 작았다.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics{figures/compression-deployment/figure.pdf}
+    \caption{신용카드 후기 융합 배포 평가~\citep{smallcreditmodels}. \textbf{(a)} 표본 외·학습 기간 이후 모집단에서, 리스크가 가장 낮은 관측을 같은 비율로 골랐을 때 이전 프로덕션 대비 누적 장기 부도 리스크. \textbf{(b)} 과거 관측 1,000만 건 표본을 써서 본 Mini와 교사 후기 융합 시스템의 시간별 상대 ROC AUC 차이(\%). 세로 점선은 학습 종료 시점이다. 결과는 점 추정치이고 비교는 사후적이다.}
+    \label{fig:compression-deployment}
+    \label{fig:production-risk-curves}
+    \label{fig:production-monthly-auc}
+\end{figure}
+
+\Needspace{3\baselineskip}
+\textbf{처리량과 비용.} 프로덕션 시퀀스 추론에서 Mini는 초당 약 928행, 교사는 211행으로 측정됐다. 처리량이 $4.4$배다~\citep{smallcreditmodels}. 길이 버킷을 쓰고 버킷마다 배치 크기를 따로 골랐다. GPU 할당과 시간당 가격이 같다면, 관측된 $4.4$배 처리량 비율은 점수를 매기는 행 하나당 GPU 시간이 약 77\% 줄고, 그만큼 행당 시퀀스 추론 GPU 비용도 준다는 뜻이다.
+
+\textbf{배포.} 우리는 Mini와 그 증류된 후기 융합 네트워크를 신용카드 서빙 모집단 전체에 배포했다~\citep{smallcreditmodels}. 증류에서 멈춘 것은 이 응용이 예측 품질의 추가 손실을 거의 감당할 수 없었기 때문이다. 배포 구성, 확률 품질과 리스크 등급 구간 진단, 계정 모집단 비교, 추론 작업 소요 시간은 부록~\ref{sec:extended-production-eval}에 있다.
+

@@ -1,0 +1,18 @@
+\subsection{주요 결과}\label{sec:predictive-performance}
+
+\textbf{브라질 신용 리스크.} 그림~\ref{fig:historical-gains}은 브라질 신용카드의 ROC AUC 누적 향상폭을 보여 준다. T9는 T8보다 추정 0.35 퍼센트포인트(pp) 나아졌다. 그 무렵 우리의 전통적 모델은 포화에 가까워지고 있었을 수 있고, 그래서 1포인트를 더 올리기가 점점 어려워졌다. NuFormer는 세대마다 적어도 0.5~pp씩 올랐다. 0.5~pp는 우리가 성과가 좋은 한 해의 기준으로 삼는 값이다. 네 번의 향상폭을 합치면 3.4~pp다(그림~\ref{fig:intro-results}).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics{figures/experiments-results/historical-gains/figure.pdf}
+  \caption{\textbf{브라질 신용카드의 ROC AUC 누적 향상폭.} 2021년 10월에 승인된 모델인 T5에서 누적 향상폭을 0으로 둔다. 이후의 점마다 보고된 향상폭 하나씩이 더해진다. 보라색 음영은 T6--T9 추정치의 합 위에 쌓인 NuFormer의 네 차례 향상폭(표~\ref{tab:country-foundation-baselines})이다. 전통적 모델이 성숙하면 향상이 느려질 수 있으므로 회색 선은 외삽하지 않는다.}
+  \label{fig:historical-gains}
+\end{figure}
+
+\textbf{여러 상품과 시장에서.} NuFormer 1.0 실험은 브라질 신용 리스크 예측에서 향상을 보였다. NuFormer 2.0은 브라질의 개인·사업자 신용카드와 대출의 리스크 예측에서 향상을 보인다. NuFormer 모델은 멕시코와 콜롬비아의 신용카드에서도 향상을 보인다.
+
+\textbf{시장과 상품 사이의 전이.} 시장 간 실험에서는 대상 시장 모델을 브라질에서 학습한 가중치로 초기화한 뒤 현지 데이터로만 학습을 이어 갔다. 콜롬비아 신용카드에서는 브라질에서 학습한 모델에서 출발했을 때 처음부터 학습한 경우보다 검증 AUC가 높았다. 브라질에서 학습한 개인 대출 모델은 멕시코의 개인 대출 리스크 예측을 개선했다. 브라질 안에서는 신용카드 모델을 적응시켰더니 대출 예측이 좋아졌다(표~\ref{tab:country-foundation-baselines}).
+
+\input{figures/experiments-results/tables/predictive-gains}
+
+\clearpage

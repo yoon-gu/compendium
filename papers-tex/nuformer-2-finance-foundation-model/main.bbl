@@ -1,0 +1,384 @@
+\begin{thebibliography}{45}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Babaev et~al.(2022)Babaev, Ovsov, Kireev, Ivanova, Gusev, Nazarov, and
+  Tuzhilin]{babaev2022coles}
+Dmitrii Babaev, Nikita Ovsov, Ivan Kireev, Maria Ivanova, Gleb Gusev, Ivan
+  Nazarov, and Alexander Tuzhilin.
+\newblock {CoLES}: Contrastive learning for event sequences with
+  self-supervision.
+\newblock In \emph{Proceedings of the 2022 International Conference on
+  Management of Data}, 2022.
+\newblock \doi{10.1145/3514221.3526129}.
+\newblock URL \url{https://arxiv.org/abs/2002.08232v3}.
+
+\bibitem[Bercovich et~al.(2025)Bercovich, Ronen, Abramovich, Ailon, Assaf,
+  Dabbah, Galil, Geifman, Geifman, Golan, Haber, Karpas, Koren, Levy,
+  Molchanov, Mor, Moshe, Nabwani, Puny, Rubin, Schen, Shahaf, Tropp, Argov,
+  Zilberstein, and El-Yaniv]{bercovich2025puzzle}
+Akhiad Bercovich, Tomer Ronen, Talor Abramovich, Nir Ailon, Nave Assaf,
+  Mohammed Dabbah, Ido Galil, Amnon Geifman, Yonatan Geifman, Izhak Golan,
+  Netanel Haber, Ehud~Dov Karpas, Roi Koren, Itay Levy, Pavlo Molchanov, Shahar
+  Mor, Zach Moshe, Najeeb Nabwani, Omri Puny, Ran Rubin, Itamar Schen, Ido
+  Shahaf, Oren Tropp, Omer~Ullman Argov, Ran Zilberstein, and Ran El-Yaniv.
+\newblock Puzzle: Distillation-based {NAS} for inference-optimized {LLMs}.
+\newblock In \emph{Proceedings of the 42nd International Conference on Machine
+  Learning}, volume 267 of \emph{Proceedings of Machine Learning Research},
+  pages 3806--3830. PMLR, 2025.
+\newblock URL \url{https://proceedings.mlr.press/v267/bercovich25a.html}.
+
+\bibitem[Braithwaite et~al.(2025)Braithwaite, Cavalcanti, McEver, Udagawa,
+  Silva, Ramanath, Meneses, Yoshida, Wingert, Ramos, Zanfelice, and
+  Gupta]{braithwaite2026nuformer}
+D.~T. Braithwaite, Misael Cavalcanti, R.~Austin McEver, Hiroto Udagawa, Daniel
+  Silva, Rohan Ramanath, Felipe Meneses, Arissa Yoshida, Evan Wingert, Matheus
+  Ramos, Brian Zanfelice, and Aman Gupta.
+\newblock Your spending needs attention: Modeling financial habits with
+  transformers.
+\newblock arXiv:2507.23267v3, 2025.
+\newblock URL \url{https://arxiv.org/abs/2507.23267v3}.
+\newblock Revision 3, 29 October 2026; NuFormer 1.0 predecessor paper.
+
+\bibitem[Burakov(2026)]{burakov2026eventgpt}
+Denis Burakov.
+\newblock {EventGPT}: Next-event pretraining on banking customer histories.
+\newblock arXiv:2611.03302v1, 2026.
+\newblock URL \url{https://arxiv.org/abs/2611.03302v1}.
+
+\bibitem[Chetlapalli and Yao(2026{\natexlab{a}})]{plaid2026sequential}
+Raghu Chetlapalli and Wen Yao.
+\newblock Learning the grammar of money with a sequential foundation model.
+\newblock Plaid engineering blog, June 2026{\natexlab{a}}.
+\newblock URL \url{https://plaid.com/blog/sequential-foundation-model/}.
+\newblock 25 June 2026.
+
+\bibitem[Chetlapalli and Yao(2026{\natexlab{b}})]{plaid2026transaction}
+Raghu Chetlapalli and Wen Yao.
+\newblock Building a transaction foundation model to power intelligent finance.
+\newblock Plaid engineering blog, April 2026{\natexlab{b}}.
+\newblock URL
+  \url{https://plaid.com/blog/building-transaction-foundation-model-intelligent-finance/}.
+\newblock 2 April 2026.
+
+\bibitem[{Dao AI Lab}(n.d.)]{daoailab2026quack}
+{Dao AI Lab}.
+\newblock {QuACK}: A quirky assortment of {CuTe} kernels.
+\newblock GitHub repository, n.d.
+\newblock URL \url{https://github.com/Dao-AILab/quack}.
+\newblock Accessed 24 November 2026.
+
+\bibitem[Dou et~al.(2025)Dou, Jiang, Zhang, et~al.]{dou2025transactiongpt}
+Yingtong Dou, Zhimeng Jiang, Tianyi Zhang, et~al.
+\newblock {TransactionGPT}.
+\newblock arXiv:2511.08939v2, 2025.
+\newblock URL \url{https://arxiv.org/abs/2511.08939v2}.
+\newblock Revision 2, 2 March 2026.
+
+\bibitem[Fadeev et~al.(2025)Fadeev, Mollaev, Shestov, Zoloev, Sakhno, Korolev,
+  Kireev, Savchenko, and Makarenko]{fadeev2025latte}
+Egor Fadeev, Dzhambulat Mollaev, Aleksei Shestov, Omar Zoloev, Artem Sakhno,
+  Dmitry Korolev, Ivan Kireev, Andrey Savchenko, and Maksim Makarenko.
+\newblock {LATTE}: Learning aligned transactions and textual embeddings for
+  bank clients.
+\newblock arXiv:2508.10021v4, 2025.
+\newblock URL \url{https://arxiv.org/abs/2508.10021v4}.
+
+\bibitem[{Flash Linear Attention contributors}(n.d.)]{flashlinearattention}
+{Flash Linear Attention contributors}.
+\newblock Flash linear attention.
+\newblock GitHub repository, n.d.
+\newblock URL \url{https://github.com/fla-org/flash-linear-attention}.
+\newblock Accessed 24 November 2026.
+
+\bibitem[Flinter(2026)]{flinter2026mastercard}
+Steve Flinter.
+\newblock Meet {Mastercard}'s new generative {AI} model.
+\newblock Mastercard technical blog, March 2026.
+\newblock URL
+  \url{https://www.mastercard.com/global/en/news-and-trends/stories/2026/mastercard-new-generative-ai-model.html}.
+\newblock 17 March 2026.
+
+\bibitem[{GLM-5 Team}(2026)]{glm5team2026glm5}
+{GLM-5 Team}.
+\newblock {GLM-5}: From vibe coding to agentic engineering.
+\newblock arXiv:2602.15763v2, February 2026.
+\newblock URL \url{https://arxiv.org/abs/2602.15763v2}.
+\newblock Revision 2, 24 February 2026.
+
+\bibitem[Hatamizadeh et~al.(2026)Hatamizadeh, Choi, and
+  Kautz]{hatamizadeh2026gateddeltanet2}
+Ali Hatamizadeh, Yejin Choi, and Jan Kautz.
+\newblock {Gated DeltaNet-2}: Decoupling erase and write in linear attention.
+\newblock arXiv:2605.22791v2, 2026.
+\newblock URL \url{https://arxiv.org/abs/2605.22791v2}.
+\newblock Revision 2, 6 November 2026; accepted at NeurIPS 2026.
+
+\bibitem[Jordan et~al.(2024)Jordan, Jin, Boza, You, Cesista, Newhouse, and
+  Bernstein]{jordan2024muon}
+Keller Jordan, Yuchen Jin, Vlado Boza, Jiacheng You, Franz Cesista, Laker
+  Newhouse, and Jeremy Bernstein.
+\newblock {Muon}: An optimizer for hidden layers in neural networks, 2024.
+\newblock URL \url{https://kellerjordan.github.io/posts/muon/}.
+
+\bibitem[{Kimi Team}(2025)]{kimi2025linear}
+{Kimi Team}.
+\newblock {Kimi Linear}: An expressive, efficient attention architecture.
+\newblock arXiv:2510.26692v2, 2025.
+\newblock URL \url{https://arxiv.org/abs/2510.26692v2}.
+
+\bibitem[Li et~al.(2025)Li, Zhang, Chen, Li, Wang, Kong, Wang, Huang, and
+  Tan]{li2025panther}
+Guilin Li, Yun Zhang, Xiuyuan Chen, Chengqi Li, Bo~Wang, Linghe Kong, Wenjia
+  Wang, Weiran Huang, and Matthias Hwai~Yong Tan.
+\newblock {PANTHER}: Generative pretraining beyond language for sequential user
+  behavior modeling.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~38, 2025.
+\newblock \doi{10.52202/085713-5462}.
+\newblock URL \url{https://doi.org/10.52202/085713-5462}.
+
+\bibitem[Liu et~al.(2023)Liu, Zaharia, and Abbeel]{liu2023ringattention}
+Hao Liu, Matei Zaharia, and Pieter Abbeel.
+\newblock Ring attention with blockwise transformers for near-infinite context.
+\newblock arXiv:2310.01889, 2023.
+\newblock URL \url{https://arxiv.org/abs/2310.01889}.
+
+\bibitem[Liu et~al.(2025{\natexlab{a}})Liu, Su, Yao,
+  et~al.]{liu2025muonscalable}
+Jingyuan Liu, Jianlin Su, Xingcheng Yao, et~al.
+\newblock {Muon} is scalable for {LLM} training.
+\newblock arXiv:2502.16982, 2025{\natexlab{a}}.
+\newblock URL \url{https://arxiv.org/abs/2502.16982}.
+
+\bibitem[Liu et~al.(2025{\natexlab{b}})Liu, Guo, Ji, Chen, Tang, Wang, Zheng,
+  and Ao]{liu2025horizon}
+Senhao Liu, Zhiyu Guo, Zhiyuan Ji, Yueguo Chen, Yateng Tang, Yunhai Wang,
+  Xuehao Zheng, and Xiang Ao.
+\newblock Beyond the pre-service horizon: Infusing in-service behavior for
+  improved financial risk forecasting.
+\newblock In \emph{Proceedings of {IEEE ICDM}}, pages 467--476,
+  2025{\natexlab{b}}.
+\newblock \doi{10.1109/ICDM65498.2025.00054}.
+\newblock URL \url{https://arxiv.org/abs/2509.06385v3}.
+
+\bibitem[Loshchilov and Hutter(2019)]{loshchilov2019adamw}
+Ilya Loshchilov and Frank Hutter.
+\newblock Decoupled weight decay regularization.
+\newblock In \emph{International Conference on Learning Representations}, 2019.
+\newblock URL \url{https://arxiv.org/abs/1711.05101}.
+
+\bibitem[{main-horse}(2025)]{mainhorse2025parallelizingmuon}
+{main-horse}.
+\newblock Various approaches to parallelizing {Muon}.
+\newblock Blog post, February 2025.
+\newblock URL
+  \url{https://web.archive.org/web/20261027171847/https://main-horse.github.io/posts/parallelizing-muon/}.
+\newblock Published 23 February 2025; archived copy.
+
+\bibitem[Merrill et~al.(2026)Merrill, Li, Romero,
+  et~al.]{merrill2026olmohybrid}
+William Merrill, Yanhong Li, Tyler Romero, et~al.
+\newblock {Olmo Hybrid}: From theory to practice and back.
+\newblock arXiv:2604.03444v4, 2026.
+\newblock URL \url{https://arxiv.org/abs/2604.03444v4}.
+
+\bibitem[{Meta}(2025)]{meta2025llama4}
+{Meta}.
+\newblock {Llama 4} model card.
+\newblock Meta model card, April 2025.
+\newblock URL
+  \url{https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md}.
+\newblock Released 5 April 2025; Maverick training-token count.
+
+\bibitem[{NVIDIA}(2026)]{nvidia2026nemotron3super}
+{NVIDIA}.
+\newblock {Nemotron 3 Super}: Open, efficient mixture-of-experts hybrid
+  {Mamba-Transformer} model for agentic reasoning.
+\newblock NVIDIA technical report, April 2026.
+\newblock URL
+  \url{https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Super-Technical-Report.pdf}.
+\newblock Report dated 3 April 2026; model released 11 March 2026.
+
+\bibitem[Ostroukhov et~al.(2026)Ostroukhov, Mikhailov, Iashin, Sokolov,
+  Akshonov, Protasov, Goncharov, Beloborodov, Mullin, Enzmann, Kolovos,
+  Renders, Nesterov, and Repushko]{ostroukhov2026pragma}
+Maxim Ostroukhov, Ruslan Mikhailov, Vladimir Iashin, Artem Sokolov, Andrei
+  Akshonov, Vitaly Protasov, Andrey Goncharov, Dmitrii Beloborodov, Vince
+  Mullin, Roman~Yokunda Enzmann, Georgios Kolovos, Jason Renders, Pavel
+  Nesterov, and Anton Repushko.
+\newblock {PRAGMA}: Revolut foundation model.
+\newblock arXiv:2604.08649v2, 2026.
+\newblock URL \url{https://arxiv.org/abs/2604.08649v2}.
+\newblock Revision 2, 24 August 2026.
+
+\bibitem[Padhi et~al.(2021)Padhi, Schiff, Melnyk, Rigotti, Mroueh, Dognin,
+  Ross, Nair, and Altman]{padhi2021tabformer}
+Inkit Padhi, Yair Schiff, Igor Melnyk, Mattia Rigotti, Youssef Mroueh, Pierre
+  Dognin, Jerret Ross, Ravi Nair, and Erik Altman.
+\newblock Tabular transformers for modeling multivariate time series.
+\newblock In \emph{Proceedings of {IEEE ICASSP}}, pages 3565--3569, 2021.
+\newblock \doi{10.1109/ICASSP39728.2021.9414142}.
+\newblock URL \url{https://arxiv.org/abs/2011.01843v2}.
+
+\bibitem[Patnia et~al.(2026)Patnia, Gupta, and Tang]{patnia2026mfu}
+Abhishek Patnia, Aman Gupta, and Shao Tang.
+\newblock Squeezing {\textasciitilde}2{\texttimes} {MFU} out of our training
+  runs.
+\newblock Building Nubank, October 2026.
+\newblock URL
+  \url{https://building.nu.com/squeezing-2x-mfu-out-of-our-training-runs/}.
+\newblock Published 15 October 2026.
+
+\bibitem[{Prism ML}(2026)]{prism2026bonsai}
+{Prism ML}.
+\newblock {Bonsai 2 Ternary 2B}: {MLX} model card.
+\newblock Hugging Face, 2026.
+\newblock URL
+  \url{https://huggingface.co/prism-ml/Ternary-Bonsai-2-2B-mlx-2bit}.
+
+\bibitem[{PyTorch contributors}(2026)]{pytorch2026fsdp2}
+{PyTorch contributors}.
+\newblock {PyTorch FSDP2} ({fully\_shard}).
+\newblock PyTorch documentation, 2026.
+\newblock URL
+  \url{https://docs.pytorch.org/docs/stable/distributed.fsdp.fully_shard.html}.
+\newblock Accessed 23 November 2026.
+
+\bibitem[{Qwen Team}(2025)]{qwen2025qwen3next}
+{Qwen Team}.
+\newblock {Qwen3-Next-80B-A3B-Instruct} model card.
+\newblock Hugging Face, 2025.
+\newblock URL \url{https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct}.
+
+\bibitem[Raman et~al.(2026)Raman, Manoharan, Thuniki, Kansara, Som, Firouzi,
+  Gourgoulias, Hoshing, Kanala, Reiter, Abdul, Chandra, Schmiedl, Anderson, and
+  Ganesh]{raman2026lpm}
+Natraj Raman, Abhenandhan Manoharan, Vishwasreddy Thuniki, Dhvani Kansara,
+  Anirudh Som, Hassan Firouzi, Kostis Gourgoulias, Laukik Hoshing, Sudhir
+  Kanala, Austin Reiter, Ebby Abdul, Shantanu Chandra, Ryan Schmiedl, Zack
+  Anderson, and Sumitra Ganesh.
+\newblock Large payments model.
+\newblock arXiv:2611.15814v1, 2026.
+\newblock URL \url{https://arxiv.org/abs/2611.15814v1}.
+
+\bibitem[{Reflection Team}(2026)]{reflection2026beam}
+{Reflection Team}.
+\newblock {Beam} model technical report.
+\newblock arXiv:2611.26358v1, November 2026.
+\newblock URL \url{https://arxiv.org/abs/2611.26358v1}.
+
+\bibitem[Relvas and Bernardo(2026)]{relvas2026boosting}
+Carlos Eduardo~Martins Relvas and Gustavo di~Giovanni Bernardo.
+\newblock How much do foundation models add to gradient boosting on financial
+  event sequences?
+\newblock arXiv:2611.18914v1, 2026.
+\newblock URL \url{https://arxiv.org/abs/2611.18914v1}.
+
+\bibitem[Shazeer(2020)]{shazeer2020glu}
+Noam Shazeer.
+\newblock {GLU} variants improve transformer.
+\newblock arXiv:2002.05202, 2020.
+\newblock URL \url{https://arxiv.org/abs/2002.05202}.
+
+\bibitem[Shestov et~al.(2025)Shestov, Zoloev, Makarenko, Orlov, Fadeev, Kireev,
+  and Savchenko]{shestov2025llm4es}
+Aleksei Shestov, Omar Zoloev, Maksim Makarenko, Mikhail Orlov, Egor Fadeev,
+  Ivan Kireev, and Andrey Savchenko.
+\newblock {LLM4ES}: Learning user embeddings from event sequences via large
+  language models.
+\newblock arXiv:2508.05688v2, 2025.
+\newblock URL \url{https://arxiv.org/abs/2508.05688v2}.
+
+\bibitem[Skalski et~al.(2023)Skalski, Sutton, Burrell, Perez, and
+  Wong]{skalski2023purchasing}
+Piotr Skalski, David Sutton, Stuart Burrell, Iker Perez, and Jason Wong.
+\newblock Towards a foundation purchasing model: Pretrained generative
+  autoregression on transaction sequences.
+\newblock In \emph{Proceedings of the Fourth ACM International Conference on AI
+  in Finance}, 2023.
+\newblock \doi{10.1145/3604237.3626850}.
+\newblock URL \url{https://arxiv.org/abs/2401.01641v2}.
+
+\bibitem[{Stripe}(2025)]{stripe2025payments}
+{Stripe}.
+\newblock Applied {AI}: Delivering on growth.
+\newblock Stripe Sessions technical presentation and transcript, 2025.
+\newblock URL
+  \url{https://stripe.com/sessions/2025/applied-ai-delivering-on-growth}.
+
+\bibitem[Wang et~al.(2021)Wang, Shivanna, Cheng, Jain, Lin, Hong, and
+  Chi]{wang2021dcnv2}
+Ruoxi Wang, Rakesh Shivanna, Derek~Z. Cheng, Sagar Jain, Dong Lin, Lichan Hong,
+  and Ed~H. Chi.
+\newblock {DCN V2}: Improved deep \& cross network and practical lessons for
+  web-scale learning to rank systems.
+\newblock In \emph{Proceedings of the Web Conference 2021}, pages 1785--1797,
+  2021.
+\newblock \doi{10.1145/3442381.3450078}.
+\newblock URL \url{https://doi.org/10.1145/3442381.3450078}.
+
+\bibitem[Yang et~al.(2025)Yang, Kautz, and Hatamizadeh]{yang2025gated}
+Songlin Yang, Jan Kautz, and Ali Hatamizadeh.
+\newblock Gated delta networks: Improving {Mamba2} with delta rule.
+\newblock In \emph{International Conference on Learning Representations}, 2025.
+\newblock URL
+  \url{https://proceedings.iclr.cc/paper_files/paper/2025/hash/4904fad153f6434a7bcf04465d4be2cc-Abstract-Conference.html}.
+
+\bibitem[Yano et~al.(2026)Yano, Kiyono, Kobayashi, Takase, and
+  Suzuki]{yano2026wso}
+Kazuki Yano, Shun Kiyono, Sosuke Kobayashi, Sho Takase, and Jun Suzuki.
+\newblock Pre-training {LLM} without learning rate decay enhances supervised
+  fine-tuning.
+\newblock In \emph{International Conference on Learning Representations}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2603.16127}.
+
+\bibitem[Yeh et~al.(2026)Yeh, Saini, Dai, et~al.]{yeh2026treasure}
+Chin-Chia~Michael Yeh, Uday~Singh Saini, Xin Dai, et~al.
+\newblock {TREASURE}: A transformer-based foundation model for high-volume
+  transaction understanding.
+\newblock In \emph{Proceedings of {ACM SIGKDD}}, volume~1, pages 2518--2527,
+  2026.
+\newblock \doi{10.1145/3770854.3783942}.
+\newblock URL \url{https://doi.org/10.1145/3770854.3783942}.
+
+\bibitem[Yoshida et~al.(2026)Yoshida, Braithwaite, Buga, and
+  Foust]{yoshida2026benchmarking}
+Arissa Yoshida, Daniel Braithwaite, Marcelo Buga, and Taylor Foust.
+\newblock How we built a benchmarking framework to horizontally accelerate
+  transaction model research.
+\newblock Building Nubank, September 2026.
+\newblock URL
+  \url{https://building.nu.com/how-we-built-a-benchmarking-framework-to-horizontally-accelerate-transaction-model-research/}.
+\newblock Published 3 September 2026.
+
+\bibitem[Zanfelice et~al.(2026)Zanfelice, Braithwaite, Afriat, Tang, Gupta,
+  Neves, Santos, Mazumder, Udagawa, Silva, and Ramanath]{smallcreditmodels}
+Brian Zanfelice, D.~T. Braithwaite, Gabriel Afriat, Shao Tang, Aman Gupta,
+  Leonardo Neves, André~Corrêa Santos, Rahul Mazumder, Hiroto Udagawa, Daniel
+  Silva, and Rohan Ramanath.
+\newblock {Small Credit Models: Task-Specialized Compression at Production
+  Scale}.
+\newblock Forthcoming manuscript, 2026.
+
+\bibitem[Zhang and Sennrich(2019)]{zhang2019rmsnorm}
+Biao Zhang and Rico Sennrich.
+\newblock Root mean square layer normalization.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2019.
+\newblock URL \url{https://arxiv.org/abs/1910.07467}.
+
+\bibitem[Zhao et~al.(2023)Zhao, Gu, Varma, Luo, Huang, Xu, Wright, Shojanazeri,
+  Ott, Shleifer, Desmaison, Balioglu, Damania, Nguyen, Chauhan, Hao, Mathews,
+  and Li]{zhao2023fsdp}
+Yanli Zhao, Andrew Gu, Rohan Varma, Liang Luo, Chien-Chin Huang, Min Xu, Less
+  Wright, Hamid Shojanazeri, Myle Ott, Sam Shleifer, Alban Desmaison, Can
+  Balioglu, Pritam Damania, Bernard Nguyen, Geeta Chauhan, Yuchen Hao, Ajit
+  Mathews, and Shen Li.
+\newblock {PyTorch FSDP}: Experiences on scaling fully sharded data parallel.
+\newblock arXiv:2304.11277, 2023.
+\newblock URL \url{https://arxiv.org/abs/2304.11277}.
+
+\end{thebibliography}

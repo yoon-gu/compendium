@@ -1,0 +1,79 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{nubank-diagrams}[2026/11/09 v1.0 Nubank diagram styles for TikZ]
+\RequirePackage{xcolor}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, fit, backgrounds, calc,
+  shapes.misc, shapes.geometric, decorations.pathreplacing}
+
+\providecolor{nuPurple}{HTML}{8D0DE3}
+\providecolor{nuUV}{HTML}{1E002F}
+\providecolor{nuSand}{HTML}{F3EFE6}
+\providecolor{nuPurple100}{HTML}{ECDFFF}
+\providecolor{nuPurple300}{HTML}{CBA5FD}
+\providecolor{nuBlue}{HTML}{96B0FD}
+\providecolor{nuTan}{HTML}{E5D8BD}
+\providecolor{nuYellow}{HTML}{EEEDB3}
+\providecolor{nuTeal}{HTML}{85D1BD}
+\providecolor{nuRoseGold}{HTML}{E9A6A7}
+\providecolor{nuGrey100}{HTML}{F6F5F2}
+\providecolor{nuGrey300}{HTML}{D7D4CC}
+\providecolor{nuGrey500}{HTML}{9E9B92}
+\providecolor{nuGrey600}{HTML}{7C7A72}
+\providecolor{nuGrey700}{HTML}{5A5852}
+\providecolor{nuGrey900}{HTML}{25241F}
+
+\tikzset{
+  nu diagram/.style={font=\footnotesize, line cap=round, line join=round,
+    node distance=4.5mm and 7mm, >={Stealth[length=3.6pt, width=3.4pt]}},
+  nu box/.style={rectangle, rounded corners=2.4pt, draw=none, align=center,
+    minimum height=7mm, minimum width=22mm, inner xsep=6pt, inner ysep=3pt,
+    text=nuUV, font=\footnotesize},
+  nu block/.style={nu box, fill=nuSand},
+  nu norm/.style={nu box, fill=nuSand, minimum height=5mm, font=\scriptsize},
+  nu attn/.style={nu box, fill=nuPurple100},
+  nu ffn/.style={nu box, fill=nuBlue},
+  nu embed/.style={nu box, fill=nuTan},
+  nu router/.style={nu box, fill=nuYellow},
+  nu data/.style={nu box, fill=nuTeal},
+  nu loss/.style={nu box, fill=nuRoseGold},
+  nu muted/.style={nu box, fill=nuGrey100, text=nuGrey600},
+  nu new/.style={nu box, fill=nuPurple, text=white, font=\footnotesize\bfseries},
+  nu io/.style={nu box, fill=white, draw=nuGrey300, line width=0.6pt, text=nuGrey900},
+  nu chip/.style={rectangle, rounded corners=1.2pt, minimum size=5mm, inner sep=0pt,
+    font=\scriptsize, text=nuUV},
+  nu op/.style={circle, draw=nuGrey600, line width=0.6pt, fill=white,
+    minimum size=4.6mm, inner sep=0pt, font=\small, text=nuGrey900},
+  nu stage/.style={rounded rectangle, fill=nuSand, draw=none, minimum height=7mm,
+    inner xsep=8pt, text=nuUV, font=\footnotesize},
+  nu stage current/.style={nu stage, fill=nuPurple, text=white, font=\footnotesize\bfseries},
+  nu stage done/.style={nu stage, fill=nuPurple100},
+  nu line/.style={draw=nuGrey700, line width=0.6pt},
+  nu arrow/.style={nu line, ->},
+  nu skip/.style={draw=nuGrey500, line width=0.6pt, rounded corners=4pt, ->},
+  nu main/.style={draw=nuPurple, line width=1pt, ->},
+  nu optional/.style={dash pattern=on 2pt off 1.6pt},
+  nu note/.style={font=\scriptsize, text=nuGrey700, align=center, inner sep=1pt},
+  nu shape/.style={font=\scriptsize\ttfamily, text=nuGrey700, inner sep=1pt},
+  nu label/.style={font=\footnotesize\bfseries, text=nuUV, inner sep=1pt},
+  nu group/.style={rectangle, rounded corners=5pt, fill=none, draw=nuGrey300,
+    line width=0.6pt, inner sep=5pt},
+  nu group filled/.style={nu group, fill=nuGrey100, draw=none},
+  nu group label/.style={font=\scriptsize, text=nuGrey700, inner sep=2pt},
+  nu token/.style={rectangle, rounded corners=0.8pt, minimum size=3.2mm, inner sep=0pt,
+    draw=none},
+  pics/nu tokens/.style 2 args={code={%
+    \foreach \nu@i in {1,...,#1}{%
+      \node[nu token, fill=#2] at ({(\nu@i-1)*3.9mm}, 0) {};}}},
+}
+
+\newcommand\nugroup[3][]{%
+  \begin{scope}[on background layer]
+    \node[nu group, fit={#3}, #1,
+      label={[nu group label, anchor=south west]north west:#2}] {};
+  \end{scope}}
+
+\newcommand\nulegend[2]{%
+  \tikz[baseline=-0.65ex]\node[#1, minimum width=3.4mm, minimum height=3.4mm,
+    inner sep=0pt, inner xsep=0pt, rounded corners=0.9pt]{};\,{\footnotesize #2}}
+
+\endinput
