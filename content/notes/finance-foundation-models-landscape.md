@@ -11,6 +11,8 @@ summary: "NuFormer 2.0 보고서가 관련 연구로 든 금융 파운데이션 
 > **출발점:** [NuFormer 2.0 보고서](https://arxiv.org/abs/2612.30145)(Nubank, arXiv 2612.30145v1) 2장 관련 연구의 첫 문단. 요약은 [NuFormer 2.0 노트](/compendium/notes/nuformer-2-finance-foundation-model/)에 있다.
 >
 > **저자:** 이 글은 한 편의 번역이 아니다. 그 문단이 인용한 일곱 자료에 Visa의 다른 논문 두 편(TransactionGPT, HAT-GPT-S)을 더해 아홉 편을 하나씩 읽고 엮은 정리다. 각 자료의 저자와 소속은 절 머리에 적었다. 자료에 없는 내용은 "밝히지 않았다"고 적었고 추측으로 채우지 않았다.
+>
+> 이 논문들이 인용한 선행 연구는 [따로 모았다](/compendium/notes/finance-foundation-models-related-work/).
 
 ## 왜 이 표를 만들었나
 
