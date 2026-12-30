@@ -9,13 +9,13 @@ tags: ["AI", "Finance", "Foundation Model", "Credit Risk", "Sequence Model", "Di
 summary: "Nubank는 고객의 금융 이벤트를 토큰으로 바꿔 언어 모델처럼 학습시킨다. 2.0에서는 디코더 하나가 과제 프롬프트만 바꿔 40가지를 예측하고, 가장 큰 2.1은 파라미터 20억 개에 32K 토큰을 읽는다. 브라질 신용카드 리스크 예측은 네 세대에 걸쳐 약 3.4 AUC 퍼센트포인트 올랐다. 다만 모든 숫자는 회사 내부 데이터와 내부 베이스라인 기준이다."
 ---
 
-전문은 [한국어 번역본](/compendium/papers/nuformer-2-finance-foundation-model/)에서 볼 수 있다.
+절마다 핵심을 추린 [축약 번역](/compendium/papers/nuformer-2-finance-foundation-model/)이 따로 있고, 전체 번역은 아래 한국어 PDF에 있다.
 
 > **원문:** [NuFormer 2.0: The next generation of finance foundation models](https://arxiv.org/abs/2612.30145). Aman Gupta, Shao Tang, Daniel Braithwaite 외, Nubank, 기술 보고서(2026년 11월 10일), arXiv 2612.30145v1
 >
 > **저자:** 교신저자는 Nubank AI Core 팀의 아만 굽타(Aman Gupta), 샤오 탕(Shao Tang), 대니얼 브레이스웨이트(Daniel Braithwaite)다. 브레이스웨이트는 전작인 NuFormer 1.0 논문(arXiv 2507.23267)의 제1저자이고, 굽타와 탕은 이 보고서가 인용하는 Nubank 기술 블로그의 MFU 개선 글을 함께 썼다.
 >
-> 아래 글은 보고서의 핵심을 짧게 정리한 것이다. 그림·표·수식까지 옮긴 전문은 위 번역본과 PDF에 있다.
+> 아래 글은 보고서의 핵심을 짧게 정리한 것이다. 그림·표·수식까지 옮긴 전체 번역은 한국어 PDF에 있다.
 
 **PDF 다운로드**
 
@@ -167,7 +167,7 @@ Nubank의 모델은 하루에 1억 명 넘는 사용자를 처리할 수 있어�
 
 실제로는 Mini를 배포했다. 교사는 28층, Mini는 6층이다. 프로덕션 파이프라인에서는 초당 928행을 처리해 교사(211행)의 4.4배였다. 학습이 끝난 뒤에 내려진 신용 결정 765만 건으로 평가했더니 Mini 시스템의 ROC AUC는 교사보다 0.03% 낮았다. 처리량이 4.4배면 행 하나를 채점하는 데 드는 GPU 시간이 약 77% 준다.
 
-왜 Nano까지 가지 않았나? 보고서는 이 응용이 예측 품질 손실을 거의 감당할 수 없었다고 적는다. 신용 결정에서는 0.63%도 크다는 뜻이다.
+증류 뒤에 가지치기나 양자화 같은 압축은 더 하지 않았다. 왜 거기서 멈췄나? 보고서는 이 응용이 예측 품질을 더 잃을 여유가 거의 없었다고 적는다.
 
 ## 읽을 때 조심할 곳
 
